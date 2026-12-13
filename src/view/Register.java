@@ -16,6 +16,35 @@ public class Register extends javax.swing.JPanel {
     public Register() {
         initComponents();
     }
+    public javax.swing.JTextField getFullNameField() {
+        return fullName;
+    }
+
+    public javax.swing.JTextField getEmailField() {
+        return email;
+    }
+
+    public javax.swing.JTextField getDobField() {
+        return dob;
+    }
+
+
+
+    public javax.swing.JPasswordField getPasswordField() {
+        return password;
+    }
+
+    public javax.swing.JPasswordField getConfirmPasswordField() {
+        return confirmPassword;
+    }
+
+    public javax.swing.JButton getRegisterButton() {
+        return signupButton;
+    }
+
+    public javax.swing.JButton getBackButton() {
+        return backButton;
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -35,22 +64,22 @@ public class Register extends javax.swing.JPanel {
         jButton5 = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        jLebal7 = new javax.swing.JLabel();
+        jLebal8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jButton3 = new javax.swing.JButton();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        jTextField5 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
+        fullName = new javax.swing.JTextField();
+        email = new javax.swing.JTextField();
+        dob = new javax.swing.JTextField();
+        signupButton = new javax.swing.JButton();
         jLabel12 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        backButton = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jPanel5 = new javax.swing.JPanel();
+        password = new javax.swing.JPasswordField();
+        confirmPassword = new javax.swing.JPasswordField();
 
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -92,13 +121,13 @@ public class Register extends javax.swing.JPanel {
         jLabel6.setText("Create your account to get started with gati.");
         jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 150, 420, 18));
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel7.setText("Full name");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 180, 66, 20));
+        jLebal7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLebal7.setText("Full name");
+        jPanel2.add(jLebal7, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 180, 66, 20));
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel8.setText("Email address");
-        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 270, -1, -1));
+        jLebal8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLebal8.setText("Email address");
+        jPanel2.add(jLebal8, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 270, -1, -1));
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel9.setText("Date of birth");
@@ -117,44 +146,36 @@ public class Register extends javax.swing.JPanel {
         jButton3.addActionListener(this::jButton3ActionPerformed);
         jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 490, -1, -1));
 
-        jTextField1.setForeground(new java.awt.Color(128, 128, 128));
-        jTextField1.setText("Enter your full name");
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
-        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 210, 420, 44));
+        fullName.setForeground(new java.awt.Color(128, 128, 128));
+        fullName.setText("Enter your full name");
+        fullName.addActionListener(this::fullNameActionPerformed);
+        jPanel2.add(fullName, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 210, 420, 44));
 
-        jTextField2.setForeground(new java.awt.Color(128, 128, 128));
-        jTextField2.setText("you@example.com");
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
-        jPanel2.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 300, 420, 44));
+        email.setForeground(new java.awt.Color(128, 128, 128));
+        email.setText("you@example.com");
+        email.addActionListener(this::emailActionPerformed);
+        jPanel2.add(email, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 300, 420, 44));
 
-        jTextField3.setForeground(new java.awt.Color(128, 128, 128));
-        jTextField3.setText("mm/dd/yyyyy");
-        jTextField3.addActionListener(this::jTextField3ActionPerformed);
-        jPanel2.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 390, 420, 44));
+        dob.setForeground(new java.awt.Color(128, 128, 128));
+        dob.setText("mm/dd/yyyyy");
+        dob.addActionListener(this::dobActionPerformed);
+        jPanel2.add(dob, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 390, 420, 44));
 
-        jTextField4.setForeground(new java.awt.Color(128, 128, 128));
-        jTextField4.setText("Create a password (8+ characters)");
-        jPanel2.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 480, 420, 44));
-
-        jTextField5.setForeground(new java.awt.Color(128, 128, 128));
-        jTextField5.setText("Re-enter your password");
-        jPanel2.add(jTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 570, 420, 44));
-
-        jButton1.setBackground(new java.awt.Color(255, 133, 169));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jButton1.setText("Register");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 630, 420, 48));
+        signupButton.setBackground(new java.awt.Color(255, 133, 169));
+        signupButton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        signupButton.setText("Register");
+        signupButton.addActionListener(this::signupButtonActionPerformed);
+        jPanel2.add(signupButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 630, 420, 48));
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(128, 128, 128));
         jLabel12.setText("Already have an account?");
-        jPanel2.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 690, 215, 17));
+        jPanel2.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 690, 170, 17));
 
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
-        jButton2.setText("Login");
-        jButton2.setBorder(null);
-        jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 690, 70, 17));
+        backButton.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        backButton.setText("Login");
+        backButton.setBorder(null);
+        jPanel2.add(backButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 690, 70, 17));
 
         jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/eye.png"))); // NOI18N
         jButton4.setBorder(null);
@@ -162,24 +183,30 @@ public class Register extends javax.swing.JPanel {
         jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 490, -1, -1));
         jPanel2.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 90, -1, -1));
 
+        password.setText("jPasswordField1");
+        jPanel2.add(password, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 480, 420, 40));
+
+        confirmPassword.setText("jPasswordField1");
+        jPanel2.add(confirmPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 570, 420, 40));
+
         add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 0, 600, 720));
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void fullNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fullNameActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_fullNameActionPerformed
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+    private void emailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_emailActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
+    }//GEN-LAST:event_emailActionPerformed
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+    private void dobActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dobActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
+    }//GEN-LAST:event_dobActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void signupButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signupButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_signupButtonActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
@@ -195,8 +222,11 @@ public class Register extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton backButton;
+    private javax.swing.JPasswordField confirmPassword;
+    private javax.swing.JTextField dob;
+    private javax.swing.JTextField email;
+    private javax.swing.JTextField fullName;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
@@ -208,17 +238,14 @@ public class Register extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel jLebal7;
+    private javax.swing.JLabel jLebal8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
+    private javax.swing.JPasswordField password;
+    private javax.swing.JButton signupButton;
     // End of variables declaration//GEN-END:variables
 }
