@@ -1,4 +1,4 @@
-package util;
+package model;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;

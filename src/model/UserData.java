@@ -13,6 +13,7 @@ public class UserData {
     private String role = "USER";
     private String status = "ACTIVE";
     private boolean locked;
+    private boolean emailVerified;
     private int failedAttempts;
     private boolean notifyBooking = true;
     private boolean notifyTrips = true;
@@ -56,6 +57,8 @@ public class UserData {
 
     public boolean isLocked() { return locked; }
     public void setLocked(boolean locked) { this.locked = locked; }
+    public boolean isEmailVerified() { return emailVerified; }
+    public void setEmailVerified(boolean emailVerified) { this.emailVerified = emailVerified; }
 
     public int getFailedAttempts() { return failedAttempts; }
     public void setFailedAttempts(int failedAttempts) { this.failedAttempts = failedAttempts; }
@@ -76,6 +79,9 @@ public class UserData {
         }
         if ("USER".equals(role)) {
             return "Passenger";
+        }
+        if ("ADMIN".equals(role)) {
+            return "Administrator";
         }
         return role.substring(0, 1) + role.substring(1).toLowerCase();
     }

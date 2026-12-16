@@ -12,7 +12,6 @@ public class UserDao {
     private static final int MAX_FAILED_ATTEMPTS = 5;
     private final MySqlConnection mysql = new MySqlConnection();
 
-    // ---------- sign up / login ----------
 
     /** Inserts a new user. Returns true on success. */
     public boolean signUp(UserData user) {
@@ -61,13 +60,13 @@ public class UserDao {
 
     /** Returns the user with this email, or null if none (or on DB error). */
     public UserData findByEmail(String email) {
-        return findOne("SELECT id, full_name, email, password_hash, dob, phone, role, status, locked, "
+        return findOne("SELECT id, full_name, email, password_hash, dob, phone, role, status, locked, email_verified, "
                 + "failed_attempts, notify_booking, notify_trips, created_at FROM users WHERE email = ?", email);
     }
 
     /** Returns the user with this id, or null. */
     public UserData findById(int id) {
-        return findOne("SELECT id, full_name, email, password_hash, dob, phone, role, status, locked, "
+        return findOne("SELECT id, full_name, email, password_hash, dob, phone, role, status, locked, email_verified, "
                 + "failed_attempts, notify_booking, notify_trips, created_at FROM users WHERE id = ?", id);
     }
 
@@ -93,6 +92,7 @@ public class UserDao {
                 u.setRole(rs.getString("role"));
                 u.setStatus(rs.getString("status"));
                 u.setLocked(rs.getBoolean("locked"));
+                u.setEmailVerified(rs.getBoolean("email_verified"));
                 u.setFailedAttempts(rs.getInt("failed_attempts"));
                 u.setNotifyBooking(rs.getBoolean("notify_booking"));
                 u.setNotifyTrips(rs.getBoolean("notify_trips"));
@@ -119,10 +119,23 @@ public class UserDao {
         exec("UPDATE users SET failed_attempts = 0 WHERE id = ?", userId);
     }
 
-    // ---------- profile ----------
 
     public boolean updateProfile(int userId, String fullName, String phone) {
         return exec("UPDATE users SET full_name = ?, phone = ? WHERE id = ?", fullName, phone, userId);
+    }
+
+    public boolean updateEmail(int userId, String email) {
+        return exec("UPDATE users SET email = ? WHERE id = ?", email, userId);
+    }
+
+    /** Marks the email address as verified (after the code was entered correctly). */
+    public boolean markVerified(int userId) {
+        return exec("UPDATE users SET email_verified = 1 WHERE id = ?", userId);
+    }
+
+    /** Sets a new password and clears any lock from failed login attempts. */
+    public boolean resetPassword(int userId, String newHash) {
+        return exec("UPDATE users SET password_hash = ?, failed_attempts = 0, locked = 0 WHERE id = ?", newHash, userId);
     }
 
     public boolean updatePassword(int userId, String newHash) {

@@ -1,38 +1,32 @@
 package database;
 
 import java.sql.Connection;
-import java.sql.*;
+import java.sql.DriverManager;
 
-public class MySqlConnection implements DatabaseConnection
-{
+public class MySqlConnection implements DatabaseConnection {
+
+    private static final String URL = "jdbc:mysql://localhost:3306/gati";
+    private static final String USER = "root";
+    private static final String PASSWORD = "47611";
+
     @Override
-    public Connection openConnection()
-    {
-        try
-        {
-            String database="local";
-            String username="root";
-            String password="47611";
-            Connection connection;
-            connection=DriverManager.getConnection("jdbc:mysql://localhost:3306/"+database,username,password);
-            if(connection==null)
-            {
-                System.out.println("Not connected");
-            }
-            else
-            {
-                System.out.println("Connection sucessful");
-            }
-            return connection;
+    public Connection openConnection() {
+        try {
+            return DriverManager.getConnection(URL, USER, PASSWORD);
+        } catch (Exception e) {
+            System.out.println("Database connection failed: " + e.getMessage());
+            return null;
         }
-        catch(Exception e)
-        {
-            System.out.print(e);
-        }
-        return null;
     }
-    public static void main(String[] args)
-    {
-        new MySqlConnection().openConnection();
+
+    @Override
+    public void closeConnection(Connection conn) {
+        try {
+            if (conn != null && !conn.isClosed()) {
+                conn.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Error closing connection: " + e.getMessage());
+        }
     }
 }

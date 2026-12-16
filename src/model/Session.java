@@ -1,6 +1,5 @@
-package util;
+package model;
 
-import model.UserData;
 
 /** Holds the user who is currently logged in. */
 public final class Session {
