@@ -12,7 +12,7 @@ public class MySqlConnection implements DatabaseConnection
         {
             String database="local";
             String username="root";
-            String password="YourNewPassword";
+            String password="47611";
             Connection connection;
             connection=DriverManager.getConnection("jdbc:mysql://localhost:3306/"+database,username,password);
             if(connection==null)
