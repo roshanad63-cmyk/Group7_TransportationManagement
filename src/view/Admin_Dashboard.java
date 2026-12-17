@@ -10,13 +10,35 @@ package view;
  */
 public class Admin_Dashboard extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Admin_Dashboard.class.getName());
 
     /**
      * Creates new form Driver_Dashboard
      */
     public Admin_Dashboard() {
         initComponents();
+        // NetBeans previews use PNGs. Use scalable artwork at runtime.
+        BtnDashboard.setIcon(ViewIcons.DASHBOARD);
+        BtnMyTrip.setIcon(ViewIcons.VEHICLES);
+        BtnNotifications.setIcon(ViewIcons.USERS);
+        BtnManageProfile.setIcon(ViewIcons.DRIVERS);
+        BtnLogOut.setIcon(ViewIcons.LOGOUT);
+        BtnSetting.setIcon(ViewIcons.SETTINGS);
+        BtnManageProfile1.setIcon(ViewIcons.ROUTES);
+        BtnManageProfile2.setIcon(ViewIcons.TRIPS);
+        BtnManageProfile3.setIcon(ViewIcons.REPORTS);
+        BtnManageProfile4.setIcon(ViewIcons.PROFILE);
+        BtnManageProfile5.setIcon(ViewIcons.PROFILE);
+        jButton1.setIcon(ViewIcons.ADD);
+        jButton2.setIcon(ViewIcons.ADD);
+        jButton3.setIcon(ViewIcons.ADD);
+        jButton4.setIcon(ViewIcons.ADD);
+        jLabel28.setIcon(ViewIcons.BELL);
+        ViewIcons.configureMenu(jPanel2, Logo, BtnDashboard);
+        setUserProfile(jLabel25.getText(), jLabel26.getText(), null);
+    }
+
+    public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
+        ViewIcons.setUserProfile(jLabel25, jLabel26, jLabel27, displayName, role, photo);
     }
 
     /**
@@ -111,7 +133,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         BtnDashboard.setBackground(new java.awt.Color(255, 133, 169));
         BtnDashboard.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         BtnDashboard.setForeground(new java.awt.Color(25, 25, 25));
-        BtnDashboard.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\layout-grid.png")); // NOI18N
+        BtnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/dashboard.png"))); // NOI18N
         BtnDashboard.setText("    Dashboard");
         BtnDashboard.setBorder(null);
         BtnDashboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -120,7 +142,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnMyTrip.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnMyTrip.setForeground(new java.awt.Color(25, 25, 25));
-        BtnMyTrip.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\bus-front.png")); // NOI18N
+        BtnMyTrip.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/vehicles.png"))); // NOI18N
         BtnMyTrip.setText("    Vehicles");
         BtnMyTrip.setBorder(null);
         BtnMyTrip.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -129,7 +151,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnNotifications.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnNotifications.setForeground(new java.awt.Color(25, 25, 25));
-        BtnNotifications.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\users-round.png")); // NOI18N
+        BtnNotifications.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/users.png"))); // NOI18N
         BtnNotifications.setText("    Users");
         BtnNotifications.setBorder(null);
         BtnNotifications.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -138,7 +160,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnManageProfile.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\steering-wheel.png")); // NOI18N
+        BtnManageProfile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/drivers.png"))); // NOI18N
         BtnManageProfile.setText("    Drivers & Helpers");
         BtnManageProfile.setBorder(null);
         BtnManageProfile.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -147,7 +169,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnLogOut.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnLogOut.setForeground(new java.awt.Color(25, 25, 25));
-        BtnLogOut.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\log-out.png")); // NOI18N
+        BtnLogOut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/logout.png"))); // NOI18N
         BtnLogOut.setText("    Log Out");
         BtnLogOut.setBorder(null);
         BtnLogOut.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -156,7 +178,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnSetting.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnSetting.setForeground(new java.awt.Color(25, 25, 25));
-        BtnSetting.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\sun.png")); // NOI18N
+        BtnSetting.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/settings.png"))); // NOI18N
         BtnSetting.setText("    Setting");
         BtnSetting.setBorder(null);
         BtnSetting.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -164,7 +186,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnManageProfile1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile1.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile1.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\map-pin.png")); // NOI18N
+        BtnManageProfile1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/routes.png"))); // NOI18N
         BtnManageProfile1.setText("    Routes & Fairs");
         BtnManageProfile1.setBorder(null);
         BtnManageProfile1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -172,7 +194,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnManageProfile2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile2.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile2.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\calendar.png")); // NOI18N
+        BtnManageProfile2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/trips.png"))); // NOI18N
         BtnManageProfile2.setText("    Trips");
         BtnManageProfile2.setBorder(null);
         BtnManageProfile2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -180,7 +202,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnManageProfile3.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile3.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile3.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\chart-column.png")); // NOI18N
+        BtnManageProfile3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/reports.png"))); // NOI18N
         BtnManageProfile3.setText("    Reports");
         BtnManageProfile3.setBorder(null);
         BtnManageProfile3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -188,7 +210,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnManageProfile4.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile4.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile4.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\user-round.png")); // NOI18N
+        BtnManageProfile4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/profile.png"))); // NOI18N
         BtnManageProfile4.setText("    Manage Profile");
         BtnManageProfile4.setBorder(null);
         BtnManageProfile4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -196,7 +218,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         BtnManageProfile5.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile5.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile5.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\user-round.png")); // NOI18N
+        BtnManageProfile5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/staff.png"))); // NOI18N
         BtnManageProfile5.setText("    Staff");
         BtnManageProfile5.setBorder(null);
         BtnManageProfile5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -226,8 +248,8 @@ public class Admin_Dashboard extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(59, 59, 59)
-                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(54, 54, 54)
+                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addContainerGap()
                                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -505,26 +527,26 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         jLabel5.setText("Quick Actions");
 
         jButton1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Add-1--Streamline-Core.png")); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/add.png"))); // NOI18N
         jButton1.setText("Add Vehicle");
         jButton1.setIconTextGap(8);
         jButton1.setPreferredSize(new java.awt.Dimension(75, 30));
 
         jButton2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jButton2.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Add-1--Streamline-Core.png")); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/add.png"))); // NOI18N
         jButton2.setText("Add Route");
         jButton2.setIconTextGap(8);
         jButton2.setPreferredSize(new java.awt.Dimension(75, 30));
 
         jButton3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jButton3.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Add-1--Streamline-Core.png")); // NOI18N
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/add.png"))); // NOI18N
         jButton3.setText("Add User");
         jButton3.setIconTextGap(8);
         jButton3.setPreferredSize(new java.awt.Dimension(75, 30));
         jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jButton4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jButton4.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Add-1--Streamline-Core.png")); // NOI18N
+        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/add.png"))); // NOI18N
         jButton4.setText("Add Staff or Driver");
         jButton4.setIconTextGap(8);
         jButton4.setPreferredSize(new java.awt.Dimension(75, 30));
@@ -653,9 +675,10 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         jLabel26.setForeground(new java.awt.Color(112, 112, 112));
         jLabel26.setText("Administrator");
 
-        jLabel27.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Pictures\\Screenshots\\Screenshot 2026-12-09 100622.png")); // NOI18N
 
-        jLabel28.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\bell.png")); // NOI18N
+        jLabel27.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/pa.png"))); // NOI18N
+
+        jLabel28.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/bell.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -794,25 +817,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Admin_Dashboard().setVisible(true));
+        ViewTheme.launch(Admin_Dashboard::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

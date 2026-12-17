@@ -10,13 +10,26 @@ package view;
  */
 public class My_Trip extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(My_Trip.class.getName());
 
     /**
      * Creates new form Driver_Dashboard
      */
     public My_Trip() {
         initComponents();
+        // NetBeans previews use PNGs. Use scalable artwork at runtime.
+        BtnDashboard.setIcon(ViewIcons.DASHBOARD);
+        BtnMyTrip.setIcon(ViewIcons.TRIPS);
+        BtnNotifications.setIcon(ViewIcons.NOTIFICATIONS);
+        BtnManageProfile.setIcon(ViewIcons.PROFILE);
+        BtnLogOut.setIcon(ViewIcons.LOGOUT);
+        BtnSetting.setIcon(ViewIcons.SETTINGS);
+        jLabel28.setIcon(ViewIcons.BELL);
+        ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
+        setUserProfile(jLabel25.getText(), jLabel26.getText(), null);
+    }
+
+    public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
+        ViewIcons.setUserProfile(jLabel25, jLabel26, jLabel27, displayName, role, photo);
     }
 
     /**
@@ -83,7 +96,7 @@ public class My_Trip extends javax.swing.JFrame {
 
         BtnDashboard.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnDashboard.setForeground(new java.awt.Color(25, 25, 25));
-        BtnDashboard.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\layout-grid.png")); // NOI18N
+        BtnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/dashboard.png"))); // NOI18N
         BtnDashboard.setText("    Dashboard");
         BtnDashboard.setBorder(null);
         BtnDashboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -93,7 +106,7 @@ public class My_Trip extends javax.swing.JFrame {
         BtnMyTrip.setBackground(new java.awt.Color(255, 133, 169));
         BtnMyTrip.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         BtnMyTrip.setForeground(new java.awt.Color(25, 25, 25));
-        BtnMyTrip.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\calendar.png")); // NOI18N
+        BtnMyTrip.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/trips.png"))); // NOI18N
         BtnMyTrip.setText("    My Trip");
         BtnMyTrip.setBorder(null);
         BtnMyTrip.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -102,7 +115,7 @@ public class My_Trip extends javax.swing.JFrame {
 
         BtnNotifications.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnNotifications.setForeground(new java.awt.Color(25, 25, 25));
-        BtnNotifications.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\bell.png")); // NOI18N
+        BtnNotifications.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/notifications.png"))); // NOI18N
         BtnNotifications.setText("    Notifications");
         BtnNotifications.setBorder(null);
         BtnNotifications.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -111,7 +124,7 @@ public class My_Trip extends javax.swing.JFrame {
 
         BtnManageProfile.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\user-round.png")); // NOI18N
+        BtnManageProfile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/profile.png"))); // NOI18N
         BtnManageProfile.setText("    Manage Profile");
         BtnManageProfile.setBorder(null);
         BtnManageProfile.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -119,7 +132,7 @@ public class My_Trip extends javax.swing.JFrame {
 
         BtnLogOut.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnLogOut.setForeground(new java.awt.Color(25, 25, 25));
-        BtnLogOut.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\log-out.png")); // NOI18N
+        BtnLogOut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/logout.png"))); // NOI18N
         BtnLogOut.setText("    Log Out");
         BtnLogOut.setBorder(null);
         BtnLogOut.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -128,7 +141,7 @@ public class My_Trip extends javax.swing.JFrame {
 
         BtnSetting.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnSetting.setForeground(new java.awt.Color(25, 25, 25));
-        BtnSetting.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\sun.png")); // NOI18N
+        BtnSetting.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/settings.png"))); // NOI18N
         BtnSetting.setText("    Setting");
         BtnSetting.setBorder(null);
         BtnSetting.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -153,8 +166,8 @@ public class My_Trip extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(59, 59, 59)
-                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(54, 54, 54)
+                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addContainerGap()
                                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -166,7 +179,7 @@ public class My_Trip extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(12, 12, 12)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
@@ -318,9 +331,10 @@ public class My_Trip extends javax.swing.JFrame {
         jLabel26.setForeground(new java.awt.Color(112, 112, 112));
         jLabel26.setText("Driver");
 
-        jLabel27.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Pictures\\Screenshots\\Screenshot 2026-12-09 101204.png")); // NOI18N
 
-        jLabel28.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\bell.png")); // NOI18N
+        jLabel27.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/bk.png"))); // NOI18N
+
+        jLabel28.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/bell.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -455,25 +469,7 @@ public class My_Trip extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new My_Trip().setVisible(true));
+        ViewTheme.launch(My_Trip::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

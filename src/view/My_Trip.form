@@ -173,8 +173,8 @@
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
-                                      <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                                      <Component id="Logo" min="-2" pref="99" max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
+                                      <Component id="Logo" min="-2" pref="129" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace max="-2" attributes="0"/>
@@ -193,7 +193,7 @@
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                       <Component id="Logo" min="-2" pref="54" max="-2" attributes="0"/>
-                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                       <Component id="jSeparator1" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
@@ -247,7 +247,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\layout-grid.png"/>
+                  <Image iconType="3" name="/view/icons/dashboard.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Dashboard"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -274,7 +274,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\calendar.png"/>
+                  <Image iconType="3" name="/view/icons/trips.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    My Trip"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -298,7 +298,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\bell.png"/>
+                  <Image iconType="3" name="/view/icons/notifications.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Notifications"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -322,7 +322,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\user-round.png"/>
+                  <Image iconType="3" name="/view/icons/profile.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Manage Profile"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -343,7 +343,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\log-out.png"/>
+                  <Image iconType="3" name="/view/icons/logout.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Log Out"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -367,7 +367,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\sun.png"/>
+                  <Image iconType="3" name="/view/icons/settings.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Setting"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -751,14 +751,14 @@
             <Component class="javax.swing.JLabel" name="jLabel27">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Pictures\Screenshots\Screenshot 2026-12-09 101204.png"/>
+                  <Image iconType="3" name="/view/icons/bk.png"/>
                 </Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel28">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\bell.png"/>
+                  <Image iconType="3" name="/view/icons/bell.png"/>
                 </Property>
               </Properties>
             </Component>

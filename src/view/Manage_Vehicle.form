@@ -26,18 +26,12 @@
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" alignment="0" attributes="0">
-              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-              <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
-          </Group>
+          <Component id="jPanel1" min="0" max="32767" attributes="0"/>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" alignment="0" attributes="0">
-              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-              <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
-          </Group>
+          <Component id="jPanel1" min="0" max="32767" attributes="0"/>
       </Group>
     </DimensionLayout>
   </Layout>
@@ -67,20 +61,21 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Group type="102" attributes="0">
-                                  <Component id="jTextField1" min="-2" pref="236" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Component id="jTextField1" min="-2" pref="330" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
                                   <Component id="jComboBox1" min="-2" pref="152" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-                                  <Component id="jComboBox2" min="-2" pref="132" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+                                  <Component id="jComboBox2" min="-2" pref="152" max="-2" attributes="0"/>
+                                  <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="jLabel4" min="-2" pref="665" max="-2" attributes="0"/>
+                                  <Component id="jLabel4" min="160" pref="665" max="32767" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
                                   <Component id="jButton1" min="-2" max="-2" attributes="0"/>
                               </Group>
-                              <Component id="UpComingTripDetails" alignment="0" min="-2" pref="905" max="-2" attributes="0"/>
+                              <Component id="UpComingTripDetails" alignment="0" min="0" pref="905" max="32767" attributes="0"/>
                               <Group type="102" alignment="0" attributes="0">
                                   <Component id="jLabel1" min="-2" pref="229" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
@@ -95,20 +90,19 @@
                                   <Component id="jButton6" min="-2" max="-2" attributes="0"/>
                               </Group>
                           </Group>
-                          <EmptySpace pref="23" max="32767" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
-                          <Component id="jLabel3" min="-2" pref="275" max="-2" attributes="0"/>
+                          <Component id="jLabel3" min="110" pref="275" max="275" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
                           <Component id="jPanel5" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
                       </Group>
                   </Group>
+                  <EmptySpace min="23" pref="23" max="-2" attributes="0"/>
               </Group>
               <Group type="102" alignment="1" attributes="0">
-                  <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                  <Component id="jSeparator2" min="-2" pref="959" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="240" max="-2" attributes="0"/>
+                  <Component id="jSeparator2" min="0" pref="959" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -128,15 +122,13 @@
                       <Component id="jButton1" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="jTextField1" alignment="0" min="-2" pref="40" max="-2" attributes="0"/>
-                      <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="jComboBox2" pref="0" max="32767" attributes="0"/>
-                          <Component id="jComboBox1" alignment="0" min="-2" pref="40" max="-2" attributes="0"/>
-                      </Group>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="jTextField1" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
+                      <Component id="jComboBox1" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
+                      <Component id="jComboBox2" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="UpComingTripDetails" min="-2" pref="413" max="-2" attributes="0"/>
+                  <Component id="UpComingTripDetails" min="60" pref="458" max="32767" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="jLabel1" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -146,7 +138,7 @@
                       <Component id="jButton5" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="jButton6" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace pref="63" max="32767" attributes="0"/>
+                  <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
               </Group>
               <Component id="jPanel2" alignment="0" pref="718" max="32767" attributes="0"/>
           </Group>
@@ -194,8 +186,8 @@
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
-                                      <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                                      <Component id="Logo" min="-2" pref="99" max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
+                                      <Component id="Logo" min="-2" pref="129" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace max="-2" attributes="0"/>
@@ -215,32 +207,32 @@
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                       <Component id="Logo" min="-2" pref="54" max="-2" attributes="0"/>
-                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                       <Component id="jSeparator1" min="-2" pref="10" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
                       <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="BtnDashboard" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnDashboard" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="BtnMyTrip" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnMyTrip" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="BtnNotifications" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnNotifications" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="BtnManageProfile5" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnManageProfile5" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="BtnManageProfile" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnManageProfile" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="BtnManageProfile1" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnManageProfile1" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="BtnManageProfile2" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnManageProfile2" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="BtnManageProfile3" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnManageProfile3" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="BtnManageProfile4" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnManageProfile4" min="26" max="-2" attributes="0"/>
                       <EmptySpace pref="121" max="32767" attributes="0"/>
-                      <Component id="BtnSetting" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnSetting" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                      <Component id="BtnLogOut" min="-2" max="-2" attributes="0"/>
+                      <Component id="BtnLogOut" min="26" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                   </Group>
               </Group>
@@ -277,7 +269,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\layout-grid.png"/>
+                  <Image iconType="3" name="/view/icons/dashboard.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Dashboard"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -304,7 +296,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\bus-front.png"/>
+                  <Image iconType="3" name="/view/icons/vehicles.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Vehicles"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -328,7 +320,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\users-round.png"/>
+                  <Image iconType="3" name="/view/icons/users.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Users"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -352,7 +344,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\steering-wheel.png"/>
+                  <Image iconType="3" name="/view/icons/drivers.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Drivers &amp; Helpers"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -376,7 +368,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\log-out.png"/>
+                  <Image iconType="3" name="/view/icons/logout.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Log Out"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -400,7 +392,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\sun.png"/>
+                  <Image iconType="3" name="/view/icons/settings.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Setting"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -421,7 +413,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\map-pin.png"/>
+                  <Image iconType="3" name="/view/icons/routes.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Routes &amp; Fairs"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -442,7 +434,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\calendar.png"/>
+                  <Image iconType="3" name="/view/icons/trips.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Trips"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -463,7 +455,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\chart-column.png"/>
+                  <Image iconType="3" name="/view/icons/reports.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Reports"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -484,7 +476,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\user-round.png"/>
+                  <Image iconType="3" name="/view/icons/profile.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Manage Profile"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -505,7 +497,7 @@
                   <Color blue="19" green="19" red="19" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\user-round.png"/>
+                  <Image iconType="3" name="/view/icons/staff.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="    Staff"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -539,7 +531,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="70" green="70" red="70" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Edit, Update or remove vehicle."/>
+            <Property name="text" type="java.lang.String" value="Search by name or plate"/>
           </Properties>
         </Component>
         <Container class="javax.swing.JPanel" name="UpComingTripDetails">
@@ -566,9 +558,6 @@
           </Layout>
           <SubComponents>
             <Container class="javax.swing.JScrollPane" name="jScrollPane2">
-              <Properties>
-                <Property name="verticalScrollBarPolicy" type="int" value="21"/>
-              </Properties>
               <AuxValues>
                 <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
               </AuxValues>
@@ -581,23 +570,17 @@
                       <Color blue="70" green="70" red="70" type="rgb"/>
                     </Property>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="7" rowCount="10">
+                      <Table columnCount="6" rowCount="0">
                         <Column editable="false" title="Vehicle" type="java.lang.Object"/>
                         <Column editable="false" title="Plate" type="java.lang.Object"/>
                         <Column editable="false" title="Type" type="java.lang.Object"/>
                         <Column editable="false" title="Capacity" type="java.lang.Object"/>
                         <Column editable="false" title="Amenities" type="java.lang.Object"/>
                         <Column editable="false" title="Status" type="java.lang.Object"/>
-                        <Column editable="false" title="" type="java.lang.Object"/>
                       </Table>
                     </Property>
                     <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                       <TableColumnModel selectionModel="0">
-                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                          <Title/>
-                          <Editor/>
-                          <Renderer/>
-                        </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                           <Title/>
                           <Editor/>
@@ -633,9 +616,6 @@
                     <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="dd" green="e0" red="e8" type="rgb"/>
                     </Property>
-                    <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                      <Dimension value="[548, 421]"/>
-                    </Property>
                     <Property name="showGrid" type="boolean" value="false"/>
                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                       <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
@@ -654,7 +634,6 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="70" green="70" red="70" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Search by name or plate"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
               <Dimension value="[240, 42]"/>
             </Property>
@@ -715,7 +694,7 @@
               <Font name="Arial" size="18" style="1"/>
             </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Add-1--Streamline-Core (1).png"/>
+              <Image iconType="3" name="/view/icons/add_vehicle.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Add Vehicle"/>
             <Property name="iconTextGap" type="int" value="8"/>
@@ -735,7 +714,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="70" green="70" red="70" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Showing 1-12 of 12 trips."/>
+            <Property name="text" type="java.lang.String" value="0 vehicles"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="jButton2">
@@ -856,14 +835,14 @@
             <Component class="javax.swing.JLabel" name="jLabel27">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Pictures\Screenshots\Screenshot 2026-12-09 100622.png"/>
+                  <Image iconType="3" name="/view/icons/pa.png"/>
                 </Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel28">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="C:\Users\Nishant\Documents\Icons\Icon\bell.png"/>
+                  <Image iconType="3" name="/view/icons/bell.png"/>
                 </Property>
               </Properties>
             </Component>

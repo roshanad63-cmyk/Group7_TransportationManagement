@@ -10,13 +10,27 @@ package view;
  */
 public class Trip_Details extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Trip_Details.class.getName());
 
     /**
      * Creates new form Driver_Dashboard
      */
     public Trip_Details() {
         initComponents();
+        // NetBeans previews use PNGs. Use scalable artwork at runtime.
+        BtnDashboard.setIcon(ViewIcons.DASHBOARD);
+        BtnMyTrip.setIcon(ViewIcons.TRIPS);
+        BtnNotifications.setIcon(ViewIcons.NOTIFICATIONS);
+        BtnManageProfile.setIcon(ViewIcons.PROFILE);
+        BtnLogOut.setIcon(ViewIcons.LOGOUT);
+        BtnSetting.setIcon(ViewIcons.SETTINGS);
+        jButton1.setIcon(ViewIcons.USERS);
+        jLabel30.setIcon(ViewIcons.BELL);
+        ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
+        setUserProfile(jLabel25.getText(), jLabel26.getText(), null);
+    }
+
+    public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
+        ViewIcons.setUserProfile(jLabel25, jLabel26, jLabel29, displayName, role, photo);
     }
 
     /**
@@ -56,6 +70,29 @@ public class Trip_Details extends javax.swing.JFrame {
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
+        stopsPanel = new javax.swing.JPanel();
+        marker0 = new javax.swing.JLabel();
+        link0 = new javax.swing.JPanel();
+        marker1 = new javax.swing.JLabel();
+        link1 = new javax.swing.JPanel();
+        marker2 = new javax.swing.JLabel();
+        link2 = new javax.swing.JPanel();
+        marker3 = new javax.swing.JLabel();
+        link3 = new javax.swing.JPanel();
+        marker4 = new javax.swing.JLabel();
+        time0 = new javax.swing.JLabel();
+        stop0 = new javax.swing.JLabel();
+        note0 = new javax.swing.JLabel();
+        time1 = new javax.swing.JLabel();
+        stop1 = new javax.swing.JLabel();
+        note1 = new javax.swing.JLabel();
+        time2 = new javax.swing.JLabel();
+        stop2 = new javax.swing.JLabel();
+        time3 = new javax.swing.JLabel();
+        stop3 = new javax.swing.JLabel();
+        time4 = new javax.swing.JLabel();
+        stop4 = new javax.swing.JLabel();
+        note4 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jSeparator4 = new javax.swing.JSeparator();
         jLabel5 = new javax.swing.JLabel();
@@ -101,7 +138,7 @@ public class Trip_Details extends javax.swing.JFrame {
 
         BtnDashboard.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnDashboard.setForeground(new java.awt.Color(25, 25, 25));
-        BtnDashboard.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\layout-grid.png")); // NOI18N
+        BtnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/dashboard.png"))); // NOI18N
         BtnDashboard.setText("    Dashboard");
         BtnDashboard.setBorder(null);
         BtnDashboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -111,7 +148,7 @@ public class Trip_Details extends javax.swing.JFrame {
         BtnMyTrip.setBackground(new java.awt.Color(255, 133, 169));
         BtnMyTrip.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         BtnMyTrip.setForeground(new java.awt.Color(25, 25, 25));
-        BtnMyTrip.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\calendar.png")); // NOI18N
+        BtnMyTrip.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/trips.png"))); // NOI18N
         BtnMyTrip.setText("    My Trip");
         BtnMyTrip.setBorder(null);
         BtnMyTrip.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -120,7 +157,7 @@ public class Trip_Details extends javax.swing.JFrame {
 
         BtnNotifications.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnNotifications.setForeground(new java.awt.Color(25, 25, 25));
-        BtnNotifications.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\bell.png")); // NOI18N
+        BtnNotifications.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/notifications.png"))); // NOI18N
         BtnNotifications.setText("    Notifications");
         BtnNotifications.setBorder(null);
         BtnNotifications.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -129,7 +166,7 @@ public class Trip_Details extends javax.swing.JFrame {
 
         BtnManageProfile.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\user-round.png")); // NOI18N
+        BtnManageProfile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/profile.png"))); // NOI18N
         BtnManageProfile.setText("    Manage Profile");
         BtnManageProfile.setBorder(null);
         BtnManageProfile.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -138,7 +175,7 @@ public class Trip_Details extends javax.swing.JFrame {
 
         BtnLogOut.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnLogOut.setForeground(new java.awt.Color(25, 25, 25));
-        BtnLogOut.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\log-out.png")); // NOI18N
+        BtnLogOut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/logout.png"))); // NOI18N
         BtnLogOut.setText("    Log Out");
         BtnLogOut.setBorder(null);
         BtnLogOut.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -147,7 +184,7 @@ public class Trip_Details extends javax.swing.JFrame {
 
         BtnSetting.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnSetting.setForeground(new java.awt.Color(25, 25, 25));
-        BtnSetting.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\sun.png")); // NOI18N
+        BtnSetting.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/settings.png"))); // NOI18N
         BtnSetting.setText("    Setting");
         BtnSetting.setBorder(null);
         BtnSetting.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -172,8 +209,8 @@ public class Trip_Details extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(59, 59, 59)
-                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(54, 54, 54)
+                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addContainerGap()
                                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -185,7 +222,7 @@ public class Trip_Details extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(12, 12, 12)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
@@ -251,6 +288,155 @@ public class Trip_Details extends javax.swing.JFrame {
         jLabel15.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         jLabel15.setText("Stops");
 
+        stopsPanel.setBackground(new java.awt.Color(255, 255, 255));
+        stopsPanel.setLayout(null);
+
+        marker0.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        marker0.setForeground(new java.awt.Color(255, 137, 172));
+        marker0.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        marker0.setText("●");
+        stopsPanel.add(marker0);
+        marker0.setBounds(93, 9, 20, 24);
+
+        link0.setBackground(new java.awt.Color(255, 137, 172));
+        link0.setLayout(null);
+        stopsPanel.add(link0);
+        link0.setBounds(102, 27, 2, 42);
+
+        marker1.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        marker1.setForeground(new java.awt.Color(255, 137, 172));
+        marker1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        marker1.setText("○");
+        stopsPanel.add(marker1);
+        marker1.setBounds(93, 63, 20, 24);
+
+        link1.setBackground(new java.awt.Color(255, 137, 172));
+        link1.setLayout(null);
+        stopsPanel.add(link1);
+        link1.setBounds(102, 81, 2, 42);
+
+        marker2.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        marker2.setForeground(new java.awt.Color(255, 137, 172));
+        marker2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        marker2.setText("○");
+        stopsPanel.add(marker2);
+        marker2.setBounds(93, 117, 20, 24);
+
+        link2.setBackground(new java.awt.Color(255, 137, 172));
+        link2.setLayout(null);
+        stopsPanel.add(link2);
+        link2.setBounds(102, 135, 2, 42);
+
+        marker3.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        marker3.setForeground(new java.awt.Color(255, 137, 172));
+        marker3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        marker3.setText("○");
+        stopsPanel.add(marker3);
+        marker3.setBounds(93, 171, 20, 24);
+
+        link3.setBackground(new java.awt.Color(255, 137, 172));
+        link3.setLayout(null);
+        stopsPanel.add(link3);
+        link3.setBounds(102, 189, 2, 42);
+
+        marker4.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        marker4.setForeground(new java.awt.Color(255, 137, 172));
+        marker4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        marker4.setText("●");
+        stopsPanel.add(marker4);
+        marker4.setBounds(93, 225, 20, 24);
+
+        time0.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        time0.setForeground(new java.awt.Color(34, 34, 34));
+        time0.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        time0.setText("6:30 AM");
+        stopsPanel.add(time0);
+        time0.setBounds(7, 11, 85, 20);
+
+        stop0.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        stop0.setForeground(new java.awt.Color(34, 34, 34));
+        stop0.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        stop0.setText("Kathmandu (Kalanki)");
+        stopsPanel.add(stop0);
+        stop0.setBounds(125, 11, 340, 20);
+
+        note0.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        note0.setForeground(new java.awt.Color(109, 107, 105));
+        note0.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        note0.setText("Boarding point");
+        stopsPanel.add(note0);
+        note0.setBounds(125, 27, 370, 16);
+
+        time1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        time1.setForeground(new java.awt.Color(34, 34, 34));
+        time1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        time1.setText("9:00 AM");
+        stopsPanel.add(time1);
+        time1.setBounds(7, 65, 85, 20);
+
+        stop1.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
+        stop1.setForeground(new java.awt.Color(34, 34, 34));
+        stop1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        stop1.setText("Mugling");
+        stopsPanel.add(stop1);
+        stop1.setBounds(125, 65, 340, 20);
+
+        note1.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        note1.setForeground(new java.awt.Color(109, 107, 105));
+        note1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        note1.setText("15 min break");
+        stopsPanel.add(note1);
+        note1.setBounds(125, 81, 370, 16);
+
+        time2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        time2.setForeground(new java.awt.Color(34, 34, 34));
+        time2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        time2.setText("10:15 AM");
+        stopsPanel.add(time2);
+        time2.setBounds(7, 119, 85, 20);
+
+        stop2.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
+        stop2.setForeground(new java.awt.Color(34, 34, 34));
+        stop2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        stop2.setText("Damauli");
+        stopsPanel.add(stop2);
+        stop2.setBounds(125, 119, 340, 20);
+
+        time3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        time3.setForeground(new java.awt.Color(34, 34, 34));
+        time3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        time3.setText("11:00 AM");
+        stopsPanel.add(time3);
+        time3.setBounds(7, 173, 85, 20);
+
+        stop3.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
+        stop3.setForeground(new java.awt.Color(34, 34, 34));
+        stop3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        stop3.setText("Dumre");
+        stopsPanel.add(stop3);
+        stop3.setBounds(125, 173, 340, 20);
+
+        time4.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        time4.setForeground(new java.awt.Color(34, 34, 34));
+        time4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        time4.setText("1:00 PM");
+        stopsPanel.add(time4);
+        time4.setBounds(7, 227, 85, 20);
+
+        stop4.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        stop4.setForeground(new java.awt.Color(34, 34, 34));
+        stop4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        stop4.setText("Pokhara (Prithvi Chowk)");
+        stopsPanel.add(stop4);
+        stop4.setBounds(125, 227, 340, 20);
+
+        note4.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        note4.setForeground(new java.awt.Color(109, 107, 105));
+        note4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        note4.setText("Final stop");
+        stopsPanel.add(note4);
+        note4.setBounds(125, 243, 370, 16);
+
         javax.swing.GroupLayout UpComingTripDetailsLayout = new javax.swing.GroupLayout(UpComingTripDetails);
         UpComingTripDetails.setLayout(UpComingTripDetailsLayout);
         UpComingTripDetailsLayout.setHorizontalGroup(
@@ -289,7 +475,8 @@ public class Trip_Details extends javax.swing.JFrame {
                         .addContainerGap())
                     .addGroup(UpComingTripDetailsLayout.createSequentialGroup()
                         .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(stopsPanel, 0, 513, Short.MAX_VALUE)))
         );
         UpComingTripDetailsLayout.setVerticalGroup(
             UpComingTripDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -318,7 +505,9 @@ public class Trip_Details extends javax.swing.JFrame {
                 .addComponent(jSeparator6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel15)
-                .addContainerGap(299, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(stopsPanel, 260, 276, Short.MAX_VALUE)
+                .addGap(11, 11, 11))
         );
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
@@ -444,6 +633,7 @@ public class Trip_Details extends javax.swing.JFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton1.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/users.png"))); // NOI18N
         jButton1.setText("View User Manifestation");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -466,9 +656,10 @@ public class Trip_Details extends javax.swing.JFrame {
         jLabel26.setForeground(new java.awt.Color(112, 112, 112));
         jLabel26.setText("Driver");
 
-        jLabel29.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Pictures\\Screenshots\\Screenshot 2026-12-09 101204.png")); // NOI18N
 
-        jLabel30.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\bell.png")); // NOI18N
+        jLabel29.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/bk.png"))); // NOI18N
+
+        jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/bell.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -589,25 +780,7 @@ public class Trip_Details extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Trip_Details().setVisible(true));
+        ViewTheme.launch(Trip_Details::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -662,5 +835,28 @@ public class Trip_Details extends javax.swing.JFrame {
     private javax.swing.JSeparator jSeparator4;
     private javax.swing.JSeparator jSeparator5;
     private javax.swing.JSeparator jSeparator6;
+    private javax.swing.JPanel link0;
+    private javax.swing.JPanel link1;
+    private javax.swing.JPanel link2;
+    private javax.swing.JPanel link3;
+    private javax.swing.JLabel marker0;
+    private javax.swing.JLabel marker1;
+    private javax.swing.JLabel marker2;
+    private javax.swing.JLabel marker3;
+    private javax.swing.JLabel marker4;
+    private javax.swing.JLabel note0;
+    private javax.swing.JLabel note1;
+    private javax.swing.JLabel note4;
+    private javax.swing.JLabel stop0;
+    private javax.swing.JLabel stop1;
+    private javax.swing.JLabel stop2;
+    private javax.swing.JLabel stop3;
+    private javax.swing.JLabel stop4;
+    private javax.swing.JPanel stopsPanel;
+    private javax.swing.JLabel time0;
+    private javax.swing.JLabel time1;
+    private javax.swing.JLabel time2;
+    private javax.swing.JLabel time3;
+    private javax.swing.JLabel time4;
     // End of variables declaration//GEN-END:variables
 }

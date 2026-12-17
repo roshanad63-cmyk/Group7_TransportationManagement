@@ -4,20 +4,805 @@
  */
 package view;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.Graphics;
+import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Nishant
  */
 public class Manage_Vehicle extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Manage_Vehicle.class.getName());
 
-    /**
-     * Creates new form Driver_Dashboard
-     */
-    public Manage_Vehicle() {
-        initComponents();
+    private record Vehicle(String name, String plate, String type, int capacity,
+                           String amenities, String status) {}
+
+    private static final int PAGE_SIZE = 7;
+    private final List<Vehicle> vehicles = new ArrayList<>();
+    private JButton[] pageButtons;
+    private int page;
+
+    private final SlidingViewport rows = new SlidingViewport();
+
+    private void styleControls() {
+        for (JButton button : new JButton[] {jButton1, jButton2, jButton3, jButton4, jButton5, jButton6}) {
+            button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+            button.setOpaque(true);
+            if (button != jButton1) button.setBackground(Color.WHITE);
+            button.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(new Color(194, 194, 194)),
+                    BorderFactory.createEmptyBorder(2, 6, 2, 6)));
+            button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        }
+        jButton2.setToolTipText("Previous page");
+        jButton6.setToolTipText("Next page");
+        var outline = BorderFactory.createLineBorder(new Color(194, 194, 194));
+        jScrollPane2.setBorder(outline);
+        jScrollPane2.setViewportBorder(null);
+        jTextField1.setBorder(BorderFactory.createCompoundBorder(outline,
+                BorderFactory.createEmptyBorder(0, 6, 0, 6)));
+        TripDetails.setFont(jTextField1.getFont());
+        TripDetails.setSelectionBackground(new Color(255, 220, 231));
+        TripDetails.setSelectionForeground(Color.BLACK);
+        jScrollPane2.setViewport(rows);
+        rows.setView(TripDetails);
+        rows.setBackground(Color.WHITE);
+        configureTable();
     }
+
+    private static final Color LINE = new Color(235, 222, 218);
+    private static final Color INK = new Color(35, 35, 35);
+    private static final Color RED = new Color(193, 32, 38);
+    private static final String SUMMARY = "Add, update and remove vehicles.";
+
+    private void configureTable() {
+        UpComingTripDetails.removeAll();
+        UpComingTripDetails.setLayout(new BorderLayout());
+        UpComingTripDetails.add(jScrollPane2);
+        jScrollPane2.setBorder(BorderFactory.createLineBorder(LINE));
+        jComboBox1.addItem("SUV");
+        jComboBox2.setModel(new DefaultComboBoxModel<>(new String[]{
+            "Any status", "Available", "Unavailable", "Maintenance"}));
+        for (JComponent input : new JComponent[]{jTextField1, jComboBox1, jComboBox2}) {
+            input.setFont(jLabel4.getFont().deriveFont(15f));
+            input.setBackground(Color.WHITE);
+        }
+        jLabel4.setFont(jLabel4.getFont().deriveFont(13f));
+        jLabel1.setFont(jLabel4.getFont());
+        jButton1.setFont(jLabel3.getFont().deriveFont(16f));
+        BtnManageProfile1.setText("Routes & Fares");
+        BtnSetting.setText("Settings");
+        BtnLogOut.setForeground(RED);
+        TripDetails.setModel(new DefaultTableModel(new String[]{
+                "Vehicle", "Plate", "Type", "Capacity", "Amenities", "Status", "", ""}, 0) {
+            @Override public boolean isCellEditable(int row, int col) { return col >= 6; }
+        });
+        TripDetails.setFont(jLabel4.getFont().deriveFont(14f));
+        TripDetails.setForeground(INK);
+        TripDetails.setGridColor(LINE);
+        TripDetails.setShowHorizontalLines(true);
+        TripDetails.setIntercellSpacing(new Dimension(0, 1));
+        TripDetails.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        var header = TripDetails.getTableHeader();
+        header.setPreferredSize(new Dimension(0, 40));
+        JLabel heading = new JLabel();
+        heading.setOpaque(true);
+        heading.setFont(jLabel3.getFont().deriveFont(13f));
+        heading.setBackground(new Color(251, 243, 240));
+        heading.setForeground(jLabel4.getForeground());
+        heading.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 0));
+        header.setDefaultRenderer((table, value, selected, focus, row, col) -> {
+            heading.setText(value.toString());
+            return heading;
+        });
+        int[] widths = {144, 155, 82, 90, 150, 125, 46, 68};
+        int[] minimum = {98, 115, 65, 80, 90, 112, 44, 62};
+        for (int i = 0; i < widths.length; i++) {
+            var column = TripDetails.getColumnModel().getColumn(i);
+            column.setPreferredWidth(widths[i]);
+            column.setMinWidth(minimum[i]);
+            if (i >= 6) {
+                RowAction action = new RowAction(i == 6);
+                column.setCellRenderer(action);
+                column.setCellEditor(action);
+            }
+        }
+        TripDetails.setDefaultRenderer(Object.class, new javax.swing.table.DefaultTableCellRenderer() {
+            @Override public java.awt.Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean selected, boolean focus, int row, int col) {
+                super.getTableCellRendererComponent(table, value, selected, focus, row, col);
+                setFont(table.getFont().deriveFont(col == 0 ? java.awt.Font.BOLD : java.awt.Font.PLAIN));
+                setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 4));
+                setToolTipText(value.toString());
+                return this;
+            }
+        });
+        JPanel statusCell = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 0));
+        JLabel badge = new JLabel();
+        badge.setFont(jLabel3.getFont().deriveFont(12f));
+        badge.setOpaque(true);
+        badge.setBorder(BorderFactory.createEmptyBorder(3, 7, 3, 7));
+        statusCell.add(badge);
+        TripDetails.getColumnModel().getColumn(5).setCellRenderer((t, value, selected, focus, row, col) -> {
+            boolean available = "Available".equals(value);
+            badge.setText(value.toString());
+            badge.setBackground(available ? new Color(222, 244, 228) : new Color(253, 225, 225));
+            badge.setForeground(available ? new Color(19, 123, 55) : RED);
+            statusCell.setBackground(selected ? t.getSelectionBackground() : Color.WHITE);
+            statusCell.setBorder(BorderFactory.createEmptyBorder(
+                    Math.max(0, (t.getRowHeight() - badge.getPreferredSize().height) / 2), 0, 0, 0));
+            return statusCell;
+        });
+        rows.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override public void componentResized(java.awt.event.ComponentEvent e) {
+                TripDetails.setRowHeight(Math.max(36, Math.min(50, rows.getHeight() / PAGE_SIZE)));
+                resizeColumns();
+            }
+        });
+        TripDetails.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            @Override public void mouseMoved(java.awt.event.MouseEvent e) {
+                boolean link = TripDetails.columnAtPoint(e.getPoint()) >= 6 && TripDetails.rowAtPoint(e.getPoint()) >= 0;
+                TripDetails.setCursor(java.awt.Cursor.getPredefinedCursor(link
+                        ? java.awt.Cursor.HAND_CURSOR : java.awt.Cursor.DEFAULT_CURSOR));
+            }
+        });
+    }
+
+    // Carry the vehicle with each action so filtered pages always target the correct record.
+    private class RowAction extends AbstractCellEditor implements javax.swing.table.TableCellRenderer,
+            javax.swing.table.TableCellEditor {
+        private final JButton button;
+        private Vehicle target;
+        RowAction(boolean edit) {
+            button = new JButton(edit ? "Edit" : "Delete");
+            button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+            button.setBorder(BorderFactory.createEmptyBorder());
+            button.setOpaque(true);
+            button.setFont(TripDetails.getFont().deriveFont(java.util.Map.of(
+                    java.awt.font.TextAttribute.UNDERLINE, java.awt.font.TextAttribute.UNDERLINE_ON)));
+            button.setForeground(edit ? new Color(190, 30, 90) : RED);
+            button.addActionListener(e -> {
+                Vehicle vehicle = target;
+                fireEditingCanceled();
+                if (edit) openVehicleForm(vehicle);
+                else deleteVehicle(vehicle);
+            });
+        }
+        public Object getCellEditorValue() { return target; }
+        public java.awt.Component getTableCellRendererComponent(JTable table, Object value,
+                boolean selected, boolean focus, int row, int col) {
+            button.setBackground(selected ? table.getSelectionBackground() : Color.WHITE);
+            return button;
+        }
+        public java.awt.Component getTableCellEditorComponent(JTable table, Object value,
+                boolean selected, int row, int col) {
+            target = (Vehicle) value;
+            return button;
+        }
+    }
+
+    private void deleteVehicle(Vehicle vehicle) {
+        JDialog dialog = new JDialog(this, "Delete vehicle", true);
+        dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        JPanel content = new JPanel(new BorderLayout(0, 18));
+        content.setBackground(Color.WHITE);
+        content.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(4, 0, 0, 0, jButton1.getBackground()),
+                BorderFactory.createEmptyBorder(20, 24, 22, 24)));
+
+        JLabel title = new JLabel("Delete this vehicle?");
+        title.setFont(jLabel3.getFont().deriveFont(22f));
+        title.setForeground(INK);
+        content.add(title, BorderLayout.NORTH);
+
+        JPanel details = new JPanel(new GridLayout(0, 1, 0, 4));
+        details.setBackground(jPanel1.getBackground());
+        details.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(LINE),
+                BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        for (String text : new String[]{vehicle.name(), "Plate number   " + vehicle.plate()}) {
+            JTextArea line = new JTextArea(text, 1, 28);
+            line.setEditable(false);
+            line.setFocusable(false);
+            line.setOpaque(false);
+            line.setLineWrap(true);
+            line.setWrapStyleWord(true);
+            line.setFont(details.getComponentCount() == 0
+                    ? jLabel3.getFont().deriveFont(16f) : jLabel4.getFont().deriveFont(14f));
+            line.setForeground(INK);
+            details.add(line);
+        }
+        JPanel body = new JPanel(new BorderLayout(0, 14));
+        body.setOpaque(false);
+        body.add(details, BorderLayout.CENTER);
+        JLabel warning = new JLabel("This removes the vehicle from the list and cannot be undone.");
+        warning.setFont(jLabel4.getFont());
+        warning.setForeground(jLabel4.getForeground());
+        body.add(warning, BorderLayout.SOUTH);
+        content.add(body, BorderLayout.CENTER);
+
+        JButton cancel = new JButton("Cancel");
+        JButton delete = new JButton("Delete vehicle");
+        cancel.setBackground(Color.WHITE);
+        cancel.setForeground(INK);
+        delete.setBackground(RED);
+        delete.setForeground(Color.WHITE);
+        JPanel actions = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 0, 0));
+        actions.setOpaque(false);
+        for (JButton button : new JButton[]{cancel, delete}) {
+            button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+            button.setOpaque(true);
+            button.setFont(jButton1.getFont().deriveFont(15f));
+            button.setBorder(BorderFactory.createLineBorder(button == cancel ? Color.LIGHT_GRAY : RED));
+            button.setPreferredSize(new Dimension(button == cancel ? 100 : 150, 40));
+            if (button == delete) actions.add(Box.createHorizontalStrut(12));
+            actions.add(button);
+        }
+        content.add(actions, BorderLayout.SOUTH);
+        cancel.addActionListener(e -> dialog.dispose());
+        delete.addActionListener(e -> {
+            dialog.dispose();
+            vehicles.remove(vehicle);
+            showList();
+        });
+        dialog.setContentPane(content);
+        dialog.getRootPane().setDefaultButton(cancel);
+        dialog.getRootPane().registerKeyboardAction(e -> dialog.dispose(),
+                KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
+        dialog.setResizable(false);
+        dialog.pack();
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+    }
+
+
+    private void showList() {
+        setListVisible(true);
+        UpComingTripDetails.add(jScrollPane2);
+        showPage(page);
+    }
+
+    private void setListVisible(boolean visible) {
+        if (TripDetails.isEditing()) TripDetails.getCellEditor().cancelCellEditing();
+        rows.stopSlide();
+        UpComingTripDetails.removeAll();
+        jLabel3.setText(visible ? "Vehicles" : "Edit Vehicle");
+        jLabel4.setText(SUMMARY);
+        for (JComponent control : new JComponent[] {jTextField1, jComboBox1, jComboBox2, jButton1,
+                jLabel1, jButton2, jButton3, jButton4, jButton5, jButton6}) {
+            control.setVisible(visible);
+        }
+        jPanel1.revalidate();
+        jPanel1.repaint();
+    }
+
+    private void resizeColumns() {
+        boolean narrow = rows.getWidth() < 680 && TripDetails.getRowCount() > 0;
+        int mode = narrow ? JTable.AUTO_RESIZE_OFF : JTable.AUTO_RESIZE_SUBSEQUENT_COLUMNS;
+        if (TripDetails.getAutoResizeMode() != mode) {
+            TripDetails.setAutoResizeMode(mode);
+            jScrollPane2.revalidate();
+        }
+    }
+
+    private void navigate(int target) {
+        if (target == page) return;
+        int direction = Integer.compare(target, page);
+        BufferedImage previous = rows.snapshot();
+        showPage(target);
+        rows.slide(previous, direction);
+    }
+
+    // Move only the table body. The header and paging controls stay stationary.
+    private static class SlidingViewport extends JViewport {
+        private BufferedImage previous;
+        private long start;
+        private int direction;
+        private double progress;
+        private final Timer timer = new Timer(15, e -> {
+            double elapsed = (System.nanoTime() - start) / 240_000_000.0;
+            progress = 1 - Math.pow(1 - elapsed, 3);
+            if (elapsed >= 1) stopSlide();
+            repaint();
+        });
+
+        BufferedImage snapshot() {
+            if (getWidth() <= 0 || getHeight() <= 0) return null;
+            BufferedImage image = new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_RGB);
+            Graphics g = image.createGraphics();
+            paint(g);
+            g.dispose();
+            return image;
+        }
+
+        void slide(BufferedImage image, int sign) {
+            if (image == null) return;
+            previous = image;
+            direction = sign;
+            progress = 0;
+            start = System.nanoTime();
+            timer.restart();
+            repaint();
+        }
+
+        void stopSlide() {
+            timer.stop();
+            previous = null;
+            repaint();
+        }
+
+        @Override protected void paintChildren(Graphics g) {
+            if (previous == null) {
+                super.paintChildren(g);
+                return;
+            }
+            int offset = direction * (int) Math.round(getWidth() * progress);
+            g.drawImage(previous, -offset, 0, getWidth(), getHeight(), null);
+            Graphics incoming = g.create(direction * getWidth() - offset, 0, getWidth(), getHeight());
+            super.paintChildren(incoming);
+            incoming.dispose();
+        }
+    }
+
+
+    public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
+        ViewIcons.setUserProfile(jLabel25, jLabel26, jLabel27, displayName, role, photo);
+    }
+
+    // Default display profile for Run File until login is connected.
+    public Manage_Vehicle() {
+        this("Prakash Adhakari", "Administrator", null);
+    }
+
+    public Manage_Vehicle(String displayName, String role, BufferedImage photo) {
+        initComponents();
+        // NetBeans previews use PNGs. Use scalable artwork at runtime.
+        BtnDashboard.setIcon(ViewIcons.DASHBOARD);
+        BtnMyTrip.setIcon(ViewIcons.VEHICLES);
+        BtnNotifications.setIcon(ViewIcons.USERS);
+        BtnManageProfile.setIcon(ViewIcons.DRIVERS);
+        BtnLogOut.setIcon(ViewIcons.LOGOUT);
+        BtnSetting.setIcon(ViewIcons.SETTINGS);
+        BtnManageProfile1.setIcon(ViewIcons.ROUTES);
+        BtnManageProfile2.setIcon(ViewIcons.TRIPS);
+        BtnManageProfile3.setIcon(ViewIcons.REPORTS);
+        BtnManageProfile4.setIcon(ViewIcons.PROFILE);
+        BtnManageProfile5.setIcon(ViewIcons.PROFILE);
+        jButton1.setIcon(ViewIcons.ADD_VEHICLE);
+        jLabel28.setIcon(ViewIcons.BELL);
+        ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
+        setUserProfile(displayName, role, photo);
+        styleControls();
+        setTitle("Manage Vehicles");
+        setMinimumSize(new Dimension(820, 520));
+        java.awt.Rectangle screen = java.awt.GraphicsEnvironment
+                .getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        setSize(Math.min(getWidth(), screen.width), Math.min(getHeight(), screen.height));
+        setLocationRelativeTo(null);
+        TripDetails.setRowHeight(48);
+        TripDetails.setFillsViewportHeight(true);
+        TripDetails.getTableHeader().setReorderingAllowed(false);
+        fitButton(jButton1, 165, 40);
+        fitButton(jButton2, 32, 32);
+        fitButton(jButton6, 32, 32);
+        configureSearchFeedback();
+        String hint = jLabel4.getText();
+        jLabel4.setText(SUMMARY);
+        jTextField1.getAccessibleContext().setAccessibleName(hint);
+        jTextField1.setToolTipText(hint + ". Press Esc to clear search and filters.");
+        jTextField1.setForeground(jLabel3.getForeground());
+        addPlaceholder(jTextField1, hint);
+        jTextField1.getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) { showPage(0); }
+            public void removeUpdate(DocumentEvent e) { showPage(0); }
+            public void changedUpdate(DocumentEvent e) { showPage(0); }
+        });
+        jComboBox1.addActionListener(e -> showPage(0));
+        jComboBox2.addActionListener(e -> showPage(0));
+        pageButtons = new JButton[] {jButton3, jButton4, jButton5};
+        for (JButton button : pageButtons) {
+            button.addActionListener(e -> navigate(Integer.parseInt(button.getText()) - 1));
+        }
+        jButton6.addActionListener(e -> navigate(page + 1));
+        showPage(0);
+    }
+
+    // Include the look and feel's padding, icon and font metrics at the current scale.
+    private static void fitButton(JButton button, int minWidth, int minHeight) {
+        Dimension natural = button.getUI().getPreferredSize(button);
+        button.setPreferredSize(new Dimension(Math.max(minWidth, natural.width + 6),
+                Math.max(minHeight, natural.height)));
+    }
+
+    private final JPanel emptyState = new JPanel(new java.awt.GridBagLayout());
+    private final JLabel emptyTitle = new JLabel("", SwingConstants.CENTER);
+    private final JLabel emptyHint = new JLabel("", SwingConstants.CENTER);
+    private final JButton clearSearch = new JButton("Clear search and filters");
+
+    private void configureSearchFeedback() {
+        emptyState.setBackground(Color.WHITE);
+        JPanel message = new JPanel(new BorderLayout(0, 10));
+        message.setOpaque(false);
+        emptyTitle.setFont(jLabel3.getFont().deriveFont(17f));
+        emptyHint.setFont(jLabel4.getFont().deriveFont(13f));
+        emptyHint.setForeground(jLabel4.getForeground());
+        clearSearch.setPreferredSize(new Dimension(270, 34));
+        clearSearch.setBackground(jButton1.getBackground());
+        clearSearch.setFont(jButton1.getFont().deriveFont(13f));
+        clearSearch.addActionListener(e -> resetSearch());
+        message.add(emptyTitle, BorderLayout.NORTH);
+        message.add(emptyHint, BorderLayout.CENTER);
+        message.add(clearSearch, BorderLayout.SOUTH);
+        emptyState.add(message);
+        TripDetails.setLayout(new BorderLayout());
+        TripDetails.add(emptyState, BorderLayout.CENTER);
+        jTextField1.registerKeyboardAction(e -> resetSearch(),
+                KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_FOCUSED);
+    }
+
+    private void resetSearch() {
+        jTextField1.setText("");
+        jComboBox1.setSelectedIndex(0);
+        jComboBox2.setSelectedIndex(0);
+        showPage(0);
+        jTextField1.requestFocusInWindow();
+    }
+
+    private void updateSearchFeedback(int count) {
+        emptyState.setVisible(count == 0);
+        if (count == 0) {
+            boolean noVehicles = vehicles.isEmpty();
+            emptyTitle.setText(noVehicles ? "No vehicles added yet" : "No matching vehicles");
+            emptyHint.setText(noVehicles ? "Click Add Vehicle to begin."
+                    : "Try another name or plate.");
+            clearSearch.setVisible(!noVehicles || !jTextField1.getText().isEmpty()
+                    || jComboBox1.getSelectedIndex() != 0 || jComboBox2.getSelectedIndex() != 0);
+        }
+    }
+
+
+    private void showPage(int requested) {
+        rows.stopSlide();
+        if (TripDetails.isEditing()) TripDetails.getCellEditor().cancelCellEditing();
+        String query = jTextField1.getText().strip().toLowerCase(Locale.ROOT);
+        List<Vehicle> matches = vehicles.stream()
+                .filter(v -> v.name().toLowerCase(Locale.ROOT).contains(query)
+                          || v.plate().toLowerCase(Locale.ROOT).contains(query))
+                .filter(v -> jComboBox1.getSelectedIndex() == 0 || v.type().equals(jComboBox1.getSelectedItem()))
+                .filter(v -> jComboBox2.getSelectedIndex() == 0 || v.status().equals(jComboBox2.getSelectedItem()))
+                .toList();
+
+        int count = matches.size();
+        updateSearchFeedback(count);
+
+        int pages = Math.max(1, (count + PAGE_SIZE - 1) / PAGE_SIZE);
+        page = Math.max(0, Math.min(requested, pages - 1));
+        int start = page * PAGE_SIZE;
+        int end = Math.min(start + PAGE_SIZE, count);
+        DefaultTableModel model = (DefaultTableModel) TripDetails.getModel();
+        model.setRowCount(0);
+        for (Vehicle v : matches.subList(start, end)) {
+            model.addRow(new Object[] {v.name(), v.plate(), v.type(), v.capacity(), v.amenities(), v.status(), v, v});
+        }
+        resizeColumns();
+        jLabel1.setText(count == 0 ? "0 vehicles" : "Showing " + (start + 1) + "-" + end
+                + " of " + count + (count == 1 ? " vehicle" : " vehicles"));
+        jButton2.setEnabled(page > 0);
+        jButton6.setEnabled(page + 1 < pages);
+        int first = Math.max(0, Math.min(page - 1, pages - pageButtons.length));
+        for (int i = 0; i < pageButtons.length; i++) {
+            JButton button = pageButtons[i];
+            int index = first + i;
+            button.setText(String.valueOf(index + 1));
+            fitButton(button, 32, 32);
+            button.setEnabled(index < pages);
+            button.setBackground(index == page ? jButton1.getBackground() : jButton2.getBackground());
+        }
+        jScrollPane2.getViewport().setViewPosition(new java.awt.Point());
+    }
+
+    // Use the same choices as the filters, skipping "All types" and "Any status".
+    private JComboBox<String> choices(JComboBox<String> filter) {
+        JComboBox<String> box = new JComboBox<>();
+        for (int i = 1; i < filter.getItemCount(); i++) {
+            box.addItem(filter.getItemAt(i));
+        }
+        return box;
+    }
+
+    // A separate label keeps the hint out of searches and saved vehicle data.
+    private void addPlaceholder(JTextField field, String hint) {
+        JLabel placeholder = new JLabel(hint);
+        placeholder.setFont(field.getFont());
+        placeholder.setForeground(jLabel4.getForeground());
+        field.setLayout(new BorderLayout());
+        field.add(placeholder, BorderLayout.CENTER);
+        Runnable refresh = () -> placeholder.setVisible(
+                !field.isFocusOwner() && field.getDocument().getLength() == 0);
+        field.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override public void focusGained(java.awt.event.FocusEvent e) { refresh.run(); }
+            @Override public void focusLost(java.awt.event.FocusEvent e) { refresh.run(); }
+        });
+        field.getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) { refresh.run(); }
+            public void removeUpdate(DocumentEvent e) { refresh.run(); }
+            public void changedUpdate(DocumentEvent e) { refresh.run(); }
+        });
+        refresh.run();
+    }
+
+    private JPanel card(String title, JComponent body) {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(Color.WHITE);
+        panel.setBorder(BorderFactory.createLineBorder(LINE));
+        JLabel heading = new JLabel(title);
+        heading.setFont(jLabel3.getFont().deriveFont(17f));
+        heading.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 1, 0, LINE),
+                BorderFactory.createEmptyBorder(10, 18, 10, 18)));
+        panel.add(heading, BorderLayout.NORTH);
+        panel.add(body, BorderLayout.CENTER);
+        return panel;
+    }
+
+    private void displayEditor(Vehicle vehicle, JPanel details) {
+        setListVisible(false);
+        jLabel4.setText("Editing " + vehicle.name());
+        JButton delete = new JButton("Delete vehicle");
+        delete.setFont(jButton1.getFont());
+        delete.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+        delete.setOpaque(true);
+        delete.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+        delete.setForeground(RED);
+        delete.setBackground(Color.WHITE);
+        delete.setPreferredSize(new Dimension(200, 40));
+        delete.addActionListener(e -> deleteVehicle(vehicle));
+        JTextArea note = new JTextArea("Deleting a vehicle is permanent. Reassign any scheduled trips first.");
+        note.setFont(jLabel4.getFont());
+        note.setForeground(jLabel4.getForeground());
+        note.setEditable(false);
+        note.setFocusable(false);
+        note.setLineWrap(true);
+        note.setWrapStyleWord(true);
+        note.setRows(3);
+        note.setColumns(20);
+        JPanel warning = new JPanel(new BorderLayout(0, 10));
+        warning.setBackground(Color.WHITE);
+        warning.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        warning.add(note, BorderLayout.CENTER);
+        warning.add(delete, BorderLayout.SOUTH);
+        JPanel removal = new JPanel(new BorderLayout());
+        removal.setBackground(Color.WHITE);
+        removal.add(warning, BorderLayout.NORTH);
+        JPanel left = card("Vehicle details", details);
+        JPanel right = card("Remove vehicle", removal);
+        // Size both cards from the viewport so a narrow editor scrolls vertically only.
+        JPanel canvas = new JPanel(null) {
+            private int availableWidth() {
+                return getParent() == null ? 0 : getParent().getWidth();
+            }
+
+            @Override public Dimension getPreferredSize() {
+                int h = left.getPreferredSize().height;
+                if (availableWidth() < 810) h += 14 + right.getPreferredSize().height;
+                return new Dimension(0, h);
+            }
+
+            @Override public void doLayout() {
+                int width = getWidth();
+                int height = left.getPreferredSize().height;
+                if (width < 810) {
+                    left.setBounds(0, 0, width, height);
+                    right.setBounds(0, height + 14, width, right.getPreferredSize().height);
+                } else {
+                    int split = (int) ((width - 18) * 0.64);
+                    left.setBounds(0, 0, split, height);
+                    right.setBounds(split + 18, 0, width - split - 18, height);
+                }
+            }
+        };
+        canvas.add(left);
+        canvas.add(right);
+        canvas.setBackground(jPanel1.getBackground());
+        JScrollPane scroll = new JScrollPane(canvas);
+        scroll.setBorder(null);
+        scroll.getVerticalScrollBar().setUnitIncrement(18);
+        UpComingTripDetails.add(scroll);
+        UpComingTripDetails.revalidate();
+    }
+
+    private final Icon checkIcon = new Icon() {
+        public int getIconWidth() { return 20; }
+        public int getIconHeight() { return 20; }
+        public void paintIcon(java.awt.Component c, Graphics graphics, int x, int y) {
+            var g = (java.awt.Graphics2D) graphics.create();
+            g.translate(x, y);
+            if (((JCheckBox) c).isSelected()) {
+                g.setColor(jButton1.getBackground());
+                g.fillRect(0, 0, 20, 20);
+                g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+                        java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+                g.setColor(INK);
+                g.setStroke(new java.awt.BasicStroke(2));
+                g.drawPolyline(new int[]{4, 9, 16}, new int[]{10, 15, 5}, 3);
+            } else {
+                g.setColor(Color.LIGHT_GRAY);
+                g.drawRect(0, 0, 19, 19);
+            }
+            g.dispose();
+        }
+    };
+
+    private void openVehicleForm(Vehicle original) {
+        boolean editing = original != null;
+        JPanel content = new JPanel(new BorderLayout(0, 10));
+        content.setBackground(Color.WHITE);
+        content.setBorder(BorderFactory.createEmptyBorder(14, 18, 16, 18));
+        JDialog dialog = editing ? null : new JDialog(this, "Add Vehicle", true);
+        if (!editing) {
+            dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            JLabel title = new JLabel("Add Vehicle", jButton1.getIcon(), SwingConstants.LEADING);
+            title.setIconTextGap(10);
+            title.setFont(jLabel3.getFont());
+            content.add(title, BorderLayout.NORTH);
+        }
+        JTextField name = new JTextField();
+        JTextField plate = new JTextField();
+        JComboBox<String> type = choices(jComboBox1);
+        JTextField capacity = new JTextField();
+        JTextField amenities = new JTextField();
+        JComboBox<String> status = choices(jComboBox2);
+        String[] shortNames = {"AC", "WiFi", "Charging", "Luggage rack"};
+        String[] descriptions = {"Air conditioning", "WiFi", "Charging ports", "Luggage rack"};
+        JCheckBox[] checks = new JCheckBox[shortNames.length];
+        JPanel options = new JPanel(new GridLayout(2, 2, 10, 2));
+        options.setOpaque(false);
+        List<String> extras = new ArrayList<>();
+        if (editing) {
+            name.setText(original.name());
+            plate.setText(original.plate());
+            type.setSelectedItem(original.type());
+            capacity.setText(String.valueOf(original.capacity()));
+            status.setSelectedItem(original.status());
+            for (String item : original.amenities().split(",")) {
+                if (!item.isBlank()) extras.add(item.strip());
+            }
+        }
+        for (int i = 0; i < checks.length; i++) {
+            checks[i] = new JCheckBox(descriptions[i], extras.remove(shortNames[i]));
+            checks[i].setFont(jLabel4.getFont());
+            checks[i].setOpaque(false);
+            checks[i].setIcon(checkIcon);
+            checks[i].setSelectedIcon(checkIcon);
+            options.add(checks[i]);
+        }
+        amenities.setText(String.join(", ", extras));
+        JPanel form = new JPanel(new GridLayout(3, 2, 18, 12));
+        form.setOpaque(false);
+        String[] labels = {"Vehicle name", "Plate number", "Type", "Seating capacity",
+                           "Status", "Other amenities (optional)"};
+        JComponent[] fields = {name, plate, type, capacity, status, amenities};
+        for (int i = 0; i < fields.length; i++) {
+            JPanel group = new JPanel(new BorderLayout(0, 5));
+            group.setOpaque(false);
+            JLabel label = new JLabel(labels[i]);
+            label.setFont(jLabel3.getFont().deriveFont(14f));
+            label.setLabelFor(fields[i]);
+            fields[i].setFont(jTextField1.getFont());
+            if (fields[i] instanceof JTextField text) text.setBorder(jTextField1.getBorder());
+            fields[i].setPreferredSize(new Dimension(212, 42));
+            group.add(label, BorderLayout.NORTH);
+            group.add(fields[i], BorderLayout.CENTER);
+            form.add(group);
+        }
+        addPlaceholder(name, "e.g. City Express");
+        addPlaceholder(plate, "e.g. BA 1 PA 1234");
+        addPlaceholder(capacity, "e.g. 32");
+        addPlaceholder(amenities, "e.g. 4x4");
+        JPanel inputs = new JPanel(new BorderLayout(0, 14));
+        inputs.setOpaque(false);
+        inputs.add(form, BorderLayout.CENTER);
+        JPanel amenitiesGroup = new JPanel(new BorderLayout(0, 4));
+        amenitiesGroup.setOpaque(false);
+        JLabel heading = new JLabel("Amenities");
+        heading.setFont(jLabel3.getFont().deriveFont(14f));
+        amenitiesGroup.add(heading, BorderLayout.NORTH);
+        amenitiesGroup.add(options, BorderLayout.CENTER);
+        inputs.add(amenitiesGroup, BorderLayout.SOUTH);
+        content.add(inputs, BorderLayout.CENTER);
+
+        JLabel error = new JLabel(" ");
+        error.setFont(jLabel4.getFont());
+        error.setForeground(RED);
+        JButton cancel = new JButton("Cancel");
+        JButton save = new JButton(editing ? "Save vehicle" : "Add Vehicle");
+        cancel.setBackground(Color.WHITE);
+        save.setBackground(jButton1.getBackground());
+        for (JButton b : new JButton[]{cancel, save}) {
+            b.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+            b.setOpaque(true);
+            b.setFont(jButton1.getFont());
+            b.setBorder(BorderFactory.createLineBorder(b == cancel ? Color.LIGHT_GRAY : b.getBackground()));
+            b.setPreferredSize(new Dimension(b == cancel ? 100 : 150, 40));
+        }
+        JPanel actions = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 6, 0));
+        actions.setOpaque(false);
+        actions.add(cancel);
+        actions.add(save);
+        JPanel footer = new JPanel(new BorderLayout(0, 4));
+        footer.setOpaque(false);
+        footer.add(error, BorderLayout.NORTH);
+        footer.add(actions, BorderLayout.SOUTH);
+        content.add(footer, BorderLayout.SOUTH);
+        cancel.addActionListener(e -> {
+            if (editing) showList();
+            else dialog.dispose();
+        });
+
+        save.addActionListener(e -> {
+            String vehicleName = name.getText().strip();
+            String number = plate.getText().strip();
+            if (vehicleName.isEmpty() || number.isEmpty()) {
+                error.setText("Enter a vehicle name and plate number.");
+                (vehicleName.isEmpty() ? name : plate).requestFocusInWindow();
+                return;
+            }
+            int seats;
+            try {
+                seats = Integer.parseInt(capacity.getText().strip());
+                if (seats < 1) throw new NumberFormatException();
+            } catch (NumberFormatException ex) {
+                error.setText("Capacity must be a positive whole number.");
+                capacity.requestFocusInWindow();
+                return;
+            }
+            if (vehicles.stream().anyMatch(v -> v != original && v.plate().equalsIgnoreCase(number))) {
+                error.setText("That plate number is already in the table.");
+                plate.requestFocusInWindow();
+                return;
+            }
+            List<String> chosen = new ArrayList<>();
+            for (int i = 0; i < checks.length; i++) {
+                if (checks[i].isSelected()) chosen.add(shortNames[i]);
+            }
+            if (!amenities.getText().isBlank()) chosen.add(amenities.getText().strip());
+            Vehicle saved = new Vehicle(vehicleName, number, (String) type.getSelectedItem(),
+                    seats, String.join(", ", chosen), (String) status.getSelectedItem());
+            if (editing) {
+                vehicles.set(vehicles.indexOf(original), saved);
+                showList();
+            } else {
+                vehicles.add(0, saved);
+                resetSearch();
+                TripDetails.setRowSelectionInterval(0, 0);
+                dialog.dispose();
+            }
+        });
+        if (editing) {
+            displayEditor(original, content);
+            return;
+        }
+        dialog.setContentPane(content);
+        dialog.getRootPane().setDefaultButton(save);
+        dialog.getRootPane().registerKeyboardAction(e -> dialog.dispose(),
+                KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
+        dialog.pack();
+        dialog.setResizable(false);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -86,7 +871,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnDashboard.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnDashboard.setForeground(new java.awt.Color(25, 25, 25));
-        BtnDashboard.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\layout-grid.png")); // NOI18N
+        BtnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/dashboard.png"))); // NOI18N
         BtnDashboard.setText("    Dashboard");
         BtnDashboard.setBorder(null);
         BtnDashboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -96,7 +881,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         BtnMyTrip.setBackground(new java.awt.Color(255, 133, 169));
         BtnMyTrip.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         BtnMyTrip.setForeground(new java.awt.Color(25, 25, 25));
-        BtnMyTrip.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\bus-front.png")); // NOI18N
+        BtnMyTrip.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/vehicles.png"))); // NOI18N
         BtnMyTrip.setText("    Vehicles");
         BtnMyTrip.setBorder(null);
         BtnMyTrip.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -105,7 +890,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnNotifications.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnNotifications.setForeground(new java.awt.Color(25, 25, 25));
-        BtnNotifications.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\users-round.png")); // NOI18N
+        BtnNotifications.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/users.png"))); // NOI18N
         BtnNotifications.setText("    Users");
         BtnNotifications.setBorder(null);
         BtnNotifications.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -114,7 +899,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnManageProfile.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\steering-wheel.png")); // NOI18N
+        BtnManageProfile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/drivers.png"))); // NOI18N
         BtnManageProfile.setText("    Drivers & Helpers");
         BtnManageProfile.setBorder(null);
         BtnManageProfile.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -123,7 +908,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnLogOut.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnLogOut.setForeground(new java.awt.Color(25, 25, 25));
-        BtnLogOut.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\log-out.png")); // NOI18N
+        BtnLogOut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/logout.png"))); // NOI18N
         BtnLogOut.setText("    Log Out");
         BtnLogOut.setBorder(null);
         BtnLogOut.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -132,7 +917,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnSetting.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnSetting.setForeground(new java.awt.Color(25, 25, 25));
-        BtnSetting.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\sun.png")); // NOI18N
+        BtnSetting.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/settings.png"))); // NOI18N
         BtnSetting.setText("    Setting");
         BtnSetting.setBorder(null);
         BtnSetting.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -140,7 +925,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnManageProfile1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile1.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile1.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\map-pin.png")); // NOI18N
+        BtnManageProfile1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/routes.png"))); // NOI18N
         BtnManageProfile1.setText("    Routes & Fairs");
         BtnManageProfile1.setBorder(null);
         BtnManageProfile1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -148,7 +933,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnManageProfile2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile2.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile2.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\calendar.png")); // NOI18N
+        BtnManageProfile2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/trips.png"))); // NOI18N
         BtnManageProfile2.setText("    Trips");
         BtnManageProfile2.setBorder(null);
         BtnManageProfile2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -156,7 +941,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnManageProfile3.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile3.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile3.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\chart-column.png")); // NOI18N
+        BtnManageProfile3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/reports.png"))); // NOI18N
         BtnManageProfile3.setText("    Reports");
         BtnManageProfile3.setBorder(null);
         BtnManageProfile3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -164,7 +949,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnManageProfile4.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile4.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile4.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\user-round.png")); // NOI18N
+        BtnManageProfile4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/profile.png"))); // NOI18N
         BtnManageProfile4.setText("    Manage Profile");
         BtnManageProfile4.setBorder(null);
         BtnManageProfile4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -172,7 +957,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         BtnManageProfile5.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile5.setForeground(new java.awt.Color(25, 25, 25));
-        BtnManageProfile5.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\user-round.png")); // NOI18N
+        BtnManageProfile5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/staff.png"))); // NOI18N
         BtnManageProfile5.setText("    Staff");
         BtnManageProfile5.setBorder(null);
         BtnManageProfile5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -201,8 +986,8 @@ public class Manage_Vehicle extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(59, 59, 59)
-                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(54, 54, 54)
+                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addContainerGap()
                                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -215,32 +1000,32 @@ public class Manage_Vehicle extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(12, 12, 12)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(BtnDashboard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnDashboard, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(BtnMyTrip, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnMyTrip, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(BtnNotifications, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnNotifications, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(BtnManageProfile5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnManageProfile5, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(BtnManageProfile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnManageProfile, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(BtnManageProfile1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnManageProfile1, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(BtnManageProfile2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnManageProfile2, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(BtnManageProfile3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnManageProfile3, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(BtnManageProfile4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnManageProfile4, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 121, Short.MAX_VALUE)
-                .addComponent(BtnSetting, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnSetting, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(BtnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BtnLogOut, 26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20))
         );
 
@@ -249,33 +1034,22 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel4.setText("Edit, Update or remove vehicle.");
+        jLabel4.setText("Search by name or plate");
 
         UpComingTripDetails.setBackground(new java.awt.Color(255, 255, 255));
         UpComingTripDetails.setPreferredSize(new java.awt.Dimension(584, 420));
 
-        jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
-
         TripDetails.setForeground(new java.awt.Color(112, 112, 112));
         TripDetails.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+
             },
             new String [] {
-                "Vehicle", "Plate", "Type", "Capacity", "Amenities", "Status", ""
+                "Vehicle", "Plate", "Type", "Capacity", "Amenities", "Status"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
+                false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -283,7 +1057,6 @@ public class Manage_Vehicle extends javax.swing.JFrame {
             }
         });
         TripDetails.setGridColor(new java.awt.Color(232, 224, 221));
-        TripDetails.setPreferredSize(new java.awt.Dimension(548, 421));
         TripDetails.setShowGrid(false);
         jScrollPane2.setViewportView(TripDetails);
 
@@ -300,7 +1073,6 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         jTextField1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(112, 112, 112));
-        jTextField1.setText("Search by name or plate");
         jTextField1.setPreferredSize(new java.awt.Dimension(240, 42));
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
@@ -314,7 +1086,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         jButton1.setBackground(new java.awt.Color(255, 133, 169));
         jButton1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Add-1--Streamline-Core (1).png")); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/add_vehicle.png"))); // NOI18N
         jButton1.setText("Add Vehicle");
         jButton1.setIconTextGap(8);
         jButton1.setPreferredSize(new java.awt.Dimension(165, 40));
@@ -322,7 +1094,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel1.setText("Showing 1-12 of 12 trips.");
+        jLabel1.setText("0 vehicles");
 
         jButton2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jButton2.setText("<");
@@ -355,9 +1127,9 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         jLabel26.setForeground(new java.awt.Color(112, 112, 112));
         jLabel26.setText("Administrator");
 
-        jLabel27.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Pictures\\Screenshots\\Screenshot 2026-12-09 100622.png")); // NOI18N
+        jLabel27.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/pa.png"))); // NOI18N
 
-        jLabel28.setIcon(new javax.swing.ImageIcon("C:\\Users\\Nishant\\Documents\\Icons\\Icon\\bell.png")); // NOI18N
+        jLabel28.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/bell.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -393,18 +1165,19 @@ public class Manage_Vehicle extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(30, 30, 30)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 236, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(30, 30, 30)
+                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(15, 15, 15)
                                 .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(30, 30, 30)
-                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(15, 15, 15)
+                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 665, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel4, 160, 665, Short.MAX_VALUE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(UpComingTripDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 905, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(UpComingTripDetails, 0, 905, Short.MAX_VALUE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -416,17 +1189,16 @@ public class Manage_Vehicle extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addContainerGap(23, Short.MAX_VALUE))
+                                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(33, 33, 33)
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel3, 110, 275, 275)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(23, 23, 23))))
+                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(23, 23, 23))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 959, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(240, 240, 240)
+                .addComponent(jSeparator2, 0, 959, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -442,13 +1214,12 @@ public class Manage_Vehicle extends javax.swing.JFrame {
                     .addComponent(jLabel4)
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(UpComingTripDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 413, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(UpComingTripDetails, 60, 458, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
@@ -457,7 +1228,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
                     .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(63, Short.MAX_VALUE))
+                .addGap(18, 18, 18))
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 718, Short.MAX_VALUE)
         );
 
@@ -465,15 +1236,11 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addComponent(jPanel1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addComponent(jPanel1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -500,40 +1267,27 @@ public class Manage_Vehicle extends javax.swing.JFrame {
     }//GEN-LAST:event_BtnManageProfileActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
-        // TODO add your handling code here:
+        showPage(0);
+        if (TripDetails.getRowCount() > 0) {
+            TripDetails.setRowSelectionInterval(0, 0);
+        } else {
+            jTextField1.selectAll();
+        }
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+        navigate(page - 1);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        openVehicleForm(null);
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Manage_Vehicle().setVisible(true));
+        ViewTheme.launch(Manage_Vehicle::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
