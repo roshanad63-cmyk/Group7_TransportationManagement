@@ -4,12 +4,14 @@
  */
 package view;
 
+import dao.VehicleManagementDao;
+import dao.VehicleManagementDao.Vehicle;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.GridLayout;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -23,10 +25,68 @@ import javax.swing.table.DefaultTableModel;
  * @author Nishant
  */
 public class Manage_Vehicle extends javax.swing.JFrame {
-    
 
-    private record Vehicle(String name, String plate, String type, int capacity,
-                           String amenities, String status) {}
+    private final VehicleManagementDao database = new VehicleManagementDao();
+    private boolean connected;
+
+    // Keep the event dispatch thread available while MySQL performs a request.
+    private <T> T request(java.awt.Window owner, java.util.concurrent.Callable<T> task) {
+        JDialog wait = new JDialog(owner, "Gati", java.awt.Dialog.ModalityType.APPLICATION_MODAL);
+        wait.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        JLabel message = new JLabel("Working with MySQL...");
+        message.setBorder(BorderFactory.createEmptyBorder(18, 32, 18, 32));
+        wait.add(message);
+        wait.pack();
+        wait.setLocationRelativeTo(owner);
+        SwingWorker<T, Void> worker = new SwingWorker<>() {
+            protected T doInBackground() throws Exception { return task.call(); }
+            protected void done() { wait.dispose(); }
+        };
+        worker.execute();
+        wait.setVisible(true);
+        try {
+            return worker.get();
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+        } catch (java.util.concurrent.ExecutionException ex) {
+            Throwable cause = ex.getCause();
+            String detail = cause.getMessage();
+            if (cause instanceof SQLException sql) {
+                detail = switch (sql.getErrorCode()) {
+                    case 1045 -> "MySQL rejected the username or password.";
+                    case 1049, 1146 -> "Check that the gati database and vehicles table exist on this MySQL server.";
+                    case 1062 -> "That plate number is already registered.";
+                    case 1451 -> "This vehicle has trips. Mark it Unavailable instead.";
+                    case 1406 -> "One of the fields exceeds the database length limit.";
+                    default -> sql.getSQLState() != null && sql.getSQLState().startsWith("08")
+                        ? "Cannot reach MySQL. Check the server and port, then try again." : detail;
+                };
+            }
+            JOptionPane.showMessageDialog(owner, detail, "Gati database", JOptionPane.ERROR_MESSAGE);
+        }
+        return null;
+    }
+
+    private void loadVehicles() {
+        List<Vehicle> loaded = request(this, database::load);
+        connected = loaded != null;
+        jButton1.setEnabled(true);
+        jButton1.setIcon(connected ? ViewIcons.ADD_VEHICLE : null);
+        jButton1.setText(connected ? "Add Vehicle" : "Reconnect");
+        jTextField1.setEnabled(connected);
+        jComboBox1.setEnabled(connected);
+        jComboBox2.setEnabled(connected);
+        vehicles.clear();
+        if (connected) {
+            vehicles.addAll(loaded);
+            // Preserve existing database types even when they aren't in the form's preset list.
+            DefaultComboBoxModel<String> types = (DefaultComboBoxModel<String>) jComboBox1.getModel();
+            for (Vehicle vehicle : loaded) {
+                if (types.getIndexOf(vehicle.type()) < 0) types.addElement(vehicle.type());
+            }
+        }
+        showPage(0);
+    }
 
     private static final int PAGE_SIZE = 7;
     private final List<Vehicle> vehicles = new ArrayList<>();
@@ -66,6 +126,37 @@ public class Manage_Vehicle extends javax.swing.JFrame {
     private static final Color RED = new Color(193, 32, 38);
     private static final String SUMMARY = "Add, update and remove vehicles.";
 
+    // Keep the form's vertical groups and component hierarchy. Allow the filter row
+    // to shrink below its 664 px design width without pushing the pager off screen.
+    private void configureWidths() {
+        GroupLayout layout = (GroupLayout) jPanel1.getLayout();
+        int fixed = GroupLayout.PREFERRED_SIZE;
+        int expand = Short.MAX_VALUE;
+        var pager = layout.createSequentialGroup().addComponent(jLabel1, 0, 229, expand);
+        for (JButton button : new JButton[]{jButton2, jButton3, jButton4, jButton5, jButton6}) {
+            pager.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                    .addComponent(button, fixed, fixed, fixed);
+        }
+        var main = layout.createParallelGroup()
+                .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel3, 110, 275, expand)
+                        .addComponent(jPanel5, fixed, fixed, fixed))
+                .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel4, 0, 665, expand)
+                        .addComponent(jButton1, fixed, fixed, fixed))
+                .addGroup(layout.createSequentialGroup()
+                        .addComponent(jTextField1, 150, 330, 330).addGap(15)
+                        .addComponent(jComboBox1, 110, 152, 152).addGap(15)
+                        .addComponent(jComboBox2, 132, 152, 152))
+                .addComponent(UpComingTripDetails, 0, 905, expand)
+                .addGroup(pager);
+        layout.setHorizontalGroup(layout.createSequentialGroup()
+                .addComponent(jPanel2, fixed, fixed, fixed)
+                .addGroup(layout.createParallelGroup()
+                        .addComponent(jSeparator2)
+                        .addGroup(layout.createSequentialGroup().addGap(30).addGroup(main).addGap(23))));
+    }
+
     private void configureTable() {
         UpComingTripDetails.removeAll();
         UpComingTripDetails.setLayout(new BorderLayout());
@@ -73,7 +164,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         jScrollPane2.setBorder(BorderFactory.createLineBorder(LINE));
         jComboBox1.addItem("SUV");
         jComboBox2.setModel(new DefaultComboBoxModel<>(new String[]{
-            "Any status", "Available", "Unavailable", "Maintenance"}));
+            "Any status", "Available", "Unavailable"}));
         for (JComponent input : new JComponent[]{jTextField1, jComboBox1, jComboBox2}) {
             input.setFont(jLabel4.getFont().deriveFont(15f));
             input.setBackground(Color.WHITE);
@@ -195,68 +286,19 @@ public class Manage_Vehicle extends javax.swing.JFrame {
     private void deleteVehicle(Vehicle vehicle) {
         JDialog dialog = new JDialog(this, "Delete vehicle", true);
         dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        JPanel content = new JPanel(new BorderLayout(0, 18));
-        content.setBackground(Color.WHITE);
-        content.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(4, 0, 0, 0, jButton1.getBackground()),
-                BorderFactory.createEmptyBorder(20, 24, 22, 24)));
-
-        JLabel title = new JLabel("Delete this vehicle?");
-        title.setFont(jLabel3.getFont().deriveFont(22f));
-        title.setForeground(INK);
-        content.add(title, BorderLayout.NORTH);
-
-        JPanel details = new JPanel(new GridLayout(0, 1, 0, 4));
-        details.setBackground(jPanel1.getBackground());
-        details.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(LINE),
-                BorderFactory.createEmptyBorder(12, 14, 12, 14)));
-        for (String text : new String[]{vehicle.name(), "Plate number   " + vehicle.plate()}) {
-            JTextArea line = new JTextArea(text, 1, 28);
-            line.setEditable(false);
-            line.setFocusable(false);
-            line.setOpaque(false);
-            line.setLineWrap(true);
-            line.setWrapStyleWord(true);
-            line.setFont(details.getComponentCount() == 0
-                    ? jLabel3.getFont().deriveFont(16f) : jLabel4.getFont().deriveFont(14f));
-            line.setForeground(INK);
-            details.add(line);
-        }
-        JPanel body = new JPanel(new BorderLayout(0, 14));
-        body.setOpaque(false);
-        body.add(details, BorderLayout.CENTER);
-        JLabel warning = new JLabel("This removes the vehicle from the list and cannot be undone.");
-        warning.setFont(jLabel4.getFont());
-        warning.setForeground(jLabel4.getForeground());
-        body.add(warning, BorderLayout.SOUTH);
-        content.add(body, BorderLayout.CENTER);
-
-        JButton cancel = new JButton("Cancel");
-        JButton delete = new JButton("Delete vehicle");
-        cancel.setBackground(Color.WHITE);
-        cancel.setForeground(INK);
-        delete.setBackground(RED);
-        delete.setForeground(Color.WHITE);
-        JPanel actions = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 0, 0));
-        actions.setOpaque(false);
-        for (JButton button : new JButton[]{cancel, delete}) {
-            button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
-            button.setOpaque(true);
-            button.setFont(jButton1.getFont().deriveFont(15f));
-            button.setBorder(BorderFactory.createLineBorder(button == cancel ? Color.LIGHT_GRAY : RED));
-            button.setPreferredSize(new Dimension(button == cancel ? 100 : 150, 40));
-            if (button == delete) actions.add(Box.createHorizontalStrut(12));
-            actions.add(button);
-        }
-        content.add(actions, BorderLayout.SOUTH);
+        DeleteVehicleForm form = new DeleteVehicleForm(vehicle.name(), vehicle.plate());
+        JButton cancel = form.cancelButton();
+        JButton delete = form.deleteButton();
+        styleAction(cancel);
+        styleAction(delete);
         cancel.addActionListener(e -> dialog.dispose());
         delete.addActionListener(e -> {
             dialog.dispose();
+            if (request(this, () -> { database.delete(vehicle.id()); return true; }) == null) return;
             vehicles.remove(vehicle);
             showList();
         });
-        dialog.setContentPane(content);
+        dialog.setContentPane(form);
         dialog.getRootPane().setDefaultButton(cancel);
         dialog.getRootPane().registerKeyboardAction(e -> dialog.dispose(),
                 KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
@@ -396,6 +438,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         fitButton(jButton1, 165, 40);
         fitButton(jButton2, 32, 32);
         fitButton(jButton6, 32, 32);
+        configureWidths();
         configureSearchFeedback();
         String hint = jLabel4.getText();
         jLabel4.setText(SUMMARY);
@@ -415,6 +458,10 @@ public class Manage_Vehicle extends javax.swing.JFrame {
             button.addActionListener(e -> navigate(Integer.parseInt(button.getText()) - 1));
         }
         jButton6.addActionListener(e -> navigate(page + 1));
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override public void windowOpened(java.awt.event.WindowEvent e) { loadVehicles(); }
+        });
+        jButton1.setEnabled(false);
         showPage(0);
     }
 
@@ -461,6 +508,13 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
     private void updateSearchFeedback(int count) {
         emptyState.setVisible(count == 0);
+        if (!connected) {
+            boolean loading = !jButton1.isEnabled();
+            emptyTitle.setText(loading ? "Loading vehicles…" : "Database unavailable");
+            emptyHint.setText(loading ? "" : "Click Reconnect to retry.");
+            clearSearch.setVisible(false);
+            return;
+        }
         if (count == 0) {
             boolean noVehicles = vehicles.isEmpty();
             emptyTitle.setText(noVehicles ? "No vehicles added yet" : "No matching vehicles");
@@ -513,12 +567,12 @@ public class Manage_Vehicle extends javax.swing.JFrame {
     }
 
     // Use the same choices as the filters, skipping "All types" and "Any status".
-    private JComboBox<String> choices(JComboBox<String> filter) {
-        JComboBox<String> box = new JComboBox<>();
+    private ComboBoxModel<String> choices(JComboBox<String> filter) {
+        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
         for (int i = 1; i < filter.getItemCount(); i++) {
-            box.addItem(filter.getItemAt(i));
+            model.addElement(filter.getItemAt(i));
         }
-        return box;
+        return model;
     }
 
     // A separate label keeps the hint out of searches and saved vehicle data.
@@ -585,7 +639,8 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         JPanel removal = new JPanel(new BorderLayout());
         removal.setBackground(Color.WHITE);
         removal.add(warning, BorderLayout.NORTH);
-        JPanel left = card("Vehicle details", details);
+        JPanel left = details;
+        left.setBorder(BorderFactory.createLineBorder(LINE));
         JPanel right = card("Remove vehicle", removal);
         // Size both cards from the viewport so a narrow editor scrolls vertically only.
         JPanel canvas = new JPanel(null) {
@@ -620,6 +675,8 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         scroll.getVerticalScrollBar().setUnitIncrement(18);
         UpComingTripDetails.add(scroll);
         UpComingTripDetails.revalidate();
+        // Populating text fields can scroll a short viewport down to a later field.
+        SwingUtilities.invokeLater(() -> scroll.getViewport().setViewPosition(new java.awt.Point()));
     }
 
     private final Icon checkIcon = new Icon() {
@@ -644,157 +701,110 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         }
     };
 
+    private void styleAction(JButton button) {
+        button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+        button.setOpaque(true);
+        Color color = button.getBackground();
+        button.setBorder(BorderFactory.createLineBorder(Color.WHITE.equals(color) ? Color.LIGHT_GRAY : color));
+    }
+
+    private void styleEditor(AddVehicleForm.Fields editor) {
+        for (JCheckBox check : new JCheckBox[]{editor.ac(), editor.wifi(), editor.charging(), editor.rack()}) {
+            check.setOpaque(false);
+            check.setIcon(checkIcon);
+            check.setSelectedIcon(checkIcon);
+        }
+        for (JTextField field : new JTextField[]{editor.name(), editor.plate(),
+                editor.capacity(), editor.extras()}) {
+            field.setBorder(jTextField1.getBorder());
+        }
+        addPlaceholder(editor.name(), "e.g. City Express");
+        addPlaceholder(editor.plate(), "e.g. BA 1 PA 1234");
+        addPlaceholder(editor.capacity(), "e.g. 32");
+        addPlaceholder(editor.extras(), "e.g. 4x4");
+        styleAction(editor.cancel());
+        styleAction(editor.save());
+    }
+
     private void openVehicleForm(Vehicle original) {
         boolean editing = original != null;
-        JPanel content = new JPanel(new BorderLayout(0, 10));
-        content.setBackground(Color.WHITE);
-        content.setBorder(BorderFactory.createEmptyBorder(14, 18, 16, 18));
-        JDialog dialog = editing ? null : new JDialog(this, "Add Vehicle", true);
-        if (!editing) {
-            dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            JLabel title = new JLabel("Add Vehicle", jButton1.getIcon(), SwingConstants.LEADING);
-            title.setIconTextGap(10);
-            title.setFont(jLabel3.getFont());
-            content.add(title, BorderLayout.NORTH);
-        }
-        JTextField name = new JTextField();
-        JTextField plate = new JTextField();
-        JComboBox<String> type = choices(jComboBox1);
-        JTextField capacity = new JTextField();
-        JTextField amenities = new JTextField();
-        JComboBox<String> status = choices(jComboBox2);
-        String[] shortNames = {"AC", "WiFi", "Charging", "Luggage rack"};
-        String[] descriptions = {"Air conditioning", "WiFi", "Charging ports", "Luggage rack"};
-        JCheckBox[] checks = new JCheckBox[shortNames.length];
-        JPanel options = new JPanel(new GridLayout(2, 2, 10, 2));
-        options.setOpaque(false);
-        List<String> extras = new ArrayList<>();
+        AddVehicleForm.Fields form;
         if (editing) {
-            name.setText(original.name());
-            plate.setText(original.plate());
-            type.setSelectedItem(original.type());
-            capacity.setText(String.valueOf(original.capacity()));
-            status.setSelectedItem(original.status());
-            for (String item : original.amenities().split(",")) {
-                if (!item.isBlank()) extras.add(item.strip());
-            }
+            form = new EditVehicleForm().fields();
+        } else {
+            form = new AddVehicleForm().fields();
         }
-        for (int i = 0; i < checks.length; i++) {
-            checks[i] = new JCheckBox(descriptions[i], extras.remove(shortNames[i]));
-            checks[i].setFont(jLabel4.getFont());
-            checks[i].setOpaque(false);
-            checks[i].setIcon(checkIcon);
-            checks[i].setSelectedIcon(checkIcon);
-            options.add(checks[i]);
+        form.type().setModel(choices(jComboBox1));
+        form.status().setModel(choices(jComboBox2));
+        if (editing) {
+            form.load(original);
         }
-        amenities.setText(String.join(", ", extras));
-        JPanel form = new JPanel(new GridLayout(3, 2, 18, 12));
-        form.setOpaque(false);
-        String[] labels = {"Vehicle name", "Plate number", "Type", "Seating capacity",
-                           "Status", "Other amenities (optional)"};
-        JComponent[] fields = {name, plate, type, capacity, status, amenities};
-        for (int i = 0; i < fields.length; i++) {
-            JPanel group = new JPanel(new BorderLayout(0, 5));
-            group.setOpaque(false);
-            JLabel label = new JLabel(labels[i]);
-            label.setFont(jLabel3.getFont().deriveFont(14f));
-            label.setLabelFor(fields[i]);
-            fields[i].setFont(jTextField1.getFont());
-            if (fields[i] instanceof JTextField text) text.setBorder(jTextField1.getBorder());
-            fields[i].setPreferredSize(new Dimension(212, 42));
-            group.add(label, BorderLayout.NORTH);
-            group.add(fields[i], BorderLayout.CENTER);
-            form.add(group);
-        }
-        addPlaceholder(name, "e.g. City Express");
-        addPlaceholder(plate, "e.g. BA 1 PA 1234");
-        addPlaceholder(capacity, "e.g. 32");
-        addPlaceholder(amenities, "e.g. 4x4");
-        JPanel inputs = new JPanel(new BorderLayout(0, 14));
-        inputs.setOpaque(false);
-        inputs.add(form, BorderLayout.CENTER);
-        JPanel amenitiesGroup = new JPanel(new BorderLayout(0, 4));
-        amenitiesGroup.setOpaque(false);
-        JLabel heading = new JLabel("Amenities");
-        heading.setFont(jLabel3.getFont().deriveFont(14f));
-        amenitiesGroup.add(heading, BorderLayout.NORTH);
-        amenitiesGroup.add(options, BorderLayout.CENTER);
-        inputs.add(amenitiesGroup, BorderLayout.SOUTH);
-        content.add(inputs, BorderLayout.CENTER);
-
-        JLabel error = new JLabel(" ");
-        error.setFont(jLabel4.getFont());
-        error.setForeground(RED);
-        JButton cancel = new JButton("Cancel");
-        JButton save = new JButton(editing ? "Save vehicle" : "Add Vehicle");
-        cancel.setBackground(Color.WHITE);
-        save.setBackground(jButton1.getBackground());
-        for (JButton b : new JButton[]{cancel, save}) {
-            b.setUI(new javax.swing.plaf.basic.BasicButtonUI());
-            b.setOpaque(true);
-            b.setFont(jButton1.getFont());
-            b.setBorder(BorderFactory.createLineBorder(b == cancel ? Color.LIGHT_GRAY : b.getBackground()));
-            b.setPreferredSize(new Dimension(b == cancel ? 100 : 150, 40));
-        }
-        JPanel actions = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 6, 0));
-        actions.setOpaque(false);
-        actions.add(cancel);
-        actions.add(save);
-        JPanel footer = new JPanel(new BorderLayout(0, 4));
-        footer.setOpaque(false);
-        footer.add(error, BorderLayout.NORTH);
-        footer.add(actions, BorderLayout.SOUTH);
-        content.add(footer, BorderLayout.SOUTH);
-        cancel.addActionListener(e -> {
+        styleEditor(form);
+        JDialog dialog = editing ? null : new JDialog(this, "Add Vehicle", true);
+        form.cancel().addActionListener(e -> {
             if (editing) showList();
             else dialog.dispose();
         });
-
-        save.addActionListener(e -> {
-            String vehicleName = name.getText().strip();
-            String number = plate.getText().strip();
+        form.save().addActionListener(e -> {
+            String vehicleName = form.name().getText().strip();
+            String number = form.plate().getText().strip();
             if (vehicleName.isEmpty() || number.isEmpty()) {
-                error.setText("Enter a vehicle name and plate number.");
-                (vehicleName.isEmpty() ? name : plate).requestFocusInWindow();
+                form.error().setText("Enter a vehicle name and plate number.");
+                (vehicleName.isEmpty() ? form.name() : form.plate()).requestFocusInWindow();
                 return;
             }
             int seats;
             try {
-                seats = Integer.parseInt(capacity.getText().strip());
+                seats = Integer.parseInt(form.capacity().getText().strip());
                 if (seats < 1) throw new NumberFormatException();
             } catch (NumberFormatException ex) {
-                error.setText("Capacity must be a positive whole number.");
-                capacity.requestFocusInWindow();
+                form.error().setText("Capacity must be a positive whole number.");
+                form.capacity().requestFocusInWindow();
                 return;
             }
             if (vehicles.stream().anyMatch(v -> v != original && v.plate().equalsIgnoreCase(number))) {
-                error.setText("That plate number is already in the table.");
-                plate.requestFocusInWindow();
+                form.error().setText("That plate number is already in the table.");
+                form.plate().requestFocusInWindow();
                 return;
             }
-            List<String> chosen = new ArrayList<>();
-            for (int i = 0; i < checks.length; i++) {
-                if (checks[i].isSelected()) chosen.add(shortNames[i]);
+            String features = form.amenities();
+            if (vehicleName.codePointCount(0, vehicleName.length()) > 80) {
+                form.error().setText("Vehicle names can have up to 80 characters.");
+                form.name().requestFocusInWindow();
+                return;
             }
-            if (!amenities.getText().isBlank()) chosen.add(amenities.getText().strip());
-            Vehicle saved = new Vehicle(vehicleName, number, (String) type.getSelectedItem(),
-                    seats, String.join(", ", chosen), (String) status.getSelectedItem());
+            if (number.codePointCount(0, number.length()) > 30) {
+                form.error().setText("Plate numbers can have up to 30 characters.");
+                form.plate().requestFocusInWindow();
+                return;
+            }
+            if (features.codePointCount(0, features.length()) > 200) {
+                form.error().setText("Amenities can have up to 200 characters.");
+                form.extras().requestFocusInWindow();
+                return;
+            }
+            Vehicle draft = new Vehicle(editing ? original.id() : 0, vehicleName, number,
+                    form.type().getSelectedItem().toString(), seats, features, form.status().getSelectedItem().toString());
+            Vehicle saved = request(editing ? this : dialog, () -> database.save(draft));
+            if (saved == null) return;
             if (editing) {
                 vehicles.set(vehicles.indexOf(original), saved);
                 showList();
             } else {
+                dialog.dispose();
                 vehicles.add(0, saved);
                 resetSearch();
                 TripDetails.setRowSelectionInterval(0, 0);
-                dialog.dispose();
             }
         });
         if (editing) {
-            displayEditor(original, content);
+            displayEditor(original, form.panel());
+            SwingUtilities.invokeLater(form.name()::requestFocusInWindow);
             return;
         }
-        dialog.setContentPane(content);
-        dialog.getRootPane().setDefaultButton(save);
+        dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        dialog.setContentPane(form.panel());
+        dialog.getRootPane().setDefaultButton(form.save());
         dialog.getRootPane().registerKeyboardAction(e -> dialog.dispose(),
                 KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
         dialog.pack();
@@ -1247,11 +1257,12 @@ public class Manage_Vehicle extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnMyTripActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMyTripActionPerformed
-        // TODO add your handling code here:
+        if (jTextField1.isVisible()) loadVehicles();
+        else showList();
     }//GEN-LAST:event_BtnMyTripActionPerformed
 
     private void BtnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDashboardActionPerformed
-        // TODO add your handling code here:
+        // Dashboard navigation is currently disconnected.
     }//GEN-LAST:event_BtnDashboardActionPerformed
 
     private void BtnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLogOutActionPerformed
@@ -1280,14 +1291,15 @@ public class Manage_Vehicle extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        openVehicleForm(null);
+        if (connected) openVehicleForm(null);
+        else loadVehicles();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        ViewTheme.launch(Manage_Vehicle::new);
+        View.launch(Manage_Vehicle::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

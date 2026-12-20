@@ -469,7 +469,7 @@ public class My_Trip extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        ViewTheme.launch(My_Trip::new);
+        View.launch(My_Trip::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
