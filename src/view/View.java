@@ -6,8 +6,8 @@ import java.util.function.Supplier;
 import javax.swing.JFrame;
 
 /** Apply the same light theme before constructing any form launched with Run File. */
-final class ViewTheme {
-    private ViewTheme() {}
+final class View {
+    private View() {}
 
     static void launch(Supplier<? extends JFrame> createView) {
         EventQueue.invokeLater(() -> {
