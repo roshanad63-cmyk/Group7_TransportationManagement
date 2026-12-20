@@ -1,0 +1,1245 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="3"/>
+    <Property name="title" type="java.lang.String" value="Staff Dashboard"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+    <SyntheticProperty name="generateCenter" type="boolean" value="false"/>
+  </SyntheticProperties>
+  <AuxValues>
+      <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+      <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+      <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+      <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+      <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+      <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+      <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+      <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+      <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+    </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <Component id="sidebar" min="240" pref="240" max="240" attributes="0"/>
+          <Component id="workspace" min="0" pref="960" max="32767" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Component id="sidebar" min="0" pref="720" max="32767" attributes="0"/>
+        <Component id="workspace" min="0" pref="720" max="32767" attributes="0"/>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JPanel" name="sidebar">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo"><LineBorder thickness="1"><Color PropertyName="color" blue="dd" green="e0" red="e8" type="rgb"/></LineBorder></Border></Property>
+      </Properties>
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="logo" min="0" pref="238" max="32767" attributes="0"/>
+            <Component id="sidebarLine" min="0" pref="238" max="32767" attributes="0"/>
+            <Group type="102" attributes="0">
+              <EmptySpace min="6" pref="6" max="6" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="menuLabel" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnDashboard" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnBookings" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnAssignment" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnVehicles" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnDrivers" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnUsers" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnReports" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnProfile" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnSettings" min="0" pref="226" max="32767" attributes="0"/>
+                <Component id="btnLogout" min="0" pref="226" max="32767" attributes="0"/>
+              </Group>
+              <EmptySpace min="6" pref="6" max="6" attributes="0"/>
+            </Group>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+              <Component id="logo" min="54" pref="54" max="54" attributes="0"/>
+              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+              <Component id="sidebarLine" min="1" pref="1" max="1" attributes="0"/>
+              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+              <Component id="menuLabel" min="16" pref="16" max="16" attributes="0"/>
+              <EmptySpace min="7" pref="7" max="7" attributes="0"/>
+              <Component id="btnDashboard" min="42" pref="42" max="42" attributes="0"/>
+              <Component id="btnBookings" min="42" pref="42" max="42" attributes="0"/>
+              <Component id="btnAssignment" min="42" pref="42" max="42" attributes="0"/>
+              <Component id="btnVehicles" min="42" pref="42" max="42" attributes="0"/>
+              <Component id="btnDrivers" min="42" pref="42" max="42" attributes="0"/>
+              <Component id="btnUsers" min="42" pref="42" max="42" attributes="0"/>
+              <Component id="btnReports" min="42" pref="42" max="42" attributes="0"/>
+              <Component id="btnProfile" min="42" pref="42" max="42" attributes="0"/>
+              <EmptySpace min="0" pref="164" max="32767" attributes="0"/>
+              <Component id="btnSettings" min="42" pref="42" max="42" attributes="0"/>
+              <Component id="btnLogout" min="42" pref="42" max="42" attributes="0"/>
+              <EmptySpace min="20" pref="20" max="20" attributes="0"/>
+            </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="logo">
+          <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/gati logo.png"/></Property>
+            <Property name="horizontalAlignment" type="int" value="0"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="sidebarLine">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="menuLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="77" green="77" red="77" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="12" style="0"/></Property>
+            <Property name="text" type="java.lang.String" value="MENU"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnDashboard">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="a9" green="85" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="19" green="19" red="19" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="1"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/dashboard.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Dashboard"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnBookings">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="19" green="19" red="19" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="0"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/trips.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Bookings"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnAssignment">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="19" green="19" red="19" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="0"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/trips.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Trip Assignment"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnVehicles">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="19" green="19" red="19" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="0"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/vehicles.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Vehicle Availability"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnDrivers">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="19" green="19" red="19" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="0"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/drivers.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Driver Availability"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnUsers">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="19" green="19" red="19" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="0"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/users.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Users"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnReports">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="19" green="19" red="19" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="0"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/reports.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Reports"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnProfile">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="19" green="19" red="19" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="0"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/profile.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Manage Profile"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnSettings">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="19" green="19" red="19" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="0"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/settings.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Settings"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnLogout">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="26" green="20" red="c1" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="18" style="0"/></Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/logout.png"/></Property>
+            <Property name="text" type="java.lang.String" value="    Log out"/>
+            <Property name="horizontalAlignment" type="int" value="2"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+            <Property name="borderPainted" type="boolean" value="false"/>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="workspace">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="f5" green="f7" red="ff" type="rgb"/></Property>
+      </Properties>
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="header" min="0" pref="960" max="32767" attributes="0"/>
+            <Component id="headerLine" min="0" pref="960" max="32767" attributes="0"/>
+            <Group type="102" attributes="0">
+              <EmptySpace min="28" pref="28" max="28" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="intro" min="0" pref="904" max="32767" attributes="0"/>
+                <Group type="102" attributes="0">
+                  <Component id="metric1" min="0" pref="214" max="32767" attributes="0"/>
+                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                  <Component id="metric2" min="0" pref="214" max="32767" attributes="0"/>
+                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                  <Component id="metric3" min="0" pref="214" max="32767" attributes="0"/>
+                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                  <Component id="metric4" min="0" pref="214" max="32767" attributes="0"/>
+                </Group>
+                <Group type="102" attributes="0">
+                  <Component id="requests" min="0" pref="444" max="32767" attributes="0"/>
+                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                  <Component id="assignments" min="0" pref="444" max="32767" attributes="0"/>
+                </Group>
+              </Group>
+              <EmptySpace min="28" pref="28" max="28" attributes="0"/>
+            </Group>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <Component id="header" min="78" pref="78" max="78" attributes="0"/>
+              <Component id="headerLine" min="1" pref="1" max="1" attributes="0"/>
+              <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+              <Component id="intro" min="20" pref="20" max="20" attributes="0"/>
+              <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="metric1" min="111" pref="111" max="111" attributes="0"/>
+                <Component id="metric2" min="111" pref="111" max="111" attributes="0"/>
+                <Component id="metric3" min="111" pref="111" max="111" attributes="0"/>
+                <Component id="metric4" min="111" pref="111" max="111" attributes="0"/>
+              </Group>
+              <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="requests" min="236" pref="236" max="236" attributes="0"/>
+                <Component id="assignments" min="236" pref="236" max="236" attributes="0"/>
+              </Group>
+              <EmptySpace min="0" pref="226" max="32767" attributes="0"/>
+            </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Container class="javax.swing.JPanel" name="header">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="f5" green="f7" red="ff" type="rgb"/></Property>
+          </Properties>
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="30" pref="30" max="30" attributes="0"/>
+                  <Component id="pageTitle" min="0" pref="650" max="32767" attributes="0"/>
+                  <Component id="bell" min="20" pref="20" max="20" attributes="0"/>
+                  <Component id="avatar" min="68" pref="68" max="68" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="userName" min="165" pref="165" max="165" attributes="0"/>
+                    <Component id="roleLabel" min="165" pref="165" max="165" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="25" pref="25" max="25" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="pageTitle" min="78" pref="78" max="78" attributes="0"/>
+                <Component id="bell" min="78" pref="78" max="78" attributes="0"/>
+                <Group type="102" attributes="0">
+                  <EmptySpace min="15" pref="15" max="15" attributes="0"/>
+                  <Component id="avatar" min="48" pref="48" max="48" attributes="0"/>
+                </Group>
+                <Group type="102" attributes="0">
+                  <EmptySpace min="19" pref="19" max="19" attributes="0"/>
+                  <Component id="userName" min="21" pref="21" max="21" attributes="0"/>
+                  <Component id="roleLabel" min="18" pref="18" max="18" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="pageTitle">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="24" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="Dashboard"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="bell">
+              <Properties>
+                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor"><Image iconType="3" name="/view/icons/bell.png"/></Property>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="avatar">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="a9" green="85" red="ff" type="rgb"/></Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="17" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="RT"/>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="userName">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="16" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="Ramesh Thapa"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="roleLabel">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="12" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="Staff"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Component class="javax.swing.JLabel" name="headerLine">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+            <Property name="opaque" type="boolean" value="true"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="intro">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+            <Property name="text" type="java.lang.String" value="Today at a glance."/>
+          </Properties>
+        </Component>
+        <Container class="javax.swing.JPanel" name="metric1">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo"><LineBorder thickness="1"><Color PropertyName="color" blue="dd" green="e0" red="e8" type="rgb"/></LineBorder></Border></Property>
+          </Properties>
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="17" pref="17" max="17" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="metric1Title" min="0" pref="178" max="32767" attributes="0"/>
+                    <Component id="metric1Value" min="0" pref="178" max="32767" attributes="0"/>
+                    <Component id="metric1Hint" min="0" pref="178" max="32767" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="15" pref="15" max="15" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                  <Component id="metric1Title" min="20" pref="20" max="20" attributes="0"/>
+                  <Component id="metric1Value" min="38" pref="38" max="38" attributes="0"/>
+                  <Component id="metric1Hint" min="19" pref="19" max="19" attributes="0"/>
+                  <EmptySpace min="0" pref="14" max="32767" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="metric1Title">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="Pending booking requests"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="metric1Value">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="29" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="6"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="metric1Hint">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="2 new today"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="metric2">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo"><LineBorder thickness="1"><Color PropertyName="color" blue="dd" green="e0" red="e8" type="rgb"/></LineBorder></Border></Property>
+          </Properties>
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="17" pref="17" max="17" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="metric2Title" min="0" pref="178" max="32767" attributes="0"/>
+                    <Component id="metric2Value" min="0" pref="178" max="32767" attributes="0"/>
+                    <Component id="metric2Hint" min="0" pref="178" max="32767" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="15" pref="15" max="15" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                  <Component id="metric2Title" min="20" pref="20" max="20" attributes="0"/>
+                  <Component id="metric2Value" min="38" pref="38" max="38" attributes="0"/>
+                  <Component id="metric2Hint" min="19" pref="19" max="19" attributes="0"/>
+                  <EmptySpace min="0" pref="14" max="32767" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="metric2Title">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="Trips needing assignment"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="metric2Value">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="29" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="4"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="metric2Hint">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="Next: 3 Nov"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="metric3">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo"><LineBorder thickness="1"><Color PropertyName="color" blue="dd" green="e0" red="e8" type="rgb"/></LineBorder></Border></Property>
+          </Properties>
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="17" pref="17" max="17" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="metric3Title" min="0" pref="178" max="32767" attributes="0"/>
+                    <Component id="metric3Value" min="0" pref="178" max="32767" attributes="0"/>
+                    <Component id="metric3Hint" min="0" pref="178" max="32767" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="15" pref="15" max="15" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                  <Component id="metric3Title" min="20" pref="20" max="20" attributes="0"/>
+                  <Component id="metric3Value" min="38" pref="38" max="38" attributes="0"/>
+                  <Component id="metric3Hint" min="19" pref="19" max="19" attributes="0"/>
+                  <EmptySpace min="0" pref="14" max="32767" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="metric3Title">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="Vehicles available"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="metric3Value">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="29" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="9 / 12"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="metric3Hint">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="3 unavailable"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="metric4">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo"><LineBorder thickness="1"><Color PropertyName="color" blue="dd" green="e0" red="e8" type="rgb"/></LineBorder></Border></Property>
+          </Properties>
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="17" pref="17" max="17" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="metric4Title" min="0" pref="178" max="32767" attributes="0"/>
+                    <Component id="metric4Value" min="0" pref="178" max="32767" attributes="0"/>
+                    <Component id="metric4Hint" min="0" pref="178" max="32767" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="15" pref="15" max="15" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                  <Component id="metric4Title" min="20" pref="20" max="20" attributes="0"/>
+                  <Component id="metric4Value" min="38" pref="38" max="38" attributes="0"/>
+                  <Component id="metric4Hint" min="19" pref="19" max="19" attributes="0"/>
+                  <EmptySpace min="0" pref="14" max="32767" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="metric4Title">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="Drivers and helpers free"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="metric4Value">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="29" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="7 / 10"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="metric4Hint">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="3 on trips"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="requests">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo"><LineBorder thickness="1"><Color PropertyName="color" blue="dd" green="e0" red="e8" type="rgb"/></LineBorder></Border></Property>
+          </Properties>
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="20" pref="20" max="20" attributes="0"/>
+                  <Component id="requestsTitle" min="0" pref="300" max="32767" attributes="0"/>
+                  <Component id="requestsAll" min="72" pref="72" max="72" attributes="0"/>
+                  <EmptySpace min="15" pref="15" max="15" attributes="0"/>
+                </Group>
+                <Component id="requestsRow0" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="requestsRow1" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="requestsRow2" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="requestsRow3" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="requestsRow0Line" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="requestsRow1Line" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="requestsRow2Line" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="requestsRow3Line" min="0" pref="442" max="32767" attributes="0"/>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="requestsTitle" min="42" pref="42" max="42" attributes="0"/>
+                    <Component id="requestsAll" min="42" pref="42" max="42" attributes="0"/>
+                  </Group>
+                  <Component id="requestsRow0Line" min="1" pref="1" max="1" attributes="0"/>
+                  <Component id="requestsRow0" min="41" pref="41" max="41" attributes="0"/>
+                  <Component id="requestsRow1Line" min="1" pref="1" max="1" attributes="0"/>
+                  <Component id="requestsRow1" min="49" pref="49" max="49" attributes="0"/>
+                  <Component id="requestsRow2Line" min="1" pref="1" max="1" attributes="0"/>
+                  <Component id="requestsRow2" min="49" pref="49" max="49" attributes="0"/>
+                  <Component id="requestsRow3Line" min="1" pref="1" max="1" attributes="0"/>
+                  <Component id="requestsRow3" min="49" pref="49" max="49" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="requestsTitle">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="16" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="Booking requests"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="requestsAll">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;View all&lt;/u&gt;&lt;/html&gt;"/>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                <Property name="borderPainted" type="boolean" value="false"/>
+                <Property name="contentAreaFilled" type="boolean" value="false"/>
+              </Properties>
+            </Component>
+            <Container class="javax.swing.JPanel" name="requestsRow0">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="f0" green="f3" red="fb" type="rgb"/></Property>
+              </Properties>
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Component id="requestsRow0Cell0" min="133" pref="133" max="133" attributes="0"/>
+                      <Component id="requestsRow0Cell1" min="0" pref="108" max="32767" attributes="0"/>
+                      <EmptySpace min="136" pref="136" max="136" attributes="0"/>
+                    </Group>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="requestsRow0Cell0" min="41" pref="41" max="41" attributes="0"/>
+                    <Component id="requestsRow0Cell1" min="41" pref="41" max="41" attributes="0"/>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="requestsRow0Cell0">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="Passenger"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="requestsRow0Cell1">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="Route"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JPanel" name="requestsRow1">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+              </Properties>
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Component id="requestsRow1Cell0" min="133" pref="133" max="133" attributes="0"/>
+                      <Component id="requestsRow1Cell1" min="0" pref="108" max="32767" attributes="0"/>
+                      <Component id="requestsRow1Cell2" min="64" pref="64" max="64" attributes="0"/>
+                      <Component id="requestsRow1Cell3" min="60" pref="60" max="60" attributes="0"/>
+                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                    </Group>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="requestsRow1Cell0" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="requestsRow1Cell1" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="requestsRow1Cell2" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="requestsRow1Cell3" min="49" pref="49" max="49" attributes="0"/>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="requestsRow1Cell0">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="Sita Gurung"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="requestsRow1Cell1">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="KTM → PKR"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="requestsRow1Cell2">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="52" green="13" red="d0" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;Approve&lt;/u&gt;&lt;/html&gt;"/>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                    <Property name="borderPainted" type="boolean" value="false"/>
+                    <Property name="contentAreaFilled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="requestsRow1Cell3">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="00" green="00" red="f0" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;Reject&lt;/u&gt;&lt;/html&gt;"/>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                    <Property name="borderPainted" type="boolean" value="false"/>
+                    <Property name="contentAreaFilled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JPanel" name="requestsRow2">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+              </Properties>
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Component id="requestsRow2Cell0" min="133" pref="133" max="133" attributes="0"/>
+                      <Component id="requestsRow2Cell1" min="0" pref="108" max="32767" attributes="0"/>
+                      <Component id="requestsRow2Cell2" min="64" pref="64" max="64" attributes="0"/>
+                      <Component id="requestsRow2Cell3" min="60" pref="60" max="60" attributes="0"/>
+                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                    </Group>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="requestsRow2Cell0" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="requestsRow2Cell1" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="requestsRow2Cell2" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="requestsRow2Cell3" min="49" pref="49" max="49" attributes="0"/>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="requestsRow2Cell0">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="Hari Rai"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="requestsRow2Cell1">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="PKR → BTL"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="requestsRow2Cell2">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="52" green="13" red="d0" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;Approve&lt;/u&gt;&lt;/html&gt;"/>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                    <Property name="borderPainted" type="boolean" value="false"/>
+                    <Property name="contentAreaFilled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="requestsRow2Cell3">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="00" green="00" red="f0" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;Reject&lt;/u&gt;&lt;/html&gt;"/>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                    <Property name="borderPainted" type="boolean" value="false"/>
+                    <Property name="contentAreaFilled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JPanel" name="requestsRow3">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+              </Properties>
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Component id="requestsRow3Cell0" min="133" pref="133" max="133" attributes="0"/>
+                      <Component id="requestsRow3Cell1" min="0" pref="108" max="32767" attributes="0"/>
+                      <Component id="requestsRow3Cell2" min="64" pref="64" max="64" attributes="0"/>
+                      <Component id="requestsRow3Cell3" min="60" pref="60" max="60" attributes="0"/>
+                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                    </Group>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="requestsRow3Cell0" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="requestsRow3Cell1" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="requestsRow3Cell2" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="requestsRow3Cell3" min="49" pref="49" max="49" attributes="0"/>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="requestsRow3Cell0">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="Mina Tamang"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="requestsRow3Cell1">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="KTM → CTW"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="requestsRow3Cell2">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="52" green="13" red="d0" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;Approve&lt;/u&gt;&lt;/html&gt;"/>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                    <Property name="borderPainted" type="boolean" value="false"/>
+                    <Property name="contentAreaFilled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="requestsRow3Cell3">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="00" green="00" red="f0" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;Reject&lt;/u&gt;&lt;/html&gt;"/>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                    <Property name="borderPainted" type="boolean" value="false"/>
+                    <Property name="contentAreaFilled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JLabel" name="requestsRow0Line">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="requestsRow1Line">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="requestsRow2Line">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="requestsRow3Line">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="assignments">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo"><LineBorder thickness="1"><Color PropertyName="color" blue="dd" green="e0" red="e8" type="rgb"/></LineBorder></Border></Property>
+          </Properties>
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <EmptySpace min="20" pref="20" max="20" attributes="0"/>
+                  <Component id="assignmentsTitle" min="0" pref="300" max="32767" attributes="0"/>
+                  <Component id="assignmentsAll" min="72" pref="72" max="72" attributes="0"/>
+                  <EmptySpace min="15" pref="15" max="15" attributes="0"/>
+                </Group>
+                <Component id="assignmentsRow0" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="assignmentsRow1" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="assignmentsRow2" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="assignmentsRow3" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="assignmentsRow0Line" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="assignmentsRow1Line" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="assignmentsRow2Line" min="0" pref="442" max="32767" attributes="0"/>
+                <Component id="assignmentsRow3Line" min="0" pref="442" max="32767" attributes="0"/>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="assignmentsTitle" min="42" pref="42" max="42" attributes="0"/>
+                    <Component id="assignmentsAll" min="42" pref="42" max="42" attributes="0"/>
+                  </Group>
+                  <Component id="assignmentsRow0Line" min="1" pref="1" max="1" attributes="0"/>
+                  <Component id="assignmentsRow0" min="41" pref="41" max="41" attributes="0"/>
+                  <Component id="assignmentsRow1Line" min="1" pref="1" max="1" attributes="0"/>
+                  <Component id="assignmentsRow1" min="49" pref="49" max="49" attributes="0"/>
+                  <Component id="assignmentsRow2Line" min="1" pref="1" max="1" attributes="0"/>
+                  <Component id="assignmentsRow2" min="49" pref="49" max="49" attributes="0"/>
+                  <Component id="assignmentsRow3Line" min="1" pref="1" max="1" attributes="0"/>
+                  <Component id="assignmentsRow3" min="49" pref="49" max="49" attributes="0"/>
+                </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="assignmentsTitle">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="16" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="Trips needing assignment"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="assignmentsAll">
+              <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;View all&lt;/u&gt;&lt;/html&gt;"/>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                <Property name="borderPainted" type="boolean" value="false"/>
+                <Property name="contentAreaFilled" type="boolean" value="false"/>
+              </Properties>
+            </Component>
+            <Container class="javax.swing.JPanel" name="assignmentsRow0">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="f0" green="f3" red="fb" type="rgb"/></Property>
+              </Properties>
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Component id="assignmentsRow0Cell0" min="70" pref="70" max="70" attributes="0"/>
+                      <Component id="assignmentsRow0Cell1" min="0" pref="108" max="32767" attributes="0"/>
+                      <Component id="assignmentsRow0Cell2" min="151" pref="151" max="151" attributes="0"/>
+                      <EmptySpace min="76" pref="76" max="76" attributes="0"/>
+                    </Group>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="assignmentsRow0Cell0" min="41" pref="41" max="41" attributes="0"/>
+                    <Component id="assignmentsRow0Cell1" min="41" pref="41" max="41" attributes="0"/>
+                    <Component id="assignmentsRow0Cell2" min="41" pref="41" max="41" attributes="0"/>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="assignmentsRow0Cell0">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="Trip"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="assignmentsRow0Cell1">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="Route"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="assignmentsRow0Cell2">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="70" green="70" red="70" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="Date and time"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JPanel" name="assignmentsRow1">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+              </Properties>
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Component id="assignmentsRow1Cell0" min="70" pref="70" max="70" attributes="0"/>
+                      <Component id="assignmentsRow1Cell1" min="0" pref="108" max="32767" attributes="0"/>
+                      <Component id="assignmentsRow1Cell2" min="151" pref="151" max="151" attributes="0"/>
+                      <Component id="assignmentsRow1Cell3" min="64" pref="64" max="64" attributes="0"/>
+                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                    </Group>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="assignmentsRow1Cell0" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="assignmentsRow1Cell1" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="assignmentsRow1Cell2" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="assignmentsRow1Cell3" min="49" pref="49" max="49" attributes="0"/>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="assignmentsRow1Cell0">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="T-310"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="assignmentsRow1Cell1">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="KTM → PKR"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="assignmentsRow1Cell2">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="3 Nov, 6:30 AM"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="assignmentsRow1Cell3">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="52" green="13" red="d0" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;Assign&lt;/u&gt;&lt;/html&gt;"/>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                    <Property name="borderPainted" type="boolean" value="false"/>
+                    <Property name="contentAreaFilled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JPanel" name="assignmentsRow2">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+              </Properties>
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Component id="assignmentsRow2Cell0" min="70" pref="70" max="70" attributes="0"/>
+                      <Component id="assignmentsRow2Cell1" min="0" pref="108" max="32767" attributes="0"/>
+                      <Component id="assignmentsRow2Cell2" min="151" pref="151" max="151" attributes="0"/>
+                      <Component id="assignmentsRow2Cell3" min="64" pref="64" max="64" attributes="0"/>
+                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                    </Group>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="assignmentsRow2Cell0" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="assignmentsRow2Cell1" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="assignmentsRow2Cell2" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="assignmentsRow2Cell3" min="49" pref="49" max="49" attributes="0"/>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="assignmentsRow2Cell0">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="T-311"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="assignmentsRow2Cell1">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="KTM → CTW"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="assignmentsRow2Cell2">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="4 Nov, 7:00 AM"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="assignmentsRow2Cell3">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="52" green="13" red="d0" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;Assign&lt;/u&gt;&lt;/html&gt;"/>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                    <Property name="borderPainted" type="boolean" value="false"/>
+                    <Property name="contentAreaFilled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JPanel" name="assignmentsRow3">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+              </Properties>
+              <Layout>
+                <DimensionLayout dim="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Component id="assignmentsRow3Cell0" min="70" pref="70" max="70" attributes="0"/>
+                      <Component id="assignmentsRow3Cell1" min="0" pref="108" max="32767" attributes="0"/>
+                      <Component id="assignmentsRow3Cell2" min="151" pref="151" max="151" attributes="0"/>
+                      <Component id="assignmentsRow3Cell3" min="64" pref="64" max="64" attributes="0"/>
+                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                    </Group>
+                  </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="assignmentsRow3Cell0" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="assignmentsRow3Cell1" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="assignmentsRow3Cell2" min="49" pref="49" max="49" attributes="0"/>
+                    <Component id="assignmentsRow3Cell3" min="49" pref="49" max="49" attributes="0"/>
+                  </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="assignmentsRow3Cell0">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+                    <Property name="text" type="java.lang.String" value="T-312"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="assignmentsRow3Cell1">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="PKR → BTL"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="assignmentsRow3Cell2">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="5 Nov, 8:00 AM"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="assignmentsRow3Cell3">
+                  <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="52" green="13" red="d0" type="rgb"/></Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+                    <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;u&gt;Assign&lt;/u&gt;&lt;/html&gt;"/>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="null"/></Property>
+                    <Property name="borderPainted" type="boolean" value="false"/>
+                    <Property name="contentAreaFilled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JLabel" name="assignmentsRow0Line">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="assignmentsRow1Line">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="assignmentsRow2Line">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="assignmentsRow3Line">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="dd" green="e0" red="e8" type="rgb"/></Property>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>

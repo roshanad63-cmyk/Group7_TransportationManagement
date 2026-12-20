@@ -608,7 +608,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        ViewTheme.launch(Driver_Dashboard::new);
+        View.launch(Driver_Dashboard::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
