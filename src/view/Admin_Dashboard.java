@@ -817,7 +817,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        ViewTheme.launch(Admin_Dashboard::new);
+        View.launch(Admin_Dashboard::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
