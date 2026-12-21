@@ -26,7 +26,7 @@ public class Trip_Details extends javax.swing.JFrame {
         jButton1.setIcon(ViewIcons.USERS);
         jButton1.addActionListener(e -> {
             if (util.Session.getCurrentUser() == null) showManifest(model.DriverTripDetails.sample(), false, true);
-            else PassengerManifest.openForDriver(this);
+            else PassengerManifest.openForSession(this);
         });
         jLabel30.setIcon(ViewIcons.BELL);
         ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
@@ -37,33 +37,20 @@ public class Trip_Details extends javax.swing.JFrame {
     void showManifest(model.DriverTripDetails trip, boolean standalone, boolean preview) {
         var manifest = new PassengerManifest();
         var original = getContentPane();
-        var layout = (javax.swing.GroupLayout) jPanel1.getLayout();
-        var menuSlot = new javax.swing.JPanel();
-        var headerSlot = new javax.swing.JPanel();
-        layout.replace(jPanel2, menuSlot);
-        layout.replace(jPanel5, headerSlot);
-        var screen = new javax.swing.JPanel(new java.awt.BorderLayout());
-        screen.add(jPanel2, java.awt.BorderLayout.WEST);
-        screen.add(manifest, java.awt.BorderLayout.CENTER);
         String title = getTitle();
         setTitle(preview ? "Passenger Manifest • Preview" : "Passenger Manifest");
-        setUserProfile(trip.driver(), "Driver", null);
-        manifest.attach(trip, jPanel5, standalone ? (preview ? "Close preview" : "Choose trip") : "Trip details", () -> {
+        manifest.attach(trip, standalone ? (preview ? "Close preview" : "Choose trip") : "Trip details", () -> {
             if (standalone) {
                 dispose();
-                if (!preview) PassengerManifest.openForDriver(null);
+                if (!preview) PassengerManifest.openForSession(null);
                 return;
             }
-            screen.remove(jPanel2);
-            manifest.remove(jPanel5);
-            layout.replace(menuSlot, jPanel2);
-            layout.replace(headerSlot, jPanel5);
             setContentPane(original);
             setTitle(title);
             revalidate();
             repaint();
         });
-        setContentPane(screen);
+        setContentPane(manifest);
         revalidate();
         repaint();
     }
