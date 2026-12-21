@@ -20,7 +20,6 @@ public class PassengerManifest extends javax.swing.JPanel {
         BtnSetting.setIcon(ViewIcons.SETTINGS);
         jLabel30.setIcon(ViewIcons.BELL);
         ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
-        line.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, LINE));
         style(table);
         table.getAccessibleContext().setAccessibleName("Confirmed passengers");
         tableScroll.getVerticalScrollBar().setUnitIncrement(24);
@@ -513,6 +512,7 @@ public class PassengerManifest extends javax.swing.JPanel {
         title.setText("Passenger Manifest");
         jPanel2 = new javax.swing.JPanel();
         jSeparator1 = new javax.swing.JSeparator();
+        jSeparator1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0xeadbd6)));
         Logo = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         BtnDashboard = new javax.swing.JButton();
@@ -617,10 +617,10 @@ public class PassengerManifest extends javax.swing.JPanel {
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(12, 12, 12)
+                .addGap(10, 10, 10)
                 .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12)
-                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addComponent(jSeparator1, 1, 1, 1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -678,6 +678,7 @@ public class PassengerManifest extends javax.swing.JPanel {
         );
 
         line = new javax.swing.JSeparator();
+        line.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0xeadbd6)));
         route = new javax.swing.JLabel();
         route.setFont(new java.awt.Font("Arial", 0, 14));
         route.setForeground(new java.awt.Color(0x696969));
