@@ -10,6 +10,11 @@
 <project name="Group7_TransportationManagement" default="default" basedir=".">
     <description>Builds, tests, and runs the project Group7_TransportationManagement.</description>
     <import file="nbproject/build-impl.xml"/>
+    <target name="-pre-compile-single">
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.dir}" includes="view/**/*.png,images/**/*.png"/>
+        </copy>
+    </target>
     <!--
 
     There exist several targets which are by default empty and which can be 
