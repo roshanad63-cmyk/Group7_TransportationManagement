@@ -1,48 +1,47 @@
 package view;
 
-import java.awt.Dialog;
-import java.awt.Window;
+import java.awt.*;
 import javax.swing.*;
 
-/** Modal behavior shared by the passenger feature's GUI Builder panels. */
+/** A centered passenger card on desktop, anchored to the bottom on narrow windows. */
 final class PassengerDialog {
     private PassengerDialog() {}
 
-    // Closing the window or pressing Escape always cancels.
-    static int open(Window owner, String title, JPanel content, JButton... actions) {
-        JDialog dialog = new JDialog(owner, title, Dialog.ModalityType.APPLICATION_MODAL);
+    static void open(Window owner, JPanel content, JButton close) {
+        JDialog dialog = new JDialog(owner, "Passenger details", Dialog.ModalityType.APPLICATION_MODAL);
+        dialog.setUndecorated(true);
         dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         dialog.setContentPane(content);
-        int[] result = {-1};
-        for (int i = 0; i < actions.length; i++) {
-            int choice = i;
-            actions[i].addActionListener(event -> {
-                result[0] = choice;
-                dialog.dispose();
-            });
-        }
+        close.addActionListener(e -> dialog.dispose());
         dialog.getRootPane().registerKeyboardAction(e -> dialog.dispose(),
                 KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
-        if (actions.length > 0) dialog.getRootPane().setDefaultButton(actions[0]);
+        dialog.getRootPane().setDefaultButton(close);
         dialog.pack();
-        dialog.setMinimumSize(dialog.getSize());
         dialog.setLocationRelativeTo(owner);
-        dialog.setVisible(true);
-        return result[0];
-    }
-
-    static void preview(java.util.function.Supplier<JPanel> create) {
-        SwingUtilities.invokeLater(() -> {
-            System.getProperties().putIfAbsent("flatlaf.useNativeLibrary", "false");
-            com.formdev.flatlaf.FlatLightLaf.setup();
-            JPanel panel = create.get();
-            for (var child : panel.getComponents()) {
-                if (child instanceof JButton button) {
-                    button.addActionListener(e -> SwingUtilities.getWindowAncestor(panel).dispose());
-                }
+        if (!(owner instanceof RootPaneContainer frame)) {
+            dialog.setVisible(true);
+            return;
+        }
+        var previous = frame.getGlassPane();
+        var shade = new JComponent() {
+            @Override protected void paintComponent(Graphics g) {
+                g.setColor(new Color(0, 0, 0, 95));
+                g.fillRect(0, 0, getWidth(), getHeight());
             }
-            open(null, "Gati", panel);
-        });
+        };
+        frame.setGlassPane(shade);
+        shade.setVisible(true);
+        owner.validate();
+        try {
+            Container area = frame.getContentPane();
+            if (area.getWidth() < 740) {
+                dialog.setSize(area.getWidth(), dialog.getHeight());
+                Point point = area.getLocationOnScreen();
+                dialog.setLocation(point.x, point.y + area.getHeight() - dialog.getHeight());
+            }
+            dialog.setVisible(true);
+        } finally {
+            frame.setGlassPane(previous);
+        }
     }
 }
-
