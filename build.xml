@@ -9,9 +9,6 @@
 <!-- in the project's Project Properties dialog box.-->
 <project name="Group7_TransportationManagement" default="default" basedir=".">
     <description>Builds, tests, and runs the project Group7_TransportationManagement.</description>
-    <!-- Keep all packages visible in NetBeans. Only compile the vehicle feature on this branch. -->
-    <property name="includes" value="view/*Vehicle*.java,view/*Vehicle*.form,view/View.java,view/ViewIcons.java,view/**/*.png,database/*.java,dao/VehicleManagement*.java"/>
-    <property name="excludes" value="view/CompareVehiclesPanel.java"/>
     <import file="nbproject/build-impl.xml"/>
     <!--
 
