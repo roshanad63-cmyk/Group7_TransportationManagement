@@ -24,9 +24,48 @@ public class Trip_Details extends javax.swing.JFrame {
         BtnLogOut.setIcon(ViewIcons.LOGOUT);
         BtnSetting.setIcon(ViewIcons.SETTINGS);
         jButton1.setIcon(ViewIcons.USERS);
+        jButton1.addActionListener(e -> {
+            if (util.Session.getCurrentUser() == null) showManifest(model.DriverTripDetails.sample(), false, true);
+            else PassengerManifest.openForDriver(this);
+        });
         jLabel30.setIcon(ViewIcons.BELL);
         ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
         setUserProfile(jLabel25.getText(), jLabel26.getText(), null);
+    }
+
+    /** Keep the designer's navigation and profile in the same window while viewing the manifest. */
+    void showManifest(model.DriverTripDetails trip, boolean standalone, boolean preview) {
+        var manifest = new PassengerManifest();
+        var original = getContentPane();
+        var layout = (javax.swing.GroupLayout) jPanel1.getLayout();
+        var menuSlot = new javax.swing.JPanel();
+        var headerSlot = new javax.swing.JPanel();
+        layout.replace(jPanel2, menuSlot);
+        layout.replace(jPanel5, headerSlot);
+        var screen = new javax.swing.JPanel(new java.awt.BorderLayout());
+        screen.add(jPanel2, java.awt.BorderLayout.WEST);
+        screen.add(manifest, java.awt.BorderLayout.CENTER);
+        String title = getTitle();
+        setTitle(preview ? "Passenger Manifest • Preview" : "Passenger Manifest");
+        setUserProfile(trip.driver(), "Driver", null);
+        manifest.attach(trip, jPanel5, standalone ? (preview ? "Close preview" : "Choose trip") : "Trip details", () -> {
+            if (standalone) {
+                dispose();
+                if (!preview) PassengerManifest.openForDriver(null);
+                return;
+            }
+            screen.remove(jPanel2);
+            manifest.remove(jPanel5);
+            layout.replace(menuSlot, jPanel2);
+            layout.replace(headerSlot, jPanel5);
+            setContentPane(original);
+            setTitle(title);
+            revalidate();
+            repaint();
+        });
+        setContentPane(screen);
+        revalidate();
+        repaint();
     }
 
     public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
@@ -246,7 +285,7 @@ public class Trip_Details extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel4.setText("Trip  T-31");
+        jLabel4.setText("Trip  T-310");
 
         UpComingTripDetails.setBackground(new java.awt.Color(255, 255, 255));
         UpComingTripDetails.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221)));
@@ -634,7 +673,7 @@ public class Trip_Details extends javax.swing.JFrame {
 
         jButton1.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/users.png"))); // NOI18N
-        jButton1.setText("View User Manifestation");
+        jButton1.setText("Passenger manifest");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);

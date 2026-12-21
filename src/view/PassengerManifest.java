@@ -26,7 +26,13 @@ public class PassengerManifest extends javax.swing.JPanel {
                         null, trips.toArray(), trips.get(0));
                 if (selected == null) return;
                 load(owner, driver, () -> driver.details(selected.id()), trip -> {
-                    if (showTrip(owner, trip, false) == 0) openForDriver(owner);
+                    if (owner instanceof Trip_Details details) {
+                        details.showManifest(trip, false, false);
+                    } else if (owner == null) {
+                        openWindow(trip, false);
+                    } else if (showTrip(owner, trip) == 0) {
+                        openForDriver(owner);
+                    }
                 });
             });
         } catch (java.sql.SQLException ex) {
@@ -56,12 +62,19 @@ public class PassengerManifest extends javax.swing.JPanel {
         JOptionPane.showMessageDialog(owner, cause.getMessage(), "Passenger Manifest", JOptionPane.ERROR_MESSAGE);
     }
 
-    private static int showTrip(Window owner, DriverTripDetails trip, boolean preview) {
+    private static int showTrip(Window owner, DriverTripDetails trip) {
         var page = new PassengerManifest();
         page.bind(trip);
-        if (preview) page.backButton.setText("Close preview");
-        return PassengerDialog.open(owner, preview ? "Passenger Manifest • Preview" : "Passenger Manifest",
-                page, page.backButton);
+        return PassengerDialog.open(owner, "Passenger Manifest", page, page.backButton);
+    }
+
+    void attach(DriverTripDetails trip, JPanel profile, String backLabel, Runnable back) {
+        bind(trip);
+        ((GroupLayout)getLayout()).replace(profileSlot, profile);
+        backButton.setText(backLabel);
+        backButton.addActionListener(e -> back.run());
+        registerKeyboardAction(e -> back.run(), KeyStroke.getKeyStroke("ESCAPE"),
+                JComponent.WHEN_IN_FOCUSED_WINDOW);
     }
 
     static String journey(DriverTripDetails trip) {
@@ -161,11 +174,19 @@ public class PassengerManifest extends javax.swing.JPanel {
         });
     }
 
+    private static void openWindow(DriverTripDetails trip, boolean preview) {
+        var window = new Trip_Details();
+        window.showManifest(trip, true, preview);
+        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        window.setLocationRelativeTo(null);
+        window.setVisible(true);
+    }
+
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             System.getProperties().putIfAbsent("flatlaf.useNativeLibrary", "false");
             com.formdev.flatlaf.FlatLightLaf.setup();
-            if (Session.getCurrentUser() == null) showTrip(null, DriverTripDetails.sample(), true);
+            if (Session.getCurrentUser() == null) openWindow(DriverTripDetails.sample(), true);
             else openForDriver(null);
         });
     }
