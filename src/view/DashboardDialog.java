@@ -8,6 +8,14 @@ import javax.swing.*;
 final class DashboardDialog {
     private DashboardDialog() {}
 
+    static void value(JLabel label, String text) {
+        label.putClientProperty("html.disable", true);
+        label.setText(text == null || text.isBlank() ? "—" : text);
+        label.setToolTipText(label.getText());
+        if (label.getHorizontalAlignment() == SwingConstants.RIGHT)
+            label.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 4));
+    }
+
     // Closing the window or pressing Escape always cancels.
     static int open(Window owner, String title, JPanel content, JButton... actions) {
         JDialog dialog = new JDialog(owner, title, Dialog.ModalityType.APPLICATION_MODAL);

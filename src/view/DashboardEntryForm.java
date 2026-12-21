@@ -34,34 +34,6 @@ public class DashboardEntryForm extends javax.swing.JPanel {
         DashboardDialog.show(owner, dialog);
     }
 
-    private javax.swing.JComboBox<dao.DashboardDao.Crew> choice(javax.swing.JTextField field,
-            java.util.List<dao.DashboardDao.Crew> items, boolean open) {
-        var combo = new javax.swing.JComboBox<>(items.toArray(dao.DashboardDao.Crew[]::new));
-        if (!open || items.isEmpty()) {
-            combo.addItem(new dao.DashboardDao.Crew(0,open ? "None available" : "Already assigned"));
-            combo.setEnabled(false);
-        }
-        ((javax.swing.GroupLayout)getLayout()).replace(field,combo);
-        return combo;
-    }
-
-    public dao.DashboardData.Assignment assign(java.awt.Window owner, dao.DashboardDao.Trip trip,
-            dao.DashboardData.Choices options) {
-        title.setText("Assign trip T-" + trip.id());
-        subtitle.setText(trip.route() + "  ·  " + trip.departure());
-        label0.setText("Vehicle");
-        label1.setText("Driver");
-        label2.setText("Helper");
-        var vehicle = choice(field0,options.vehicles(),true);
-        var driver = choice(field1,options.drivers(),options.driverOpen());
-        var helper = choice(field2,options.helpers(),options.helperOpen());
-        for (var c : new java.awt.Component[]{label3,label4,field3,field4,password,passwordLabel}) c.setVisible(false);
-        confirm.setText("Assign trip");
-        if (DashboardDialog.open(owner,title.getText(),this,cancel,confirm)!=1) return null;
-        return new dao.DashboardData.Assignment(vehicle.getItemAt(vehicle.getSelectedIndex()).id(),
-                driver.getItemAt(driver.getSelectedIndex()).id(), helper.getItemAt(helper.getSelectedIndex()).id());
-    }
-
     public void saving(boolean busy) {
         confirm.setEnabled(!busy);
         cancel.setEnabled(!busy);
