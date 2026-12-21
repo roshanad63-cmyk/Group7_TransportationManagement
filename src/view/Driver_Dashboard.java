@@ -48,6 +48,7 @@ public class Driver_Dashboard extends javax.swing.JPanel {
         });
         jButton1.addActionListener(e -> dashboard.respond(selected, true));
         jButton2.addActionListener(e -> dashboard.respond(selected, false));
+        dashboard.link(passengerLink, () -> dashboard.passengers(selected));
         dashboard.link(jLabel15, () -> { if (selected != null) openDetails(selected); });
     }
 
@@ -72,11 +73,11 @@ public class Driver_Dashboard extends javax.swing.JPanel {
     private Trip selected;
 
     private void display(Snapshot data) {
-        setUserProfile(data.user().getFullName(), "Driver", null);
+        setUserProfile(data.user().getFullName(), data.user().getRoleLabel(), null);
         trips = data.trips();
         long pending = trips.stream().filter(t -> t.response().equals("PENDING")).count();
         String first = data.user().getFullName().strip().split("\\s+")[0];
-        int hour = java.time.LocalTime.now().getHour();
+        int hour = java.time.LocalTime.now(java.time.ZoneId.of("Asia/Kathmandu")).getHour();
         String greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
         jLabel4.setText(greeting + ", " + first + ". You have " + (pending == 1 ? "one trip" :
                 pending == 0 ? "no trips" : pending + " trips") + " waiting for your reply.");
@@ -101,7 +102,8 @@ public class Driver_Dashboard extends javax.swing.JPanel {
         jLabel14.setForeground(new java.awt.Color(accepted ? 0x16843c : 0x935800));
         jLabel15.setText(t == null ? "No upcoming trips" : t.route());
         jLabel16.setText(t == null ? "" : t.departure() + " • " + t.vehicle());
-        jLabel17.setText(t == null ? "" : t.seats() + " of " + t.capacity() + " seats booked • Helper: " + t.helper());
+        passengerLink.setVisible(t != null);
+        jLabel17.setText(t == null ? "" : t.seats() + " of " + t.capacity() + " seats booked • " + ("Helper".equals(jLabel26.getText()) ? "Driver: " : "Helper: ") + t.helper());
         jButton1.setEnabled(t != null && t.response().equals("PENDING"));
         jButton2.setEnabled(jButton1.isEnabled());
     }
@@ -118,6 +120,11 @@ public class Driver_Dashboard extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        passengerLink = new javax.swing.JLabel();
+        passengerLink.setText("View passengers");
+        passengerLink.setFont(new java.awt.Font("Arial", 0, 13));
+        passengerLink.setForeground(new java.awt.Color(0xd71447));
+
 
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
@@ -511,7 +518,9 @@ public class Driver_Dashboard extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel16, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel17, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                     .addGroup(OfferLayout.createSequentialGroup()
+                        .addComponent(jLabel17, 0, 345, Short.MAX_VALUE)
+                        .addComponent(passengerLink, 125, 125, 125)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 237, Short.MAX_VALUE)
                 .addGroup(OfferLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -536,7 +545,7 @@ public class Driver_Dashboard extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel16)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel17)
+                .addGroup(OfferLayout.createParallelGroup().addComponent(jLabel17).addComponent(passengerLink))
                 .addGap(10, 10, 10))
         );
 
@@ -730,5 +739,6 @@ public class Driver_Dashboard extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
+    private javax.swing.JLabel passengerLink;
     // End of variables declaration//GEN-END:variables
 }

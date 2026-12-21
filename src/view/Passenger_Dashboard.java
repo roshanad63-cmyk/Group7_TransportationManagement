@@ -31,6 +31,10 @@ public class Passenger_Dashboard extends javax.swing.JPanel {
             for (var cell : rows[i]) dashboard.link(cell, () -> dashboard.openBooking(row));
         }
         viewBooking.addActionListener(e -> { if (next != null) dashboard.viewBooking(next); });
+        searchRoutes.addActionListener(e -> dashboard.browse(dao.DashboardData.Page.ROUTES));
+        compareVehicles.addActionListener(e -> dashboard.compare());
+        myBookings.addActionListener(e -> recentAll.doClick());
+        mySeat.addActionListener(e -> dashboard.showSeat(next));
         recentAll.addActionListener(e -> {
             var booking = dashboard.choose("My bookings", bookings);
             if (booking != null) dashboard.viewBooking(booking);
@@ -62,6 +66,7 @@ public class Passenger_Dashboard extends javax.swing.JPanel {
         tripInfo.setText(next == null ? "" : next.departure() + " • " + next.vehicle() + " • Seat " + next.seat());
         fare.setText(next == null ? "" : String.format("Rs %,d", next.fare()));
         confirmedTag.setVisible(next != null);
+        mySeat.setEnabled(next != null);
         viewBooking.setEnabled(next != null);
         javax.swing.JLabel[][] rows = {
             {recentRow1Cell0, recentRow1Cell1, recentRow1Cell2, recentRow1Cell3},
@@ -100,6 +105,16 @@ public class Passenger_Dashboard extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        mySeat = new javax.swing.JButton();
+        mySeat.setBackground(new java.awt.Color(0xffffff));
+        mySeat.setForeground(new java.awt.Color(0x222222));
+        mySeat.setFont(new java.awt.Font("Arial", 1, 16));
+        mySeat.setText("View my seat");
+        mySeat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0xb7b7b7), 1));
+        mySeat.setOpaque(true);
+
+
+
 
         sidebar = new javax.swing.JPanel();
         logo = new javax.swing.JLabel();
@@ -344,6 +359,7 @@ public class Passenger_Dashboard extends javax.swing.JPanel {
                         .addComponent(quickTitle, 0, 250, Short.MAX_VALUE)
                         .addComponent(searchRoutes, 0, 250, Short.MAX_VALUE)
                         .addComponent(compareVehicles, 0, 250, Short.MAX_VALUE)
+                        .addComponent(mySeat, 0, 250, Short.MAX_VALUE)
                         .addComponent(myBookings, 0, 250, Short.MAX_VALUE))
                     .addGap(19, 19, 19))
         );
@@ -358,7 +374,9 @@ public class Passenger_Dashboard extends javax.swing.JPanel {
                     .addComponent(compareVehicles, 40, 40, 40)
                     .addGap(10, 10, 10)
                     .addComponent(myBookings, 40, 40, 40)
-                    .addGap(0, 173, Short.MAX_VALUE))
+                    .addGap(10, 10, 10)
+                    .addComponent(mySeat, 40, 40, 40)
+                    .addGap(0, 123, Short.MAX_VALUE))
         );
 
         workspace.setBackground(new java.awt.Color(255, 247, 245));
@@ -1042,5 +1060,6 @@ public class Passenger_Dashboard extends javax.swing.JPanel {
     private javax.swing.JLabel userName;
     private javax.swing.JButton viewBooking;
     private javax.swing.JPanel workspace;
+    private javax.swing.JButton mySeat;
     // End of variables declaration//GEN-END:variables
 }

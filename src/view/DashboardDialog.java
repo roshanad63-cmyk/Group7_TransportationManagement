@@ -24,11 +24,34 @@ final class DashboardDialog {
         dialog.getRootPane().registerKeyboardAction(e -> dialog.dispose(),
                 KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
         if (actions.length > 0) dialog.getRootPane().setDefaultButton(actions[0]);
+        show(owner, dialog);
+        return result[0];
+    }
+
+    static void show(Window owner, JDialog dialog) {
+        dialog.setUndecorated(true);
         dialog.pack();
         dialog.setMinimumSize(dialog.getSize());
         dialog.setLocationRelativeTo(owner);
-        dialog.setVisible(true);
-        return result[0];
+        if (!(owner instanceof RootPaneContainer root)) {
+            dialog.setVisible(true);
+            return;
+        }
+        var previous = root.getGlassPane();
+        boolean visible = previous.isVisible();
+        var shade = new JComponent() {
+            @Override protected void paintComponent(java.awt.Graphics g) {
+                g.setColor(new java.awt.Color(0,0,0,95));
+                g.fillRect(0,0,getWidth(),getHeight());
+            }
+        };
+        root.setGlassPane(shade);
+        shade.setVisible(true);
+        try { dialog.setVisible(true); }
+        finally {
+            root.setGlassPane(previous);
+            previous.setVisible(visible);
+        }
     }
 
     static void preview(java.util.function.Supplier<JPanel> create) {

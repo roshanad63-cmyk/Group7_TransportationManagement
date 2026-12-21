@@ -45,10 +45,7 @@ public class DashboardAddVehicleForm extends JPanel {
                 error.setText(ex.getMessage());
             }
         });
-        dialog.pack();
-        dialog.setMinimumSize(dialog.getSize());
-        dialog.setLocationRelativeTo(owner);
-        dialog.setVisible(true);
+        DashboardDialog.show(owner, dialog);
         return result;
     }
 

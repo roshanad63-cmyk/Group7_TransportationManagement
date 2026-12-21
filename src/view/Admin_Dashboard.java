@@ -40,6 +40,10 @@ public class Admin_Dashboard extends javax.swing.JPanel {
         dashboard = new DashboardController(this, "ADMIN", this::display);
         DashboardTable.style(TripDetails);
         dashboard.bindBell(jLabel28);
+        dashboard.link(passengerLink, dashboard::pickTrip);
+        jButton2.addActionListener(e -> dashboard.edit(dao.DashboardData.Entry.ROUTE));
+        jButton3.addActionListener(e -> dashboard.edit(dao.DashboardData.Entry.USER));
+        jButton4.addActionListener(e -> dashboard.addTeamMember());
         dashboard.link(jLabel1, dashboard::reports);
         jButton1.addActionListener(e -> dashboard.addVehicle());
         TripDetails.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -68,7 +72,8 @@ public class Admin_Dashboard extends javax.swing.JPanel {
         jLabel24.setText("" + c.helpers());
         var model = (javax.swing.table.DefaultTableModel) TripDetails.getModel();
         model.setRowCount(0);
-        for (var b : data.bookings()) model.addRow(new Object[]{b.code(), b.passenger(), b.route(), b.status()});
+        if (data.bookings().isEmpty()) model.addRow(new Object[]{"No bookings", "", "", ""});
+        for (var b : data.bookings().stream().limit(4).toList()) model.addRow(new Object[]{b.code(), b.passenger(), b.route(), b.status()});
     }
 
     public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
@@ -83,6 +88,11 @@ public class Admin_Dashboard extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        passengerLink = new javax.swing.JLabel();
+        passengerLink.setText("View passengers");
+        passengerLink.setFont(new java.awt.Font("Arial", 0, 13));
+        passengerLink.setForeground(new java.awt.Color(0xd71447));
+
 
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
@@ -498,6 +508,7 @@ public class Admin_Dashboard extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(UpComingTrip, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(passengerLink, 122, 122, 122)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(23, 23, 23))
             .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 635, Short.MAX_VALUE)
@@ -507,6 +518,7 @@ public class Admin_Dashboard extends javax.swing.JPanel {
             .addGroup(UpComingTripDetailsLayout.createSequentialGroup()
                 .addGroup(UpComingTripDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(UpComingTrip, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(passengerLink)
                     .addComponent(jLabel1))
                 .addGap(0, 0, 0)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 376, Short.MAX_VALUE))
@@ -910,5 +922,6 @@ public class Admin_Dashboard extends javax.swing.JPanel {
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator4;
+    private javax.swing.JLabel passengerLink;
     // End of variables declaration//GEN-END:variables
 }

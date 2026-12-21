@@ -926,6 +926,7 @@
                     <Component id="quickTitle" min="0" pref="250" max="32767" attributes="0"/>
                     <Component id="searchRoutes" min="0" pref="250" max="32767" attributes="0"/>
                     <Component id="compareVehicles" min="0" pref="250" max="32767" attributes="0"/>
+                    <Component id="mySeat" min="0" pref="250" max="32767" attributes="0"/>
                     <Component id="myBookings" min="0" pref="250" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace min="19" pref="19" max="19" attributes="0"/>
@@ -943,7 +944,9 @@
                   <Component id="compareVehicles" min="40" pref="40" max="40" attributes="0"/>
                   <EmptySpace min="10" pref="10" max="10" attributes="0"/>
                   <Component id="myBookings" min="40" pref="40" max="40" attributes="0"/>
-                  <EmptySpace min="0" pref="173" max="32767" attributes="0"/>
+                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                  <Component id="mySeat" min="40" pref="40" max="40" attributes="0"/>
+                  <EmptySpace min="0" pref="123" max="32767" attributes="0"/>
                 </Group>
               </Group>
             </DimensionLayout>
@@ -984,7 +987,17 @@
                 <Property name="opaque" type="boolean" value="true"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JButton" name="myBookings">
+            <Component class="javax.swing.JButton" name="mySeat">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="16" style="1"/></Property>
+                <Property name="text" type="java.lang.String" value="View my seat"/>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo"><LineBorder thickness="1"><Color PropertyName="color" blue="b7" green="b7" red="b7" type="rgb"/></LineBorder></Border></Property>
+                <Property name="opaque" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+<Component class="javax.swing.JButton" name="myBookings">
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
