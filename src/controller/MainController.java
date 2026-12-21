@@ -10,7 +10,7 @@ public final class MainController {
         role = role.toLowerCase(java.util.Locale.ROOT);
         switch (role) {
             case "admin" -> view.Admin_Dashboard.main(args);
-            case "driver" -> view.Driver_Dashboard.main(args);
+            case "driver", "helper" -> view.Driver_Dashboard.main(args);
             case "staff" -> view.Staff_Dashboard.main(args);
             case "passenger", "user" -> view.Passenger_Dashboard.main(args);
             default -> throw new IllegalArgumentException("Expected admin, driver, staff or passenger");

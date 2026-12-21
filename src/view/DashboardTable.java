@@ -9,6 +9,22 @@ import javax.swing.table.DefaultTableCellRenderer;
 final class DashboardTable {
     private DashboardTable() {}
 
+    static void upcoming(JTable table) {
+        style(table);
+        table.setRowHeight(40);
+        table.getColumnModel().getColumn(3).setCellRenderer(table.getDefaultRenderer(Object.class));
+        var action = table.getColumnModel().getColumn(4);
+        action.setPreferredWidth(156);
+        action.setCellRenderer(new DefaultTableCellRenderer() {
+            @Override public Component getTableCellRendererComponent(JTable t, Object v, boolean s, boolean f, int r, int c) {
+                super.getTableCellRendererComponent(t,v,s,false,r,c);
+                setForeground(new Color(0xd71447));
+                setText("".equals(v) ? "" : "<html><u>View passengers</u></html>");
+                return this;
+            }
+        });
+    }
+
     static void style(JTable table) {
         boolean trips = table.getColumnCount() == 6;
         table.setDefaultEditor(Object.class, null);

@@ -27,6 +27,14 @@ public class Staff_Dashboard extends javax.swing.JPanel {
         setMinimumSize(new java.awt.Dimension(1140, 680));
         dashboard = new DashboardController(this, "STAFF", this::display);
         dashboard.bindBell(bell);
+        DashboardTable.upcoming(upcomingTable);
+        upcomingTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent event) {
+                if (javax.swing.SwingUtilities.isLeftMouseButton(event)) passengers(upcomingTable.rowAtPoint(event.getPoint()));
+            }
+        });
+        upcomingTable.registerKeyboardAction(e -> passengers(upcomingTable.getSelectedRow()),
+                javax.swing.KeyStroke.getKeyStroke("ENTER"), WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
         requestsAll.addActionListener(e -> dashboard.review(pendingBookings));
         assignmentsAll.addActionListener(e -> dashboard.assign(dashboard.choose("Trips needing assignment", openTrips)));
         requestsRow1Cell2.addActionListener(e -> dashboard.decide(pendingBookings.get(0), true));
@@ -45,7 +53,19 @@ public class Staff_Dashboard extends javax.swing.JPanel {
     private java.util.List<Booking> pendingBookings = java.util.List.of();
     private java.util.List<Trip> openTrips = java.util.List.of();
 
+    private java.util.List<Trip> upcoming = java.util.List.of();
+
+    private void passengers(int i) {
+        if (i >= 0 && i < upcoming.size()) dashboard.passengers(upcoming.get(i));
+    }
+
     private void display(Snapshot data) {
+        upcoming = data.upcoming();
+        var rows = (javax.swing.table.DefaultTableModel) upcomingTable.getModel();
+        rows.setRowCount(0);
+        if (upcoming.isEmpty()) rows.addRow(new Object[]{"No trips", "", "", "", ""});
+        for (var t : upcoming) rows.addRow(new Object[]{"T-" + t.id(), t.route(), t.departure(),
+                t.seats() + " / " + t.capacity(), "View passengers"});
         setUserProfile(data.user().getFullName(), "Staff", null);
         pendingBookings = data.bookings();
         openTrips = data.trips();
@@ -84,7 +104,7 @@ public class Staff_Dashboard extends javax.swing.JPanel {
             actions[i][0].setEnabled(b != null);
             actions[i][1].setEnabled(b != null);
             actions[i][2].setEnabled(t != null);
-            actions[i][2].setText(t == null ? "" : t.needsDriver() ? "<html><u>Driver</u></html>" : "<html><u>Helper</u></html>");
+            actions[i][2].setText(t == null ? "" : "<html><u>Assign</u></html>");
             actions[i][2].setToolTipText(t == null ? null : t.needsDriver() ? "Assign a driver" : "Assign a helper");
         }
     }
@@ -100,6 +120,13 @@ public class Staff_Dashboard extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        upcomingScroll = new javax.swing.JScrollPane();
+        upcomingTable = new javax.swing.JTable();
+        upcomingTable.setModel(new javax.swing.table.DefaultTableModel(new Object[][] {{"T-310", "Kathmandu → Pokhara", "3 Nov, 6:30 AM", "22 / 40", "View passengers"}}, new String[] {"Trip", "Route", "Departure", "Seats booked", "Action"}) {
+            @Override public boolean isCellEditable(int row, int col) { return false; }
+        });
+        upcomingScroll.setViewportView(upcomingTable);
+
         btnDashboard = new javax.swing.JButton();
         btnBookings = new javax.swing.JButton();
         btnAssignment = new javax.swing.JButton();
@@ -980,6 +1007,7 @@ public class Staff_Dashboard extends javax.swing.JPanel {
                     .addGap(28, 28, 28)
                     .addGroup(workspaceLayout.createParallelGroup()
                         .addComponent(intro, 0, 904, Short.MAX_VALUE)
+                        .addComponent(upcomingScroll, 0, 904, Short.MAX_VALUE)
                         .addGroup(workspaceLayout.createSequentialGroup()
                             .addComponent(metric1, 0, 214, Short.MAX_VALUE)
                             .addGap(16, 16, 16)
@@ -1011,7 +1039,9 @@ public class Staff_Dashboard extends javax.swing.JPanel {
                     .addGroup(workspaceLayout.createParallelGroup()
                         .addComponent(requests, 236, 236, 236)
                         .addComponent(assignments, 236, 236, 236))
-                    .addGap(0, 226, Short.MAX_VALUE))
+                    .addGap(16)
+                    .addComponent(upcomingScroll, 100, 190, Short.MAX_VALUE)
+                    .addGap(20))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -1120,5 +1150,7 @@ public class Staff_Dashboard extends javax.swing.JPanel {
     private javax.swing.JLabel assignmentsRow3Line;
     private javax.swing.JPanel assignments;
     private javax.swing.JPanel workspace;
+    private javax.swing.JTable upcomingTable;
+    private javax.swing.JScrollPane upcomingScroll;
     // End of variables declaration//GEN-END:variables
 }

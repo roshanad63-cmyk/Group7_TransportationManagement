@@ -20,6 +20,7 @@ public final class DashboardPreview implements DashboardData {
             new Crew(3,"Manoj Thapa"), new Crew(4,"Raj Shah")));
     private final List<Crew> helpers = new ArrayList<>(List.of(new Crew(5,"Anita Rana"),new Crew(6,"Rita Gurung"),
             new Crew(7,"Suman Kc"),new Crew(8,"Kiran Rai")));
+    private final List<Trip> scheduled = new ArrayList<>();
     private int addedDrivers, addedHelpers, assigned;
 
     public DashboardPreview(String role) {
@@ -73,6 +74,7 @@ public final class DashboardPreview implements DashboardData {
                         "PENDING","Unassigned",22-i,40,true));
             }
         }
+        scheduled.addAll(trips);
         trips.forEach(t -> pages.get(Page.TRIPS).add(t.toString()));
     }
 
@@ -108,23 +110,61 @@ public final class DashboardPreview implements DashboardData {
                     8 + addedDrivers + addedHelpers, 126 + passengersAdded, 8 + passengersAdded,
                     7 + pages.get(Page.STAFF).size(), 14 + addedDrivers, 6 + addedHelpers,
                     11 + pages.get(Page.ROUTES).size(), 2, 214, 178, 0, 0);
-            return new Snapshot(profile, totals, List.copyOf(bookings), List.of());
+            return new Snapshot(profile, totals, List.copyOf(bookings), List.of(), List.of());
         }
         var counts = new Counts(fleet.size(),available,
                 drivers.size()+helpers.size()+assigned,drivers.size()+helpers.size(),pages.get(Page.USERS).size(),
                 2,pages.get(Page.STAFF).size(),4+addedDrivers,4+addedHelpers,pages.get(Page.ROUTES).size(),0,
                 bookings.size(),(int)bookings.stream().filter(b -> b.status().equals("CONFIRMED")).count(),24,trips.size());
-        return new Snapshot(profile,counts,List.copyOf(bookings),List.copyOf(trips));
+        return new Snapshot(profile,counts,List.copyOf(bookings),List.copyOf(trips),
+                "STAFF".equals(profile.getRole()) ? upcoming() : List.of());
     }
 
-    @Override public void decide(int id, boolean approve) {
-        bookings.removeIf(b -> b.id() == id);
+    private static final List<String> SEATS = List.of(
+        "1C","1D","2A","3B","4A","5B","6A","7D","4C","5A","5C","5D","6B","6C","7A","7B","8A","8C","9B","9C","10A","10B");
+
+    @Override public SeatMap seatMap(int id) {
+        var b = bookings.stream().filter(item -> item.id()==id && item.status().equals("CONFIRMED")).findFirst().orElseThrow();
+        return new SeatMap(40,b.seat(),SEATS);
+    }
+
+    @Override public List<Trip> upcoming() { return List.copyOf(scheduled); }
+
+    @Override public Manifest passengers(int id) {
+        boolean driver = profile.getRole().equals("DRIVER");
+        var trip = (driver ? trips : scheduled).stream().filter(t -> t.id()==id).findFirst().orElseThrow();
+        boolean phones = !driver || trip.response().equals("ACCEPTED");
+        String[] names = {"Laxmi Magar","Dipak Karki","Hari Rai","Rita Shrestha","Suman Basnet","Sita Gurung"};
+        int[] codes = {2045,2044,2042,2030,2047,2041};
+        var people = new ArrayList<Passenger>();
+        for (int i=0;i<trip.seats();i++) {
+            String seat = trip.capacity()==40 ? SEATS.get(i) : (i/4+1) + "" + "ABCD".charAt(i%4);
+            people.add(new Passenger(seat,i<names.length ? names[i] : "Passenger " + (i+1),
+                phones ? "9812 345 " + (673+i) : null,"GT-" + (i<codes.length ? codes[i] : 2100+i),
+                i==1 ? "Travelling with a child" : i==5 ? "Window seat" : ""));
+        }
+        return new Manifest(trip.capacity(), people, phones);
+    }
+
+    @Override public void decide(int id, boolean approve, String reason) {
+        if (!bookings.removeIf(b -> b.id() == id && "PENDING".equals(b.status())))
+            throw new IllegalStateException("Already handled.");
         notice("GT-" + id + (approve ? " approved" : " rejected"));
     }
 
     private void notice(String text) { pages.get(Page.NOTICES).add(0,text); }
 
     @Override public List<Crew> candidates(Trip t) { return List.copyOf(t.needsDriver() ? drivers : helpers); }
+
+    @Override public Choices choices(Trip t) {
+        return new Choices(List.of(new Crew(1,t.vehicle())),t.needsDriver()?List.copyOf(drivers):List.of(),
+                List.copyOf(helpers),t.needsDriver(),true,1);
+    }
+
+    @Override public void assign(Trip t, Assignment a) {
+        if (a.driver()!=0) assign(t,a.driver());
+        if (a.helper()!=0) assign(trips.stream().filter(row -> row.id()==t.id()).findFirst().orElseThrow(),a.helper());
+    }
 
     @Override public void assign(Trip t, int id) {
         var pool = t.needsDriver() ? drivers : helpers;
@@ -144,7 +184,9 @@ public final class DashboardPreview implements DashboardData {
         return model.DriverTripDetails.sample(trip.id(), profile.getFullName(), trip.response());
     }
 
-    @Override public void respond(int id, boolean accept) {
+    @Override public void respond(int id, boolean accept, String reason) {
+        if (trips.stream().noneMatch(t -> t.id()==id && "PENDING".equals(t.response())))
+            throw new IllegalStateException("Already handled.");
         if (!accept) trips.removeIf(t -> t.id()==id);
         else trips.replaceAll(t -> t.id()!=id ? t : new Trip(id,t.route(),t.departure(),t.vehicle(),
                 "ACCEPTED",t.helper(),t.seats(),t.capacity(),false));

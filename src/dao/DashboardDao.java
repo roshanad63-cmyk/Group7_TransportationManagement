@@ -30,7 +30,7 @@ public final class DashboardDao implements DashboardData {
     public record Counts(int vehicles, int available, int crew, int free, int passengers, int joined,
             int staff, int drivers, int helpers, int activeRoutes, int inactiveRoutes,
             int monthly, int confirmed, int completed, int assignedThisWeek) {}
-    public record Snapshot(UserData user, Counts counts, List<Booking> bookings, List<Trip> trips) {}
+    public record Snapshot(UserData user, Counts counts, List<Booking> bookings, List<Trip> trips, List<Trip> upcoming) {}
 
     private final int id;
     private final String role;
@@ -82,6 +82,8 @@ public final class DashboardDao implements DashboardData {
     private <T> T transaction(String required, Work<T> work) throws SQLException {
         if (!required.equals(role)) throw new SQLException("Access denied.");
         try (var c = MySqlConnection.connect()) {
+            // Asia/Kathmandu. Numeric offset works without MySQL timezone tables.
+            try (var statement = c.createStatement()) { statement.execute("SET time_zone = '+05:45'"); }
             c.setAutoCommit(false);
             try {
                 var users = query(c, """
@@ -188,8 +190,8 @@ public final class DashboardDao implements DashboardData {
                 case ROUTE -> update(c, "INSERT INTO routes(origin,destination,distance_km,duration_min,base_fare) VALUES(?,?,?,?,?)", (Object[]) values);
                 case USER, STAFF, DRIVER, HELPER -> {
                     if (password == null || password.isBlank()) throw new SQLException("Enter an initial password.");
-                    update(c, "INSERT INTO users(full_name,email,role,password_hash) VALUES(?,?,?,?)",
-                            values[0], values[1], entry.name(), PasswordUtil.hash(password));
+                    update(c, "INSERT INTO users(full_name,email,role,password_hash,phone) VALUES(?,?,?,?,?)",
+                            values[0], values[1], entry.name(), PasswordUtil.hash(password),values[2]);
                 }
             }
             return null;
@@ -205,7 +207,7 @@ public final class DashboardDao implements DashboardData {
 
     public Snapshot load() throws SQLException {
         return transaction(role, (c, actor) -> {
-            boolean admin = role.equals("ADMIN"), staff = role.equals("STAFF"), driver = role.equals("DRIVER");
+            boolean admin = role.equals("ADMIN"), staff = role.equals("STAFF"), driver = crewRole();
             if (!admin && !staff && !driver && !role.equals("USER")) throw new SQLException("Unsupported role.");
             int vehicles=0, available=0, crew=0, free=0, passengers=0, joined=0, staffCount=0, drivers=0,
                     helpers=0, active=0, inactive=0, monthly=0, confirmed=0, completed=0, assignedThisWeek=0;
@@ -232,15 +234,17 @@ public final class DashboardDao implements DashboardData {
                 confirmed = number(c, month + " AND status='CONFIRMED'");
             }
             if (driver) {
-                completed = number(c, "SELECT COUNT(*) FROM trips WHERE driver_id=? AND status='COMPLETED' AND driver_response='ACCEPTED'", id);
+                completed = number(c, "SELECT COUNT(*) FROM trips WHERE " + crewColumn() +
+                        "_id=? AND status='COMPLETED' AND " + crewColumn() + "_response='ACCEPTED'", id);
                 assignedThisWeek = number(c, """
-                    SELECT COUNT(*) FROM trips WHERE driver_id=? AND status<>'CANCELLED'
-                    AND driver_response<>'REJECTED' AND YEARWEEK(trip_date,3)=YEARWEEK(NOW(),3)
-                    """, id);
+                    SELECT COUNT(*) FROM trips WHERE %s_id=? AND status<>'CANCELLED'
+                    AND %s_response<>'REJECTED' AND YEARWEEK(trip_date,3)=YEARWEEK(NOW(),3)
+                    """.formatted(crewColumn(),crewColumn()), id);
             }
             var counts = new Counts(vehicles, available, crew, free, passengers, joined, staffCount, drivers,
                     helpers, active, inactive, monthly, confirmed, completed, assignedThisWeek);
-            return new Snapshot(actor, counts, driver ? List.of() : bookings(c), driver || staff ? trips(c) : List.of());
+            return new Snapshot(actor, counts, driver ? List.of() : bookings(c), driver || staff ? trips(c, false) : List.of(),
+                    staff ? trips(c, true) : List.of());
         });
     }
 
@@ -267,30 +271,87 @@ public final class DashboardDao implements DashboardData {
             JOIN routes r ON r.id=t.route_id JOIN vehicles v ON v.id=t.vehicle_id
             """ + filter, r -> new Booking(r.getInt(1),r.getString(2),r.getString(3),r.getString(4),
                 r.getString(5),r.getString(6),r.getString(7),r.getString(8),r.getInt(9),r.getString(10),
-                r.getBoolean(11),r.getBoolean(12),r.getTimestamp(13).toLocalDateTime()),
+                r.getBoolean(11),r.getBoolean(12),r.getObject(13,java.time.LocalDateTime.class)),
                 role.equals("USER") ? new Object[]{id} : new Object[0]);
     }
 
-    private List<Trip> trips(Connection c) throws SQLException {
-        boolean driver = role.equals("DRIVER");
-        String filter = driver ? "t.driver_id=? AND t.driver_response<>'REJECTED'"
-                : "(" + OPEN_DRIVER + " OR " + OPEN_HELPER + ")";
-        return query(c, """
+    private boolean crewRole() { return role.equals("DRIVER") || role.equals("HELPER"); }
+
+    private String crewAccess() throws SQLException {
+        if (!crewRole()) throw new SQLException("Access denied.");
+        return role;
+    }
+
+    private String crewColumn() { return role.equals("HELPER") ? "helper" : "driver"; }
+
+    private String assigned() {
+        return "t." + crewColumn() + "_id=? AND t." + crewColumn() + "_response<>'REJECTED'";
+    }
+
+    @Override public List<Trip> upcoming() throws SQLException {
+        if (!role.equals("ADMIN") && !role.equals("STAFF")) throw new SQLException("Access denied.");
+        return transaction(role, (c, actor) -> trips(c, true));
+    }
+
+    private List<Trip> trips(Connection c, boolean all) throws SQLException {
+        boolean driver = crewRole();
+        String filter = driver ? assigned()
+                : all ? "TRUE" : "(" + OPEN_DRIVER + " OR " + OPEN_HELPER + ")";
+        String sql = """
             SELECT t.id,CONCAT(r.origin,' → ',r.destination),
                 DATE_FORMAT(TIMESTAMP(t.trip_date,t.departure),'%e %b %Y, %l:%i %p'),
-                CONCAT(v.name,' (',v.plate,')'),t.driver_response,COALESCE(h.full_name,'Unassigned'),
+                CONCAT(v.name,' (',v.plate,')'),t.{response}_response,COALESCE(h.full_name,'Unassigned'),
                 (SELECT COUNT(*) FROM bookings b WHERE b.trip_id=t.id AND b.status='CONFIRMED'),
                 v.capacity,
             """ + OPEN_DRIVER + """
              FROM trips t JOIN routes r ON t.route_id=r.id JOIN vehicles v ON v.id=t.vehicle_id
-             LEFT JOIN users h ON h.id=t.helper_id AND t.helper_response<>'REJECTED' WHERE
-            """ + FUTURE + " AND " + filter + " ORDER BY t.trip_date,t.departure,t.id",
+             LEFT JOIN users h ON h.id=t.{partner}_id AND t.{partner}_response<>'REJECTED' WHERE
+            """ + FUTURE + " AND " + filter + " ORDER BY t.trip_date,t.departure,t.id";
+        // For helpers, the crew contact is the driver.
+        String partner = role.equals("HELPER") ? "driver" : "helper";
+        sql = sql.replace("{response}", crewColumn()).replace("{partner}", partner);
+        return query(c, sql,
             r -> new Trip(r.getInt(1),r.getString(2),r.getString(3),r.getString(4),r.getString(5),
                     r.getString(6),r.getInt(7),r.getInt(8),r.getBoolean(9)),
             driver ? new Object[]{id} : new Object[0]);
     }
 
-    public void decide(int booking, boolean approve) throws SQLException {
+    @Override public SeatMap seatMap(int bookingId) throws SQLException {
+        return transaction("USER", (c, actor) -> {
+            var maps = query(c, """
+                SELECT v.capacity,b.seat,t.id FROM bookings b JOIN trips t ON t.id=b.trip_id
+                JOIN vehicles v ON v.id=t.vehicle_id
+                WHERE b.id=? AND b.user_id=? AND b.status='CONFIRMED' AND
+                """ + FUTURE, r -> new SeatMap(r.getInt(1), r.getString(2), List.copyOf(query(c,
+                    "SELECT seat FROM bookings WHERE trip_id=? AND status='CONFIRMED'",
+                    row -> row.getString(1), r.getInt(3)))), bookingId, id);
+            if (maps.isEmpty()) throw new SQLException("Booking unavailable.");
+            return maps.get(0);
+        });
+    }
+
+    @Override public Manifest passengers(int tripId) throws SQLException {
+        boolean office = role.equals("ADMIN") || role.equals("STAFF");
+        if (!office && !crewRole()) throw new SQLException("Access denied.");
+        return transaction(role, (c, actor) -> {
+            String condition = office ? "TRUE" : assigned();
+            String visible = office ? "TRUE" : "t." + crewColumn() + "_response='ACCEPTED'";
+            var rows = query(c, "SELECT v.capacity," + visible + " FROM trips t JOIN vehicles v ON v.id=t.vehicle_id "
+                    + "WHERE t.id=? AND " + FUTURE + " AND " + condition + " FOR SHARE",
+                    r -> new int[]{r.getInt(1),r.getInt(2)}, office ? new Object[]{tripId} : new Object[]{tripId,id});
+            if (rows.isEmpty()) throw new SQLException("Trip unavailable or access denied.");
+            boolean phones = rows.get(0)[1] == 1;
+            var people = query(c, """
+                SELECT b.seat,u.full_name,IF(?,u.phone,NULL),COALESCE(NULLIF(b.code,''),CONCAT('GT-',b.id)),b.note
+                FROM bookings b JOIN users u ON b.user_id=u.id WHERE trip_id=? AND b.status='CONFIRMED'
+                ORDER BY CAST(REGEXP_SUBSTR(b.seat,'[0-9]+') AS UNSIGNED),b.seat
+                """, r -> new Passenger(r.getString(1),r.getString(2),r.getString(3),r.getString(4),r.getString(5)),
+                phones, tripId);
+            return new Manifest(rows.get(0)[0],List.copyOf(people),phones);
+        });
+    }
+
+    public void decide(int booking, boolean approve, String reason) throws SQLException {
         transaction("STAFF", (c, actor) -> {
             int trip = number(c, "SELECT trip_id FROM bookings WHERE id=?", booking);
             int capacity = number(c, "SELECT v.capacity FROM trips t JOIN vehicles v ON v.id=t.vehicle_id WHERE t.id=? AND "
@@ -305,19 +366,25 @@ public final class DashboardDao implements DashboardData {
             }
             update(c, "UPDATE bookings SET status=? WHERE id=? AND trip_id=? AND status='PENDING'",
                     approve ? "CONFIRMED" : "REJECTED", booking, trip);
+            update(c, """
+                INSERT INTO notifications(user_id,title,body,trip_id)
+                SELECT user_id,?,CONCAT(COALESCE(code,CONCAT('GT-',id)),?),trip_id FROM bookings WHERE id=?
+                """, approve ? "Booking approved" : "Booking rejected",
+                    approve ? " confirmed." : " rejected. " + reason, booking);
             return null;
         });
     }
 
     @Override public DriverTripDetails details(int tripId) throws SQLException {
-        return transaction("DRIVER", (c, actor) -> {
-            String filter = "t.id=? AND t.driver_id=? AND t.driver_response<>'REJECTED' AND " + FUTURE;
+        return transaction(crewAccess(), (c, actor) -> {
+            String filter = "t.id=? AND " + assigned() + " AND " + FUTURE;
             var rows = query(c, """
                     SELECT r.id,r.origin,r.destination,r.distance_km,r.duration_min,
                         ROUND(r.base_fare*v.fare_factor),t.departure,DATE_FORMAT(t.trip_date,'%e %b %Y'),
-                        v.name,v.plate,v.capacity,COALESCE(h.full_name,'Unassigned'),t.driver_response,
-                        (SELECT COUNT(*) FROM bookings b WHERE b.trip_id=t.id AND b.status='CONFIRMED')
-                    FROM trips t JOIN routes r ON r.id=t.route_id JOIN vehicles v ON v.id=t.vehicle_id
+                        v.name,v.plate,v.capacity,COALESCE(h.full_name,'Unassigned'),IF(?='HELPER',t.helper_response,t.driver_response),
+                        (SELECT COUNT(*) FROM bookings b WHERE b.trip_id=t.id AND b.status='CONFIRMED'),
+                        COALESCE(d.full_name,'Unassigned')
+                    FROM trips t LEFT JOIN users d ON d.id=t.driver_id AND t.driver_response<>'REJECTED' JOIN routes r ON r.id=t.route_id JOIN vehicles v ON v.id=t.vehicle_id
                     LEFT JOIN users h ON h.id=t.helper_id AND t.helper_response<>'REJECTED' WHERE
                     """ + filter, r -> {
                 var departure = r.getTime(7).toLocalTime();
@@ -332,24 +399,35 @@ public final class DashboardDao implements DashboardData {
                 if (stops.size() == 1 || !stops.get(stops.size()-1).time().equals(arrival))
                     stops.add(new Stop(arrival,destination,"Final stop"));
                 return new DriverTripDetails(tripId,origin+" → "+destination,r.getString(8),r.getString(9),
-                        r.getString(10),actor.getFullName(),r.getString(12),r.getString(13),r.getInt(14),
+                        r.getString(10),r.getString(15),r.getString(12),r.getString(13),r.getInt(14),
                         r.getInt(11),r.getInt(4),duration,r.getInt(6),List.copyOf(stops));
-            }, tripId, id);
+            }, role, tripId, id);
             if (rows.isEmpty()) throw new SQLException("This trip is no longer assigned to you.");
             return rows.get(0);
         });
     }
 
-    public void respond(int trip, boolean accept) throws SQLException {
-        transaction("DRIVER", (c, actor) -> {
-            update(c, "UPDATE trips t SET driver_response=? WHERE id=? AND driver_id=? AND driver_response='PENDING' AND "
+    public void respond(int trip, boolean accept, String reason) throws SQLException {
+        transaction(crewAccess(), (c, actor) -> {
+            update(c, "UPDATE trips t SET " + crewColumn() + "_response=? WHERE id=? AND " +
+                    crewColumn() + "_id=? AND " + crewColumn() + "_response='PENDING' AND "
                     + FUTURE, accept ? "ACCEPTED" : "REJECTED", trip, id);
+            if (!accept) {
+                try (var notice = c.prepareStatement("""
+                    INSERT INTO notifications(user_id,title,body,trip_id)
+                    SELECT id,'Trip needs reassignment',?,? FROM users WHERE role='STAFF' AND status='ACTIVE'
+                    """)) {
+                    notice.setString(1, "T-" + trip + " • " + role + " declined. " + reason);
+                    notice.setInt(2, trip);
+                    notice.executeUpdate();
+                }
+            }
             return null;
         });
     }
 
     // Compare route durations, allowing back-to-back assignments.
-    private List<Crew> candidates(Connection c, Trip trip, int selected) throws SQLException {
+    private List<Crew> candidates(Connection c, Trip trip, boolean driver, int selected) throws SQLException {
         return query(c, """
             SELECT u.id,u.full_name FROM users u JOIN trips target ON target.id=?
             JOIN routes route ON route.id=target.route_id
@@ -360,22 +438,69 @@ public final class DashboardDao implements DashboardData {
                 AND TIMESTAMP(t.trip_date,t.departure)<TIMESTAMP(target.trip_date,target.departure)+INTERVAL route.duration_min MINUTE
                 AND TIMESTAMP(target.trip_date,target.departure)<TIMESTAMP(t.trip_date,t.departure)+INTERVAL r.duration_min MINUTE)
                 ORDER BY u.full_name
-                """, r -> new Crew(r.getInt(1),r.getString(2)), trip.id(),trip.needsDriver() ? "DRIVER" : "HELPER",selected,selected);
+                """, r -> new Crew(r.getInt(1),r.getString(2)), trip.id(),driver ? "DRIVER" : "HELPER",selected,selected);
     }
 
     public List<Crew> candidates(Trip trip) throws SQLException {
-        return transaction("STAFF", (c, actor) -> candidates(c, trip, 0));
+        return transaction("STAFF", (c, actor) -> candidates(c, trip, trip.needsDriver(), 0));
+    }
+
+    private Choices choices(Connection c, Trip trip) throws SQLException {
+        var state = query(c, "SELECT t.vehicle_id," + OPEN_DRIVER + "," + OPEN_HELPER +
+                " FROM trips t WHERE t.id=? AND " + FUTURE,
+                r -> new int[]{r.getInt(1),r.getInt(2),r.getInt(3)},trip.id());
+        if (state.isEmpty()) throw new SQLException("Trip unavailable.");
+        var row = state.get(0);
+        boolean driver = row[1]==1, helper = row[2]==1;
+        if (!driver && !helper) throw new SQLException("Already assigned. Refresh the dashboard.");
+        // Preserve the seating layout and fare for existing bookings.
+        var vehicles = query(c, """
+            SELECT v.id,CONCAT(v.name,' (',v.plate,')') FROM trips target
+            JOIN routes route ON route.id=target.route_id JOIN vehicles original ON original.id=target.vehicle_id
+            JOIN vehicles v ON v.status='AVAILABLE' AND v.type=original.type AND v.capacity=original.capacity
+                AND v.fare_factor=original.fare_factor
+            WHERE target.id=? AND NOT EXISTS (
+                SELECT 1 FROM trips t JOIN routes r ON r.id=t.route_id
+                WHERE t.vehicle_id=v.id AND t.status='SCHEDULED' AND t.id<>target.id
+                AND TIMESTAMP(t.trip_date,t.departure)<TIMESTAMP(target.trip_date,target.departure)+INTERVAL route.duration_min MINUTE
+                AND TIMESTAMP(target.trip_date,target.departure)<TIMESTAMP(t.trip_date,t.departure)+INTERVAL r.duration_min MINUTE)
+            ORDER BY v.id=target.vehicle_id DESC,v.name
+            """, r -> new Crew(r.getInt(1), r.getString(2)), trip.id());
+        return new Choices(vehicles,driver ? candidates(c,trip,true,0) : List.of(),
+                helper ? candidates(c,trip,false,0) : List.of(),driver,helper,row[0]);
+    }
+
+    @Override public Choices choices(Trip trip) throws SQLException {
+        return transaction("STAFF",(c,actor) -> choices(c,trip));
+    }
+
+    private boolean allowed(List<Crew> choices, int selected) {
+        return choices.stream().anyMatch(item -> item.id()==selected);
+    }
+
+    @Override public void assign(Trip trip, Assignment a) throws SQLException {
+        transaction("STAFF", (c, actor) -> {
+            // Serialize competing assignments before reading availability.
+            query(c, "SELECT id FROM users WHERE id IN (?,?) ORDER BY id FOR UPDATE",r->r.getInt(1),a.driver(),a.helper());
+            number(c, "SELECT id FROM vehicles WHERE id=? FOR UPDATE",a.vehicle());
+            number(c, "SELECT id FROM trips WHERE id=? FOR UPDATE",trip.id());
+            var options = choices(c,trip);
+            if (!allowed(options.vehicles(),a.vehicle())
+                    || (a.driver()==0 && a.helper()==0)
+                    || (a.driver()!=0 && !allowed(options.drivers(),a.driver()))
+                    || (a.helper()!=0 && !allowed(options.helpers(),a.helper())))
+                throw new SQLException("Assignment unavailable. Refresh and retry.");
+            update(c,"UPDATE trips SET vehicle_id=?" +
+                    (a.driver()==0 ? "" : ",driver_id=?,driver_response='PENDING'") +
+                    (a.helper()==0 ? "" : ",helper_id=?,helper_response='PENDING'") + " WHERE id=?",
+                    java.util.stream.IntStream.of(a.vehicle(),a.driver(),a.helper(),trip.id())
+                            .filter(value -> value!=0).boxed().toArray());
+            return null;
+        });
     }
 
     public void assign(Trip trip, int member) throws SQLException {
-        transaction("STAFF", (c, actor) -> {
-            if (number(c, "SELECT id FROM users WHERE id=? FOR UPDATE", member) == 0
-                    || number(c, "SELECT id FROM trips t WHERE id=? AND " + FUTURE + " FOR UPDATE", trip.id()) == 0
-                    || candidates(c, trip, member).isEmpty()) throw new SQLException("Assignment unavailable. Refresh and retry.");
-            String change = trip.needsDriver() ? "driver_id=?, driver_response='PENDING' WHERE id=? AND " + OPEN_DRIVER
-                    : "helper_id=?, helper_response='PENDING' WHERE id=? AND " + OPEN_HELPER;
-            update(c, "UPDATE trips t SET " + change, member, trip.id());
-            return null;
-        });
+        int vehicle = choices(trip).vehicleId();
+        assign(trip,new Assignment(vehicle,trip.needsDriver()?member:0,trip.needsDriver()?0:member));
     }
 }
