@@ -1,14 +1,18 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
+
+import controller.DashboardController;
+
+import dao.DashboardDao.*;
 
 /**
  *
  * @author Nishant
  */
-public class Admin_Dashboard extends javax.swing.JFrame {
+public class Admin_Dashboard extends javax.swing.JPanel {
     
 
     /**
@@ -17,6 +21,8 @@ public class Admin_Dashboard extends javax.swing.JFrame {
     public Admin_Dashboard() {
         initComponents();
         // NetBeans previews use PNGs. Use scalable artwork at runtime.
+        for (var action : new javax.swing.JButton[]{jButton1, jButton2, jButton3, jButton4})
+            action.setIcon(ViewIcons.ADD);
         BtnDashboard.setIcon(ViewIcons.DASHBOARD);
         BtnMyTrip.setIcon(ViewIcons.VEHICLES);
         BtnNotifications.setIcon(ViewIcons.USERS);
@@ -28,13 +34,41 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         BtnManageProfile3.setIcon(ViewIcons.REPORTS);
         BtnManageProfile4.setIcon(ViewIcons.PROFILE);
         BtnManageProfile5.setIcon(ViewIcons.PROFILE);
-        jButton1.setIcon(ViewIcons.ADD);
-        jButton2.setIcon(ViewIcons.ADD);
-        jButton3.setIcon(ViewIcons.ADD);
-        jButton4.setIcon(ViewIcons.ADD);
         jLabel28.setIcon(ViewIcons.BELL);
         ViewIcons.configureMenu(jPanel2, Logo, BtnDashboard);
         setUserProfile(jLabel25.getText(), jLabel26.getText(), null);
+        dashboard = new DashboardController(this, "ADMIN", this::display);
+        DashboardTable.style(TripDetails);
+        dashboard.bindBell(jLabel28);
+        dashboard.link(jLabel1, dashboard::reports);
+        jButton1.addActionListener(e -> dashboard.addVehicle());
+        TripDetails.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) {
+                dashboard.openBooking(TripDetails.rowAtPoint(e.getPoint()));
+            }
+        });
+    }
+
+    private final DashboardController dashboard;
+
+    private void display(Snapshot data) {
+        setUserProfile(data.user().getFullName(), "Administrator", null);
+        jLabel4.setText("System overview.");
+        var c = data.counts();
+        jLabel8.setText("" + c.passengers());
+        jLabel9.setText("+" + c.joined() + " this month");
+        jLabel11.setText("" + c.vehicles());
+        jLabel12.setText(c.available() + " available");
+        jLabel14.setText("" + c.activeRoutes());
+        jLabel15.setText(c.inactiveRoutes() + " inactive");
+        jLabel17.setText("" + c.monthly());
+        jLabel18.setText((c.monthly() == 0 ? 0 : Math.round(100.0 * c.confirmed() / c.monthly())) + "% confirmed");
+        jLabel22.setText("" + c.staff());
+        jLabel23.setText("" + c.drivers());
+        jLabel24.setText("" + c.helpers());
+        var model = (javax.swing.table.DefaultTableModel) TripDetails.getModel();
+        model.setRowCount(0);
+        for (var b : data.bookings()) model.addRow(new Object[]{b.code(), b.passenger(), b.route(), b.status()});
     }
 
     public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
@@ -112,8 +146,6 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         jLabel27 = new javax.swing.JLabel();
         jLabel28 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setSize(new java.awt.Dimension(1200, 720));
 
         jPanel1.setBackground(new java.awt.Color(255, 247, 245));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221)));
@@ -179,7 +211,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         BtnSetting.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnSetting.setForeground(new java.awt.Color(25, 25, 25));
         BtnSetting.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/settings.png"))); // NOI18N
-        BtnSetting.setText("    Setting");
+        BtnSetting.setText("    Settings");
         BtnSetting.setBorder(null);
         BtnSetting.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         BtnSetting.setPreferredSize(new java.awt.Dimension(215, 42));
@@ -187,7 +219,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         BtnManageProfile1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnManageProfile1.setForeground(new java.awt.Color(25, 25, 25));
         BtnManageProfile1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/routes.png"))); // NOI18N
-        BtnManageProfile1.setText("    Routes & Fairs");
+        BtnManageProfile1.setText("    Routes & Fares");
         BtnManageProfile1.setBorder(null);
         BtnManageProfile1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         BtnManageProfile1.setPreferredSize(new java.awt.Dimension(215, 42));
@@ -295,7 +327,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel4.setText("Good Mornig, User! . You have one trip waiting for you response.");
+        jLabel4.setText("System overview.");
 
         AssignedTrip.setBackground(new java.awt.Color(255, 255, 255));
         AssignedTrip.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221), 2));
@@ -303,14 +335,14 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         jLabel7.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel7.setText("Passanger");
+        jLabel7.setText("Passengers");
 
         jLabel8.setFont(new java.awt.Font("Arial", 1, 29)); // NOI18N
         jLabel8.setText("126");
 
         jLabel9.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel9.setText("+8 this week");
+        jLabel9.setText("+8 this month");
 
         javax.swing.GroupLayout AssignedTripLayout = new javax.swing.GroupLayout(AssignedTrip);
         AssignedTrip.setLayout(AssignedTripLayout);
@@ -342,14 +374,14 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         jLabel10.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel10.setText("Vehicle");
+        jLabel10.setText("Vehicles");
 
         jLabel11.setFont(new java.awt.Font("Arial", 1, 29)); // NOI18N
         jLabel11.setText("12");
 
         jLabel12.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel12.setText("3 available");
+        jLabel12.setText("9 available");
 
         javax.swing.GroupLayout AwatingResponseLayout = new javax.swing.GroupLayout(AwatingResponse);
         AwatingResponse.setLayout(AwatingResponseLayout);
@@ -439,7 +471,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Booking", "Passanger", "Route", "Status"
+                "Booking", "Passenger", "Route", "Status"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -493,7 +525,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
 
         jLabel18.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel18.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel18.setText("83% bookings confirmed");
+        jLabel18.setText("83% confirmed");
 
         javax.swing.GroupLayout TotalTripCompleted1Layout = new javax.swing.GroupLayout(TotalTripCompleted1);
         TotalTripCompleted1.setLayout(TotalTripCompleted1Layout);
@@ -527,26 +559,25 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         jLabel5.setText("Quick Actions");
 
         jButton1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/add.png"))); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/quick-add.png"))); // NOI18N
         jButton1.setText("Add Vehicle");
         jButton1.setIconTextGap(8);
         jButton1.setPreferredSize(new java.awt.Dimension(75, 30));
 
         jButton2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/add.png"))); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/quick-add.png"))); // NOI18N
         jButton2.setText("Add Route");
         jButton2.setIconTextGap(8);
         jButton2.setPreferredSize(new java.awt.Dimension(75, 30));
 
         jButton3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/add.png"))); // NOI18N
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/quick-add.png"))); // NOI18N
         jButton3.setText("Add User");
         jButton3.setIconTextGap(8);
         jButton3.setPreferredSize(new java.awt.Dimension(75, 30));
-        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jButton4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/add.png"))); // NOI18N
+        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/quick-add.png"))); // NOI18N
         jButton4.setText("Add Staff or Driver");
         jButton4.setIconTextGap(8);
         jButton4.setPreferredSize(new java.awt.Dimension(75, 30));
@@ -618,7 +649,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         jLabel23.setText("14");
 
         jLabel24.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel24.setText("16");
+        jLabel24.setText("6");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -669,7 +700,7 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         jPanel5.setOpaque(false);
 
         jLabel25.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jLabel25.setText("Prakash Adhakari");
+        jLabel25.setText("Prakash Adhikari");
 
         jLabel26.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel26.setForeground(new java.awt.Color(112, 112, 112));
@@ -771,8 +802,8 @@ public class Admin_Dashboard extends javax.swing.JFrame {
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 718, Short.MAX_VALUE)
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
@@ -786,7 +817,6 @@ public class Admin_Dashboard extends javax.swing.JFrame {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnMyTripActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMyTripActionPerformed
@@ -809,18 +839,23 @@ public class Admin_Dashboard extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_BtnManageProfileActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        ViewTheme.launch(Admin_Dashboard::new);
+        View.launch(Admin_Dashboard::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JSeparator jSeparator3;
     private javax.swing.JPanel AssignedTrip;
     private javax.swing.JPanel AwatingResponse;
     private javax.swing.JButton BtnDashboard;
@@ -840,10 +875,6 @@ public class Admin_Dashboard extends javax.swing.JFrame {
     private javax.swing.JTable TripDetails;
     private javax.swing.JLabel UpComingTrip;
     private javax.swing.JPanel UpComingTripDetails;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -867,20 +898,17 @@ public class Admin_Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
-    private javax.swing.JSeparator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
     // End of variables declaration//GEN-END:variables
 }

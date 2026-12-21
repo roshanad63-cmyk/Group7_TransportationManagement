@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <Properties>
+    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+  </Properties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Component id="accent" min="0" pref="744" max="32767" attributes="0"/>
+        <Group type="102" attributes="0">
+          <EmptySpace min="24" pref="24" max="24" attributes="0"/>
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="title" min="0" pref="696" max="32767" attributes="0"/>
+            <Component id="subtitle" min="0" pref="696" max="32767" attributes="0"/>
+            <Component id="search" min="0" pref="696" max="32767" attributes="0"/>
+            <Component id="itemsScroll" min="0" pref="696" max="32767" attributes="0"/>
+            <Group type="102" attributes="0">
+              <Component id="spacer" min="0" pref="268" max="32767" attributes="0"/>
+              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+              <Component id="cancel" min="100" pref="100" max="100" attributes="0"/>
+              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+              <Component id="delete" min="146" pref="146" max="146" attributes="0"/>
+              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+              <Component id="addVehicle" min="146" pref="146" max="146" attributes="0"/>
+            </Group>
+          </Group>
+          <EmptySpace min="24" pref="24" max="24" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <Component id="accent" min="5" pref="5" max="5" attributes="0"/>
+          <EmptySpace min="20" pref="20" max="20" attributes="0"/>
+          <Component id="title" min="30" pref="30" max="30" attributes="0"/>
+          <EmptySpace min="3" pref="3" max="3" attributes="0"/>
+          <Component id="subtitle" min="22" pref="22" max="22" attributes="0"/>
+          <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+          <Component id="search" min="36" pref="36" max="36" attributes="0"/>
+          <EmptySpace min="18" pref="18" max="18" attributes="0"/>
+          <Component id="itemsScroll" min="0" pref="218" max="32767" attributes="0"/>
+          <EmptySpace min="24" pref="24" max="24" attributes="0"/>
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="spacer" min="1" pref="1" max="1" attributes="0"/>
+            <Component id="cancel" min="40" pref="40" max="40" attributes="0"/>
+            <Component id="delete" min="40" pref="40" max="40" attributes="0"/>
+            <Component id="addVehicle" min="40" pref="40" max="40" attributes="0"/>
+          </Group>
+          <EmptySpace min="24" pref="24" max="24" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="accent">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="a9" green="85" red="ff" type="rgb"/></Property>
+        <Property name="opaque" type="boolean" value="true"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="title">
+      <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="23" style="1"/></Property>
+        <Property name="text" type="java.lang.String" value="Vehicles"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="subtitle">
+      <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="65" green="62" red="6b" type="rgb"/></Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+        <Property name="text" type="java.lang.String" value="Search by name or plate. Select a vehicle to delete it."/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="search"/>
+    <Container class="javax.swing.JScrollPane" name="itemsScroll">
+      <AuxValues><AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/></AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JList" name="items">
+      <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+        <Property name="fixedCellHeight" type="int" value="38"/>
+        <Property name="selectionMode" type="int" value="0"/>
+        <Property name="selectionBackground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="eb" green="e2" red="ff" type="rgb"/></Property>
+        <Property name="selectionForeground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+        <Property name="model" type="javax.swing.ListModel" editor="org.netbeans.modules.form.editors2.ListModelEditor"><StringArray count="3"><StringItem index="0" value="Tourist Bus    BA 2 KHA 4521    Bus    40 seats    Available"/><StringItem index="1" value="Valley Shuttle    BA 1 PA 2038    Van    12 seats    Available"/><StringItem index="2" value="City Express    BA 1 PA 2041    Bus    28 seats    Unavailable"/></StringArray></Property>
+      </Properties>
+      <AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/></AuxValues>
+    </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="spacer">
+      <Properties>
+        <Property name="text" type="java.lang.String" value=" "/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="cancel">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+        <Property name="text" type="java.lang.String" value="Cancel"/>
+        <Property name="focusPainted" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="delete">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="f1" green="ed" red="ff" type="rgb"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="37" green="14" red="a3" type="rgb"/></Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+        <Property name="text" type="java.lang.String" value="Delete vehicle"/>
+        <Property name="focusPainted" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="addVehicle">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="a9" green="85" red="ff" type="rgb"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+        <Property name="text" type="java.lang.String" value="Add Vehicle"/>
+        <Property name="focusPainted" type="boolean" value="false"/>
+        <Property name="opaque" type="boolean" value="true"/>
+      </Properties>
+    </Component>
+  </SubComponents>
+</Form>

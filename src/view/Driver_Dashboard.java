@@ -1,14 +1,18 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
+
+import controller.DashboardController;
+import dao.DashboardData.Page;
+import dao.DashboardDao.*;
 
 /**
  *
  * @author Nishant
  */
-public class Driver_Dashboard extends javax.swing.JFrame {
+public class Driver_Dashboard extends javax.swing.JPanel {
     
 
     /**
@@ -26,6 +30,80 @@ public class Driver_Dashboard extends javax.swing.JFrame {
         jLabel28.setIcon(ViewIcons.BELL);
         ViewIcons.configureMenu(jPanel2, Logo, BtnDashboard);
         setUserProfile(jLabel25.getText(), jLabel26.getText(), null);
+        dashboard = new DashboardController(this, "DRIVER", this::display);
+        DashboardTable.style(TripDetails);
+        TripDetails.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent event) {
+                int row = TripDetails.rowAtPoint(event.getPoint());
+                if (row >= 0 && row < trips.size() && TripDetails.columnAtPoint(event.getPoint()) == 5) {
+                    TripDetails.setRowSelectionInterval(row, row);
+                    openDetails(trips.get(row));
+                }
+            }
+        });
+        dashboard.bindBell(jLabel28);
+        TripDetails.getSelectionModel().addListSelectionListener(e -> {
+            int row = TripDetails.getSelectedRow();
+            if (row >= 0 && row < trips.size()) showTrip(trips.get(row));
+        });
+        jButton1.addActionListener(e -> dashboard.respond(selected, true));
+        jButton2.addActionListener(e -> dashboard.respond(selected, false));
+        dashboard.link(jLabel15, () -> { if (selected != null) openDetails(selected); });
+    }
+
+    private void openDetails(Trip trip) {
+        dashboard.details(trip.id(), data -> {
+            int row = trips.indexOf(trip);
+            if (row < 0) return;
+            TripDetails.setRowSelectionInterval(row, row);
+            new Trip_Details().openFor(this, data);
+        });
+    }
+
+    void acceptTrip() { jButton1.doClick(); }
+    void rejectTrip() { jButton2.doClick(); }
+    void myTrips() {
+        new My_Trip().openFor(this, TripDetails, jLabel25.getText(), row -> openDetails(trips.get(row)));
+    }
+    void notifications() { dashboard.browse(Page.NOTICES); }
+    private final DashboardController dashboard;
+
+    private java.util.List<Trip> trips = java.util.List.of();
+    private Trip selected;
+
+    private void display(Snapshot data) {
+        setUserProfile(data.user().getFullName(), "Driver", null);
+        trips = data.trips();
+        long pending = trips.stream().filter(t -> t.response().equals("PENDING")).count();
+        String first = data.user().getFullName().strip().split("\\s+")[0];
+        int hour = java.time.LocalTime.now().getHour();
+        String greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+        jLabel4.setText(greeting + ", " + first + ". You have " + (pending == 1 ? "one trip" :
+                pending == 0 ? "no trips" : pending + " trips") + " waiting for your reply.");
+        jLabel5.setText("" + data.counts().assignedThisWeek());
+        jLabel8.setText("" + pending);
+        jLabel11.setText("" + data.counts().completed());
+        var model = (javax.swing.table.DefaultTableModel) TripDetails.getModel();
+        model.setRowCount(0);
+        for (var t : trips) model.addRow(new Object[]{"T-" + t.id(), t.route(), t.departure(),
+                t.vehicle().split(" \\(", 2)[0], t.response(), "View"});
+        if (trips.isEmpty()) showTrip(null);
+        else TripDetails.setRowSelectionInterval(0, 0);
+    }
+
+    private void showTrip(Trip t) {
+        selected = t;
+        jLabel13.setText(t == null || t == trips.get(0) ? "  Next Trip" : "  Selected trip");
+        boolean accepted = t != null && t.response().equals("ACCEPTED");
+        jLabel14.setText(t == null ? "" : accepted ? "Accepted" : t.response().equals("PENDING") ? "Awaiting reply" : "Assigned");
+        jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel14.setBackground(new java.awt.Color(accepted ? 0xdff4e5 : 0xffefcd));
+        jLabel14.setForeground(new java.awt.Color(accepted ? 0x16843c : 0x935800));
+        jLabel15.setText(t == null ? "No upcoming trips" : t.route());
+        jLabel16.setText(t == null ? "" : t.departure() + " • " + t.vehicle());
+        jLabel17.setText(t == null ? "" : t.seats() + " of " + t.capacity() + " seats booked • Helper: " + t.helper());
+        jButton1.setEnabled(t != null && t.response().equals("PENDING"));
+        jButton2.setEnabled(jButton1.isEnabled());
     }
 
     public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
@@ -85,8 +163,6 @@ public class Driver_Dashboard extends javax.swing.JFrame {
         jLabel27 = new javax.swing.JLabel();
         jLabel28 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setSize(new java.awt.Dimension(1200, 720));
 
         jPanel1.setBackground(new java.awt.Color(255, 247, 245));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221)));
@@ -116,7 +192,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
         BtnMyTrip.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnMyTrip.setForeground(new java.awt.Color(25, 25, 25));
         BtnMyTrip.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/trips.png"))); // NOI18N
-        BtnMyTrip.setText("    My Trip");
+        BtnMyTrip.setText("    My Trips");
         BtnMyTrip.setBorder(null);
         BtnMyTrip.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         BtnMyTrip.setPreferredSize(new java.awt.Dimension(215, 42));
@@ -152,7 +228,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
         BtnSetting.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnSetting.setForeground(new java.awt.Color(25, 25, 25));
         BtnSetting.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/settings.png"))); // NOI18N
-        BtnSetting.setText("    Setting");
+        BtnSetting.setText("    Settings");
         BtnSetting.setBorder(null);
         BtnSetting.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         BtnSetting.setPreferredSize(new java.awt.Dimension(215, 42));
@@ -214,7 +290,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel4.setText("System Overview.");
+        jLabel4.setText("Good morning, Binod. You have one trip waiting for your reply.");
 
         AssignedTrip.setBackground(new java.awt.Color(255, 255, 255));
         AssignedTrip.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221), 2));
@@ -222,7 +298,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel1.setText("Assigned Trips");
+        jLabel1.setText("Assigned trips");
 
         jLabel5.setFont(new java.awt.Font("Arial", 1, 29)); // NOI18N
         jLabel5.setText("3");
@@ -300,14 +376,14 @@ public class Driver_Dashboard extends javax.swing.JFrame {
 
         jLabel10.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel10.setText("Total Trip Completed");
+        jLabel10.setText("Trips completed");
 
         jLabel11.setFont(new java.awt.Font("Arial", 1, 29)); // NOI18N
         jLabel11.setText("24");
 
         jLabel12.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel12.setText("Since Joined");
+        jLabel12.setText("Since you joined");
 
         javax.swing.GroupLayout TotalTripCompletedLayout = new javax.swing.GroupLayout(TotalTripCompleted);
         TotalTripCompleted.setLayout(TotalTripCompletedLayout);
@@ -337,7 +413,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
         UpComingTripDetails.setPreferredSize(new java.awt.Dimension(904, 51));
 
         UpComingTrip.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        UpComingTrip.setText("Upcoming Trips");
+        UpComingTrip.setText("Upcoming trips");
         UpComingTrip.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221)));
 
         TripDetails.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -399,7 +475,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
         jLabel14.setBackground(new java.awt.Color(255, 240, 204));
         jLabel14.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(153, 94, 0));
-        jLabel14.setText("    Awaiting Reply");
+        jLabel14.setText("    Awaiting reply");
         jLabel14.setOpaque(true);
 
         jLabel15.setFont(new java.awt.Font("Arial", 1, 29)); // NOI18N
@@ -414,7 +490,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
 
         jButton1.setBackground(new java.awt.Color(255, 133, 169));
         jButton1.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
-        jButton1.setText("Accept");
+        jButton1.setText("Accept trip");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
@@ -467,7 +543,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
         jPanel5.setOpaque(false);
 
         jLabel25.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jLabel25.setText("Binod Kc");
+        jLabel25.setText("Binod KC");
 
         jLabel26.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel26.setForeground(new java.awt.Color(112, 112, 112));
@@ -556,8 +632,8 @@ public class Driver_Dashboard extends javax.swing.JFrame {
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 718, Short.MAX_VALUE)
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
@@ -573,11 +649,10 @@ public class Driver_Dashboard extends javax.swing.JFrame {
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnMyTripActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMyTripActionPerformed
-        // TODO add your handling code here:
+        // Sidebar navigation is disconnected.
     }//GEN-LAST:event_BtnMyTripActionPerformed
 
     private void BtnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDashboardActionPerformed
@@ -608,7 +683,7 @@ public class Driver_Dashboard extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        ViewTheme.launch(Driver_Dashboard::new);
+        View.launch(Driver_Dashboard::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

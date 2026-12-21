@@ -1,6 +1,6 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
 
@@ -8,7 +8,7 @@ package view;
  *
  * @author Nishant
  */
-public class My_Trip extends javax.swing.JFrame {
+public class My_Trip extends javax.swing.JPanel {
     
 
     /**
@@ -26,6 +26,86 @@ public class My_Trip extends javax.swing.JFrame {
         jLabel28.setIcon(ViewIcons.BELL);
         ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
         setUserProfile(jLabel25.getText(), jLabel26.getText(), null);
+    }
+
+    private static final int PAGE_SIZE = 6;
+    private final java.util.List<Integer> matches = new java.util.ArrayList<>();
+    private int page;
+    private javax.swing.table.TableModel source;
+
+    void openFor(Driver_Dashboard dashboard, javax.swing.JTable trips, String driver,
+            java.util.function.IntConsumer viewTrip) {
+        setUserProfile(driver, "Driver", null);
+        source = trips.getModel();
+        registerKeyboardAction(e -> View.back(this), javax.swing.KeyStroke.getKeyStroke("ESCAPE"),
+                javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
+
+        TripDetails.setDefaultEditor(Object.class, null);
+        TripDetails.setRowHeight(50);
+        TripDetails.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 14));
+        TripDetails.getTableHeader().setReorderingAllowed(false);
+        int[] widths = {70, 203, 113, 97, 141, 80, 118, 65};
+        for (int i = 0; i < widths.length; i++)
+            TripDetails.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
+        TripDetails.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) {
+                int row = TripDetails.rowAtPoint(e.getPoint());
+                if (row >= 0 && TripDetails.columnAtPoint(e.getPoint()) == 7 && e.getClickCount() == 1)
+                    viewTrip.accept(matches.get(page * PAGE_SIZE + row));
+            }
+        });
+        jButton1.addActionListener(e -> filter(""));
+        jButton2.addActionListener(e -> filter("PENDING"));
+        jButton3.addActionListener(e -> filter("ACCEPTED"));
+        jButton4.setText("Completed");
+        jButton4.setEnabled(false);
+        jButton4.setToolTipText("The dashboard only supplies upcoming trips.");
+        jButton5.addActionListener(e -> showPage(page - 1));
+        jButton6.addActionListener(e -> showPage(page / 3 * 3));
+        jButton7.addActionListener(e -> showPage(page / 3 * 3 + 1));
+        jButton8.addActionListener(e -> showPage(page / 3 * 3 + 2));
+        jButton9.addActionListener(e -> showPage(page + 1));
+        filter("");
+        View.push(dashboard, this);
+    }
+
+    private void filter(String status) {
+        matches.clear();
+        int pending = 0, accepted = 0;
+        for (int i = 0; i < source.getRowCount(); i++) {
+            Object response = source.getValueAt(i, 4);
+            if ("PENDING".equals(response)) pending++;
+            if ("ACCEPTED".equals(response)) accepted++;
+            if (status.isEmpty() || status.equals(response)) matches.add(i);
+        }
+        jButton2.setText("Awaiting response (" + pending + ")");
+        jButton3.setText("Accepted (" + accepted + ")");
+        showPage(0);
+    }
+
+    private void showPage(int index) {
+        page = index;
+        var rows = (javax.swing.table.DefaultTableModel) TripDetails.getModel();
+        rows.setRowCount(0);
+        int start = page * PAGE_SIZE;
+        int end = Math.min(start + PAGE_SIZE, matches.size());
+        for (int i = start; i < end; i++) {
+            int row = matches.get(i);
+            String[] time = source.getValueAt(row, 2).toString().split(", ", 2);
+            rows.addRow(new Object[]{source.getValueAt(row, 0), source.getValueAt(row, 1),
+                time[0], time.length > 1 ? time[1] : "", source.getValueAt(row, 3),
+                "Driver", source.getValueAt(row, 4), "View"});
+        }
+        jLabel5.setText(matches.isEmpty() ? "No matching trips" :
+                "Showing " + (start + 1) + "-" + end + " of " + matches.size() + " trips");
+        jButton5.setEnabled(page > 0);
+        jButton9.setEnabled(end < matches.size());
+        int number = page / 3 * 3;
+        for (var button : new javax.swing.JButton[]{jButton6, jButton7, jButton8}) {
+            button.setEnabled(number * PAGE_SIZE < matches.size());
+            button.setBackground(number == page ? new java.awt.Color(0xff85a9) : java.awt.Color.WHITE);
+            button.setText(String.valueOf(++number));
+        }
     }
 
     public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
@@ -76,8 +156,6 @@ public class My_Trip extends javax.swing.JFrame {
         jLabel27 = new javax.swing.JLabel();
         jLabel28 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setSize(new java.awt.Dimension(1200, 720));
 
         jPanel1.setBackground(new java.awt.Color(255, 247, 245));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221)));
@@ -423,8 +501,8 @@ public class My_Trip extends javax.swing.JFrame {
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 718, Short.MAX_VALUE)
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
@@ -438,7 +516,6 @@ public class My_Trip extends javax.swing.JFrame {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnMyTripActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMyTripActionPerformed
@@ -469,7 +546,7 @@ public class My_Trip extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        ViewTheme.launch(My_Trip::new);
+        View.launch(My_Trip::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

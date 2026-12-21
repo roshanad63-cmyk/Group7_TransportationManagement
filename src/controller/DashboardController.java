@@ -1,0 +1,329 @@
+package controller;
+
+import dao.DashboardDao;
+import dao.DashboardDao.*;
+import dao.DashboardData;
+import dao.DashboardData.Entry;
+import dao.DashboardData.Page;
+import dao.DashboardPreview;
+import view.DashboardEntryForm;
+import java.awt.event.HierarchyEvent;
+import java.awt.Window;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
+import javax.swing.*;
+import model.UserData;
+import model.DashboardVehicle;
+import view.DashboardAddVehicleForm;
+import view.DashboardDeleteVehicleForm;
+import view.DashboardVehiclesForm;
+import util.Session;
+import view.DashboardBookingForm;
+import view.DashboardMessageForm;
+import view.DashboardSelectionForm;
+import view.DashboardTripForm;
+
+/** Standalone windows use local samples. Only a matching session loads live data. */
+public final class DashboardController {
+    private final JPanel panel;
+    private Window frame;
+    private final Consumer<Snapshot> render;
+    private final DashboardData dao;
+    private Snapshot current;
+    private final UserData user;
+    private boolean busy;
+
+    public DashboardController(JPanel panel, String role, Consumer<Snapshot> render) {
+        this.panel = panel;
+        this.render = data -> {
+            current = data;
+            render.accept(data);
+        };
+        user = Session.getCurrentUser();
+        dao = user == null ? new DashboardPreview(role)
+                : role.equals(user.getRole()) ? new DashboardDao(user) : null;
+        if (user == null) {
+            panel.setName("Gati • " + (role.equals("USER") ? "Passenger" : role) + " dashboard (preview)");
+        }
+        panel.registerKeyboardAction(e -> refresh(), KeyStroke.getKeyStroke("F5"),
+                JComponent.WHEN_IN_FOCUSED_WINDOW);
+        panel.addHierarchyListener(e -> {
+            if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) == 0 || !panel.isShowing() || frame != null) return;
+            frame = SwingUtilities.getWindowAncestor(panel);
+            if (frame == null) return;
+            if (dao == null) {
+                message("Please open the dashboard for your signed-in role.");
+                frame.dispose();
+            } else {
+                if (user != null) {
+                    // Hide the design-time sample data until the first live snapshot arrives.
+                    panel.setVisible(false);
+                }
+                refresh();
+            }
+        });
+    }
+
+    private <T> void run(Callable<T> task, Consumer<T> success) {
+        run(task, success, this::refresh);
+    }
+
+    private <T> void run(Callable<T> task, Consumer<T> success, Runnable failure) {
+        if (dao == null || busy || frame == null || !frame.isDisplayable()) return;
+        if (user == null) {
+            T value;
+            try { value = task.call(); }
+            catch (Exception ex) { message(ex.getMessage()); return; }
+            success.accept(value);
+            return;
+        }
+        if (Session.getCurrentUser() != user) {
+            frame.dispose();
+            return;
+        }
+        busy = true;
+        frame.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.WAIT_CURSOR));
+        new SwingWorker<T, Void>() {
+            @Override protected T doInBackground() throws Exception { return task.call(); }
+            @Override protected void done() {
+                busy = false;
+                frame.setCursor(java.awt.Cursor.getDefaultCursor());
+                if (!frame.isDisplayable()) return;
+                if (Session.getCurrentUser() != user) {
+                    frame.dispose();
+                    return;
+                }
+                try {
+                    success.accept(get());
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    frame.dispose();
+                } catch (ExecutionException ex) {
+                    message(ex.getCause().getMessage());
+                    failure.run();
+                }
+            }
+        }.execute();
+    }
+
+    public void refresh() {
+        if (dao == null) return;
+        run(dao::load, data -> {
+            render.accept(data);
+            if (current != null && !panel.isVisible()) panel.setVisible(true);
+            panel.revalidate();
+            panel.repaint();
+        }, () -> {
+            frame.dispose();
+        });
+    }
+
+    public void message(String text) {
+        DashboardMessageForm.showMessage(frame, text);
+    }
+
+    public void link(JLabel label, Runnable action) {
+        label.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        label.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) { action.run(); }
+        });
+    }
+
+    // Optional sidebar bindings. Dashboards currently only connect the header bell.
+    public void bindMenu(JButton refresh, JButton logout, JButton profile, JButton settings) {
+        refresh.addActionListener(e -> refresh());
+        logout.addActionListener(e -> {
+            if (user != null && dao != null && Session.getCurrentUser() == user) Session.clear();
+            frame.dispose();
+        });
+        profile.addActionListener(e -> edit(Entry.PROFILE));
+        settings.addActionListener(e -> {
+            var account = current.user();
+            boolean bookings = account.isNotifyBooking(), trips = account.isNotifyTrips();
+            var options = List.of("Booking notifications • " + (bookings ? "On" : "Off"),
+                    "Trip notifications • " + (trips ? "On" : "Off"));
+            var selected = choose("Settings • Select a preference to toggle", options);
+            if (selected == null) return;
+            boolean first = selected.equals(options.get(0));
+            run(() -> {
+                dao.preferences(first ? !bookings : bookings, first ? trips : !trips);
+                return dao.load();
+            }, data -> {
+                render.accept(data);
+                message("Notification preferences updated.");
+            });
+        });
+    }
+
+    public void bindBell(JLabel bell) {
+        link(bell, () -> browse(Page.NOTICES));
+    }
+
+    public void browse(Page page) {
+        run(() -> dao.list(page), rows -> {
+            String selected = choose(page.title, rows);
+            if (selected != null) message(selected.replace(" • ", "\n"));
+        });
+    }
+
+    public void vehicles() {
+        run(dao::vehicles, fleet -> new DashboardVehiclesForm().open(frame,
+                fleet.stream().map(DashboardVehicle::summary).toList(),
+                () -> addVehicle(fleet, true), index -> deleteVehicle(fleet.get(index))));
+    }
+
+    public void addVehicle() {
+        run(dao::vehicles, fleet -> addVehicle(fleet, false));
+    }
+
+    private void addVehicle(List<DashboardVehicle> fleet, boolean fromList) {
+        var draft = new DashboardAddVehicleForm().prompt(frame, fleet);
+        if (draft == null) {
+            if (fromList) SwingUtilities.invokeLater(this::vehicles);
+            return;
+        }
+        run(() -> {
+            dao.addVehicle(draft);
+            return dao.load();
+        }, data -> {
+            render.accept(data);
+            if (fromList) SwingUtilities.invokeLater(this::vehicles);
+            else message(draft.name() + " (" + draft.plate() + ") added" + (user == null ? " in this preview." : "."));
+        });
+    }
+
+    private void deleteVehicle(DashboardVehicle vehicle) {
+        if (!new DashboardDeleteVehicleForm(vehicle.name(), vehicle.plate()).confirm(frame)) {
+            SwingUtilities.invokeLater(this::vehicles);
+            return;
+        }
+        run(() -> {
+            dao.deleteVehicle(vehicle);
+            return dao.load();
+        }, data -> {
+            render.accept(data);
+            SwingUtilities.invokeLater(this::vehicles);
+        });
+    }
+
+    public void compare() {
+        run(() -> dao.list(Page.VEHICLES), rows -> {
+            if (rows.size() < 2) {
+                message("At least two vehicles are needed to compare.");
+                return;
+            }
+            var first = choose("Choose the first vehicle", rows);
+            if (first == null) return;
+            var second = choose("Choose another vehicle", rows.stream().filter(v -> !v.equals(first)).toList());
+            if (second != null) message(first + "\n\n" + second);
+        });
+    }
+
+    public void reports() {
+        if (busy || current == null) return;
+        var c = current.counts();
+        String summary = "Vehicles available: " + c.available() + " / " + c.vehicles();
+        if ("ADMIN".equals(current.user().getRole())) {
+            summary += "\nPassengers: " + c.passengers() + "\nActive routes: " + c.activeRoutes()
+                    + "\nMonthly bookings: " + c.monthly() + "\nConfirmed: " + c.confirmed()
+                    + "\nStaff: " + c.staff() + "    Drivers: " + c.drivers() + "    Helpers: " + c.helpers();
+        } else {
+            summary += "\nPending requests: " + current.bookings().size()
+                    + "\nTrips needing assignment: " + current.trips().size() + "\nCrew free: " + c.free();
+        }
+        message(summary);
+    }
+
+    public void addTeamMember() {
+        var type = choose("Select a role", List.of(Entry.STAFF, Entry.DRIVER, Entry.HELPER));
+        if (type != null) edit(type);
+    }
+
+    public void edit(Entry type) {
+        if (busy || current == null) return;
+        var account = current.user();
+        String[] initial = type == Entry.PROFILE ? new String[]{account.getFullName(), account.getPhone()} : new String[0];
+        boolean requiresPassword = user != null && type.account();
+        var form = new DashboardEntryForm();
+        form.edit(panel, type.title, type.fields, initial, requiresPassword, user == null, () -> {
+            var values = form.values();
+            String password = form.takePassword();
+            String error = type.validate(values);
+            if (error == null && requiresPassword && password.isBlank()) error = "Enter an initial password.";
+            if (error != null) {
+                message(error);
+                return;
+            }
+            form.saving(true);
+            run(() -> {
+                dao.save(type, values, password);
+                return dao.load();
+            }, data -> {
+                form.done();
+                render.accept(data);
+            }, () -> form.saving(false));
+        });
+    }
+
+    public void openBooking(int row) {
+        if (busy) return;
+        if (current != null && row >= 0 && row < current.bookings().size()) viewBooking(current.bookings().get(row));
+    }
+
+    public <T> T choose(String title, List<T> items) {
+        if (items.isEmpty()) {
+            message("No items available.");
+            return null;
+        }
+        return DashboardSelectionForm.choose(frame, title, items);
+    }
+
+    private DashboardBookingForm bookingForm(Booking b) {
+        var form = new DashboardBookingForm();
+        form.setBooking(b.code(), b.status(), b.passenger(), b.route(), b.departure(), b.vehicle(), b.seat(), b.fare());
+        return form;
+    }
+
+    public void viewBooking(Booking b) {
+        bookingForm(b).view(frame);
+    }
+
+    public void decide(Booking b, boolean approve) {
+        if (busy) return;
+        if (bookingForm(b).confirmDecision(frame, approve)) {
+            run(() -> { dao.decide(b.id(), approve); return dao.load(); }, render);
+        }
+    }
+
+    public void review(List<Booking> items) {
+        var item = choose("Booking requests", items);
+        if (item == null) return;
+        switch (bookingForm(item).review(frame)) {
+            case APPROVE -> decide(item, true);
+            case REJECT -> decide(item, false);
+            case CANCEL -> { }
+        }
+    }
+
+    public void assign(Trip trip) {
+        if (busy || trip == null) return;
+        run(() -> dao.candidates(trip), people -> {
+            var member = choose("Assign " + (trip.needsDriver() ? "driver" : "helper") + " • " + trip, people);
+            if (member != null) run(() -> { dao.assign(trip, member.id()); return dao.load(); }, render);
+        });
+    }
+
+    public void details(int tripId, Consumer<model.DriverTripDetails> show) {
+        run(() -> dao.details(tripId), show);
+    }
+
+    public void respond(Trip trip, boolean accept) {
+        if (busy) return;
+        if (trip != null && new DashboardTripForm().respond(frame, accept, trip.id(), trip.route(),
+                trip.departure(), trip.vehicle(), trip.helper(), trip.seats(), trip.capacity())) {
+            run(() -> { dao.respond(trip.id(), accept); return dao.load(); }, render);
+        }
+    }
+}

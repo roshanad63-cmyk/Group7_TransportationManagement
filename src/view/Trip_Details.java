@@ -1,6 +1,6 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
 
@@ -8,7 +8,7 @@ package view;
  *
  * @author Nishant
  */
-public class Trip_Details extends javax.swing.JFrame {
+public class Trip_Details extends javax.swing.JPanel {
     
 
     /**
@@ -23,10 +23,93 @@ public class Trip_Details extends javax.swing.JFrame {
         BtnManageProfile.setIcon(ViewIcons.PROFILE);
         BtnLogOut.setIcon(ViewIcons.LOGOUT);
         BtnSetting.setIcon(ViewIcons.SETTINGS);
-        jButton1.setIcon(ViewIcons.USERS);
+        jButton1.setIcon(ViewIcons.DASHBOARD);
+        jButton1.addActionListener(e -> View.back(this));
         jLabel30.setIcon(ViewIcons.BELL);
         ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
         setUserProfile(jLabel25.getText(), jLabel26.getText(), null);
+    }
+
+    /** Bind the existing GUI Builder controls to the trip chosen on the driver dashboard. */
+    public void openFor(Driver_Dashboard dashboard, model.DriverTripDetails trip) {
+        setUserProfile(trip.driver(), "Driver", null);
+        jLabel4.setText("Trip  T-" + trip.id());
+        jLabel1.setText(trip.route());
+        jLabel1.setToolTipText(trip.route());
+        jLabel9.setText("Passengers");
+        jLabel11.setText(trip.distance() + " km");
+        jLabel12.setText(trip.minutes() / 60 + "h " + trip.minutes() % 60 + "m");
+        jLabel13.setText(String.format("Rs %,d", trip.fare()));
+        jLabel14.setText(trip.booked() + " of " + trip.capacity());
+        jLabel22.setText(trip.date());
+        jLabel23.setText(trip.vehicle());
+        jLabel24.setText(trip.plate());
+        jLabel27.setText(trip.driver());
+        jLabel28.setText(trip.helper());
+        for (var field : new javax.swing.JLabel[]{jLabel22,jLabel23,jLabel24,jLabel27,jLabel28})
+            field.setToolTipText(field.getText());
+        boolean pending = "PENDING".equals(trip.response());
+        jLabel10.setText(pending ? "Awaiting reply" : "ACCEPTED".equals(trip.response()) ? "Accepted" : "Assigned");
+        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        if ("ACCEPTED".equals(trip.response())) {
+            jLabel10.setBackground(new java.awt.Color(0xdff4e5));
+            jLabel10.setForeground(new java.awt.Color(0x16843c));
+        }
+        showStops(trip.stops());
+        jButton2.setEnabled(pending);
+        jButton3.setEnabled(pending);
+        jButton2.addActionListener(e -> back(dashboard, dashboard::rejectTrip));
+        jButton3.addActionListener(e -> back(dashboard, dashboard::acceptTrip));
+        jLabel30.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel30.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) { back(dashboard, dashboard::notifications); }
+        });
+        registerKeyboardAction(e -> View.back(this), javax.swing.KeyStroke.getKeyStroke("ESCAPE"),
+                javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
+        View.push(dashboard, this);
+    }
+
+    private void back(Driver_Dashboard dashboard, Runnable action) {
+        View.back(this);
+        java.awt.EventQueue.invokeLater(action);
+    }
+
+    private void showStops(java.util.List<model.DriverTripDetails.Stop> stops) {
+        // Repeat the designer's first row and keep the same spacing for longer routes.
+        var rows = new javax.swing.JPanel(null);
+        rows.setBackground(stopsPanel.getBackground());
+        int step = time1.getY() - time0.getY();
+        for (int i=0; i<stops.size(); i++) {
+            var stop = stops.get(i);
+            int offset = i * step;
+            copyLabel(rows, time0, stop.time(), offset);
+            copyLabel(rows, marker0, i == 0 || i == stops.size()-1 ? "●" : "○", offset);
+            copyLabel(rows, stop0, stop.place(), offset);
+            copyLabel(rows, note0, stop.note(), offset);
+            if (i < stops.size()-1) {
+                var line = new javax.swing.JPanel();
+                line.setBackground(link0.getBackground());
+                line.setBounds(link0.getX(),link0.getY()+offset,link0.getWidth(),link0.getHeight());
+                rows.add(line);
+            }
+        }
+        rows.setPreferredSize(new java.awt.Dimension(460,step*stops.size()));
+        var scroll = new javax.swing.JScrollPane(rows);
+        scroll.setBorder(null);
+        scroll.getViewport().setBackground(rows.getBackground());
+        scroll.getVerticalScrollBar().setUnitIncrement(step);
+        stopsPanel.removeAll();
+        stopsPanel.setLayout(new java.awt.BorderLayout());
+        stopsPanel.add(scroll);
+    }
+
+    private static void copyLabel(javax.swing.JPanel panel, javax.swing.JLabel sample, String text, int offset) {
+        var label = new javax.swing.JLabel(text, sample.getHorizontalAlignment());
+        label.setFont(sample.getFont());
+        label.setForeground(sample.getForeground());
+        label.setBounds(sample.getX(),sample.getY()+offset,sample.getWidth(),sample.getHeight());
+        label.setToolTipText(text);
+        panel.add(label);
     }
 
     public void setUserProfile(String displayName, String role, java.awt.image.BufferedImage photo) {
@@ -117,8 +200,6 @@ public class Trip_Details extends javax.swing.JFrame {
         jLabel29 = new javax.swing.JLabel();
         jLabel30 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setSize(new java.awt.Dimension(1200, 720));
 
         jPanel1.setBackground(new java.awt.Color(255, 247, 245));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221)));
@@ -633,8 +714,8 @@ public class Trip_Details extends javax.swing.JFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton1.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/users.png"))); // NOI18N
-        jButton1.setText("View User Manifestation");
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/dashboard.png"))); // NOI18N
+        jButton1.setText("Back to dashboard");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -737,8 +818,8 @@ public class Trip_Details extends javax.swing.JFrame {
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 718, Short.MAX_VALUE)
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
@@ -753,7 +834,6 @@ public class Trip_Details extends javax.swing.JFrame {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLogOutActionPerformed
@@ -780,7 +860,7 @@ public class Trip_Details extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        ViewTheme.launch(Trip_Details::new);
+        View.launch(Trip_Details::new);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

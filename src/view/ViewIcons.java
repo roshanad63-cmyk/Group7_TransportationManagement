@@ -13,6 +13,7 @@ import javax.swing.*;
 /** Shared artwork drawn in logical pixels so the monitor scale applies only once. */
 public enum ViewIcons implements Icon {
     DASHBOARD, VEHICLES, USERS, DRIVERS, ROUTES, TRIPS, REPORTS,
+    BOOKINGS, ASSIGNMENT, SEARCH, SEARCH_SMALL(16),
     PROFILE, SETTINGS, LOGOUT, NOTIFICATIONS, BELL(16), ADD(16), ADD_VEHICLE(20);
 
     private final int size;
@@ -36,6 +37,35 @@ public enum ViewIcons implements Icon {
                 for (int left : new int[]{2, 14})
                     for (int top : new int[]{2, 14})
                         g.drawRoundRect(left, top, 8, 8, 3, 3);
+            }
+            case BOOKINGS -> {
+                var ticket = new java.awt.geom.Path2D.Double();
+                ticket.moveTo(2, 5);
+                ticket.lineTo(22, 5);
+                ticket.lineTo(22, 10);
+                ticket.curveTo(19, 10, 19, 14, 22, 14);
+                ticket.lineTo(22, 19);
+                ticket.lineTo(2, 19);
+                ticket.lineTo(2, 14);
+                ticket.curveTo(5, 14, 5, 10, 2, 10);
+                ticket.closePath();
+                g.draw(ticket);
+                g.drawLine(9, 6, 9, 8);
+                g.drawLine(9, 12, 9, 12);
+                g.drawLine(9, 16, 9, 18);
+            }
+            case ASSIGNMENT -> {
+                g.drawRoundRect(8, 2, 8, 4, 2, 2);
+                g.drawPolyline(new int[]{8, 4, 4, 20, 20, 16},
+                        new int[]{4, 4, 22, 22, 4, 4}, 6);
+                for (int row = 10; row <= 18; row += 4) {
+                    g.fillOval(7, row - 1, 2, 2);
+                    g.drawLine(12, row, 16, row);
+                }
+            }
+            case SEARCH, SEARCH_SMALL -> {
+                g.drawOval(3, 3, 14, 14);
+                g.drawLine(15, 15, 21, 21);
             }
             case VEHICLES -> {
                 g.drawRoundRect(4, 2, 16, 18, 6, 6);
@@ -103,7 +133,13 @@ public enum ViewIcons implements Icon {
                 g.drawPolyline(new int[]{5,5,3,21,19,19}, new int[]{10,14,18,18,14,10}, 6);
                 g.drawArc(10, 18, 4, 4, 200, 140);
             }
-            case ADD, ADD_VEHICLE -> {
+            case ADD -> {
+                g.setColor(Color.BLACK);
+                g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+                g.fill(new java.awt.geom.Rectangle2D.Double(1.5, 10.5, 21, 3));
+                g.fill(new java.awt.geom.Rectangle2D.Double(10.5, 1.5, 3, 21));
+            }
+            case ADD_VEHICLE -> {
                 g.setColor(Color.BLACK);
                 g.setStroke(new BasicStroke(2.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
                 g.drawLine(2, 12, 22, 12);
