@@ -129,7 +129,12 @@ public final class DashboardController {
 
     public void passengers(Trip trip) {
         if (trip != null) run(() -> dao.passengers(trip.id()),
-                data -> view.DashboardInfoForm.passengers(frame, trip.id(), data));
+                data -> {
+                    String role = current.user().getRole();
+                    if ("DRIVER".equals(role) || "HELPER".equals(role))
+                        new view.DriverPassengersForm().open(frame, trip.id(), data);
+                    else new view.StaffPassengersForm().open(frame, trip.id(), data);
+                });
     }
 
     public void pickTrip() {
@@ -138,7 +143,7 @@ public final class DashboardController {
 
     public void showSeat(Booking booking) {
         if (booking != null) run(() -> dao.seatMap(booking.id()),
-                data -> view.DashboardInfoForm.seat(frame, booking, data));
+                data -> new view.PassengerSeatMapForm().open(frame, booking, data));
     }
 
     public void refresh() {
@@ -279,28 +284,34 @@ public final class DashboardController {
 
     public void edit(Entry type) {
         if (busy || current == null) return;
+        if (type != Entry.PROFILE) {
+            var entry = switch (type) {
+                case ROUTE -> new view.AdminAddRouteForm().entry(type, user == null);
+                case USER -> new view.AdminAddUserForm().entry(type, user == null);
+                default -> new view.AdminAddTeamMemberForm().entry(type, user == null);
+            };
+            entry.open(frame, user == null, () -> save(entry.selected(type), entry.values(), entry.takePassword(),
+                    entry::saving, entry::done));
+            return;
+        }
         var account = current.user();
-        String[] initial = type == Entry.PROFILE ? new String[]{account.getFullName(), account.getPhone()} : new String[0];
-        boolean requiresPassword = user != null && type.account();
         var form = new DashboardEntryForm();
-        form.edit(panel, type.title, type.fields, initial, requiresPassword, user == null, () -> {
-            var values = form.values();
-            String password = form.takePassword();
-            String error = type.validate(values);
-            if (error == null && requiresPassword && password.isBlank()) error = "Enter an initial password.";
-            if (error != null) {
-                message(error);
-                return;
-            }
-            form.saving(true);
-            run(() -> {
-                dao.save(type, values, password);
-                return dao.load();
-            }, data -> {
-                form.done();
-                render.accept(data);
-            }, () -> form.saving(false));
-        });
+        form.edit(panel, type.title, type.fields, new String[]{account.getFullName(), account.getPhone()},
+                false, user == null, () -> save(type, form.values(), "", form::saving, form::done));
+    }
+
+    private void save(Entry type, String[] values, String password, Consumer<Boolean> saving, Runnable done) {
+        String error = type.validate(values);
+        if (error == null && user != null && type.account() && password.isBlank()) error = "Enter an initial password.";
+        if (error != null) { message(error); return; }
+        saving.accept(true);
+        run(() -> {
+            dao.save(type, values, password);
+            return dao.load();
+        }, data -> {
+            done.run();
+            render.accept(data);
+        }, () -> saving.accept(false));
     }
 
     public void openBooking(int row) {
@@ -323,14 +334,13 @@ public final class DashboardController {
     }
 
     public void viewBooking(Booking b) {
-        view.DashboardInfoForm.booking(frame, b);
+        new view.PassengerViewBookingForm().open(frame, b);
     }
 
     public void decide(Booking b, boolean approve) {
         if (busy) return;
-        String reason = view.DashboardInfoForm.decision(frame, approve ? "Approve booking" : "Reject booking",
-                approve ? "The passenger will be notified." : "The seat will be released.",
-                new String[][]{{"Passenger", b.passenger()}, {"Route", b.route()}, {"Seat", b.seat()}});
+        String reason = approve ? new view.StaffApproveBookingForm().prompt(frame, b)
+                : new view.StaffRejectBookingForm().prompt(frame, b);
         if (reason == null) return;
         if (reason.length()>200) { message("Use at most 200 characters."); return; }
         run(() -> { dao.decide(b.id(), approve, reason); return dao.load(); }, render);
@@ -351,7 +361,7 @@ public final class DashboardController {
         run(() -> dao.choices(trip), people -> {
             if (people.vehicles().isEmpty()) { message("No compatible vehicle available."); return; }
             if (people.drivers().isEmpty() && people.helpers().isEmpty()) { message("No crew available for this trip."); return; }
-            var selection = new DashboardEntryForm().assign(frame, trip, people);
+            var selection = new view.StaffAssignTripForm().assign(frame, trip, people);
             if (selection != null) run(() -> { dao.assign(trip, selection); return dao.load(); }, render);
         });
     }
@@ -363,10 +373,8 @@ public final class DashboardController {
     public void respond(Trip trip, boolean accept) {
         if (busy) return;
         if (trip == null) return;
-        String reason = view.DashboardInfoForm.decision(frame, accept ? "Accept trip" : "Reject trip",
-                accept ? "Confirm your assignment for T-" + trip.id() : "Staff will assign another crew member.",
-                accept ? new String[][]{{"Route",trip.route()},{"Date",trip.departure()},{"Vehicle",trip.vehicle()}}
-                       : new String[][]{{"Route",trip.route()},{"Date",trip.departure()}});
+        String reason = accept ? new view.DriverAcceptTripForm().prompt(frame, trip)
+                : new view.DriverRejectTripForm().prompt(frame, trip);
         if (reason == null) return;
         if (reason.length()>200) { message("Use at most 200 characters."); return; }
         run(() -> { dao.respond(trip.id(), accept, reason); return dao.load(); }, render);
