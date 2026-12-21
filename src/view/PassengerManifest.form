@@ -2,7 +2,10 @@
 <Properties><Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="f5" green="f7" red="ff" type="rgb"/></Property></Properties>
 <AuxValues><AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/><AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/></AuxValues>
 <Layout>
-<DimensionLayout dim="0"><Group type="103" groupAlignment="0" attributes="0"><Group type="102" attributes="0"><Component id="jPanel2" min="240" pref="240" max="240" attributes="0"/><Group type="103" groupAlignment="0" attributes="0">
+<DimensionLayout dim="0"><Group type="103" groupAlignment="0" attributes="0">
+<Group type="102" attributes="0">
+<Component id="jPanel2" min="240" pref="240" max="240" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
 <Group type="102" attributes="0">
 <EmptySpace min="28" pref="28" max="28" attributes="0"/>
 <Component id="title" min="0" pref="640" max="32767" attributes="0"/>
@@ -14,11 +17,20 @@
 </Group>
 <Group type="102" attributes="0">
 <EmptySpace min="28" pref="28" max="28" attributes="0"/>
-<Component id="route" min="0" pref="694" max="32767" attributes="0"/>
+<Component id="backButton" min="94" pref="94" max="94" attributes="0"/>
+<Component id="route" min="0" pref="630" max="32767" attributes="0"/>
 <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-<Component id="booked" min="96" pref="96" max="96" attributes="0"/>
+<Component id="booked" min="84" pref="84" max="84" attributes="0"/>
 <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-<Component id="empty" min="94" pref="94" max="94" attributes="0"/>
+<Component id="empty" min="76" pref="76" max="76" attributes="0"/>
+<EmptySpace min="28" pref="28" max="28" attributes="0"/>
+</Group>
+<Group type="102" attributes="0">
+<EmptySpace min="28" pref="28" max="28" attributes="0"/>
+<Component id="search" min="360" pref="360" max="360" attributes="0"/>
+<EmptySpace min="0" pref="318" max="32767" attributes="0"/>
+<Component id="listButton" min="113" pref="113" max="113" attributes="0"/>
+<Component id="mapButton" min="113" pref="113" max="113" attributes="0"/>
 <EmptySpace min="28" pref="28" max="28" attributes="0"/>
 </Group>
 <Group type="102" attributes="0">
@@ -28,17 +40,17 @@
 </Group>
 <Group type="102" attributes="0">
 <EmptySpace min="28" pref="28" max="28" attributes="0"/>
-<Component id="hint" min="0" pref="904" max="32767" attributes="0"/>
+<Component id="hint" min="0" pref="714" max="32767" attributes="0"/>
+<Component id="previous" min="38" pref="38" max="38" attributes="0"/>
+<Component id="first" min="38" pref="38" max="38" attributes="0"/>
+<Component id="second" min="38" pref="38" max="38" attributes="0"/>
+<Component id="third" min="38" pref="38" max="38" attributes="0"/>
+<Component id="next" min="38" pref="38" max="38" attributes="0"/>
 <EmptySpace min="28" pref="28" max="28" attributes="0"/>
 </Group>
-<Group type="102" attributes="0">
-<EmptySpace min="28" pref="28" max="28" attributes="0"/>
-<Component id="seatsScroll" min="0" pref="764" max="32767" attributes="0"/>
-<EmptySpace min="10" pref="10" max="10" attributes="0"/>
-<Component id="backButton" min="130" pref="130" max="130" attributes="0"/>
-<EmptySpace min="28" pref="28" max="28" attributes="0"/>
 </Group>
-</Group></Group></Group></DimensionLayout>
+</Group>
+</Group></DimensionLayout>
 <DimensionLayout dim="1"><Group type="103" groupAlignment="0" attributes="0">
 <Component id="jPanel2" min="0" pref="720" max="32767" attributes="0"/>
 <Group type="102" attributes="0">
@@ -51,30 +63,38 @@
 <Group type="103" groupAlignment="0" attributes="0">
 <Component id="line" min="1" pref="1" max="1" attributes="0"/>
 </Group>
-<EmptySpace min="18" pref="18" max="18" attributes="0"/>
+<EmptySpace min="20" pref="20" max="20" attributes="0"/>
 <Group type="103" groupAlignment="0" attributes="0">
+<Component id="backButton" min="24" pref="24" max="24" attributes="0"/>
 <Component id="route" min="24" pref="24" max="24" attributes="0"/>
 <Component id="booked" min="24" pref="24" max="24" attributes="0"/>
 <Component id="empty" min="24" pref="24" max="24" attributes="0"/>
 </Group>
 <EmptySpace min="14" pref="14" max="14" attributes="0"/>
 <Group type="103" groupAlignment="0" attributes="0">
-<Component id="tableScroll" min="0" pref="462" max="32767" attributes="0"/>
+<Component id="search" min="40" pref="40" max="40" attributes="0"/>
+<Component id="listButton" min="40" pref="40" max="40" attributes="0"/>
+<Component id="mapButton" min="40" pref="40" max="40" attributes="0"/>
 </Group>
-<EmptySpace min="7" pref="7" max="7" attributes="0"/>
+<EmptySpace min="15" pref="15" max="15" attributes="0"/>
 <Group type="103" groupAlignment="0" attributes="0">
-<Component id="hint" min="20" pref="20" max="20" attributes="0"/>
+<Component id="tableScroll" min="0" pref="418" max="32767" attributes="0"/>
 </Group>
-<EmptySpace min="7" pref="7" max="7" attributes="0"/>
+<EmptySpace min="15" pref="15" max="15" attributes="0"/>
 <Group type="103" groupAlignment="0" attributes="0">
-<Component id="seatsScroll" min="48" pref="48" max="48" attributes="0"/>
-<Component id="backButton" min="48" pref="48" max="48" attributes="0"/>
+<Component id="hint" min="38" pref="38" max="38" attributes="0"/>
+<Component id="previous" min="38" pref="38" max="38" attributes="0"/>
+<Component id="first" min="38" pref="38" max="38" attributes="0"/>
+<Component id="second" min="38" pref="38" max="38" attributes="0"/>
+<Component id="third" min="38" pref="38" max="38" attributes="0"/>
+<Component id="next" min="38" pref="38" max="38" attributes="0"/>
 </Group>
-<EmptySpace min="18" pref="18" max="18" attributes="0"/>
+<EmptySpace min="20" pref="20" max="20" attributes="0"/>
 </Group>
 </Group></DimensionLayout>
 </Layout>
 <SubComponents>
+
         <Container class="javax.swing.JPanel" name="jPanel2">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
@@ -353,7 +373,7 @@
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Arial" size="16" style="1"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Binod Kc"/>
+                <Property name="text" type="java.lang.String" value="Binod KC"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel26">
@@ -399,7 +419,7 @@
 <Properties>
 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="69" green="69" red="69" type="rgb"/></Property>
-<Property name="text" type="java.lang.String" value="Kathmandu → Pokhara  ·  3 Nov 2026, 6:30 AM"/>
+<Property name="text" type="java.lang.String" value="|  Kathmandu → Pokhara  ·  3 Nov 2026, 6:30 AM"/>
 </Properties>
 </Component>
 <Component class="javax.swing.JLabel" name="booked">
@@ -423,6 +443,7 @@
 </Properties>
 </Component>
 <Container class="javax.swing.JScrollPane" name="tableScroll">
+<Properties><Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo"><LineBorder><Color PropertyName="color" blue="d6" green="db" red="ea" type="rgb"/></LineBorder></Border></Property></Properties>
 <AuxValues><AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/></AuxValues>
 <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
 <SubComponents>
@@ -431,32 +452,8 @@
 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
-<Property name="rowHeight" type="int" value="50"/>
+<Property name="rowHeight" type="int" value="46"/>
 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="6" rowCount="8"><Column editable="false" title="Seat" type="java.lang.String"><Data value="1C"/><Data value="1D"/><Data value="2A"/><Data value="3B"/><Data value="4A"/><Data value="5B"/><Data value="6A"/><Data value="7D"/></Column><Column editable="false" title="Passenger" type="java.lang.String"><Data value="Laxmi Magar"/><Data value="Dipak Karki"/><Data value="Hari Rai"/><Data value="Rita Shrestha"/><Data value="Suman Basnet"/><Data value="Sita Gurung"/><Data value="Mina Tamang"/><Data value="Bikash Pun"/></Column><Column editable="false" title="Phone" type="java.lang.String"><Data value="9812 300 411"/><Data value="9860 245 777"/><Data value="9803 441 908"/><Data value="9841 555 120"/><Data value="9818 772 601"/><Data value="9812 345 678"/><Data value="9856 777 321"/><Data value="9801 100 202"/></Column><Column editable="false" title="Booking" type="java.lang.String"><Data value="GT-2045"/><Data value="GT-2044"/><Data value="GT-2042"/><Data value="GT-2030"/><Data value="GT-2047"/><Data value="GT-2041"/><Data value="GT-2043"/><Data value="GT-2050"/></Column><Column editable="false" title="Notes" type="java.lang.String"><Data value="—"/><Data value="Travelling with a child"/><Data value="—"/><Data value="Heavy luggage"/><Data value="—"/><Data value="Window seat"/><Data value="—"/><Data value="Needs a stop at Mugling"/></Column><Column editable="false" title="Action" type="java.lang.String"><Data value="View"/><Data value="View"/><Data value="View"/><Data value="View"/><Data value="View"/><Data value="View"/><Data value="View"/><Data value="View"/></Column></Table></Property>
-</Properties>
-</Component>
-</SubComponents>
-</Container>
-<Component class="javax.swing.JLabel" name="hint">
-<Properties>
-<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
-<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="69" green="69" red="69" type="rgb"/></Property>
-<Property name="text" type="java.lang.String" value="Click View or select a passenger and press Enter for details."/>
-</Properties>
-</Component>
-<Container class="javax.swing.JScrollPane" name="seatsScroll">
-<AuxValues><AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/></AuxValues>
-<Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
-<SubComponents>
-<Component class="javax.swing.JTextArea" name="seats">
-<Properties>
-<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
-<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="69" green="69" red="69" type="rgb"/></Property>
-<Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="e8" green="ea" red="ef" type="rgb"/></Property>
-<Property name="text" type="java.lang.String" value="Empty seats:  1A, 1B, 2B, 2C, 2D, 3A, 3C, 3D"/>
-<Property name="editable" type="boolean" value="false"/>
-<Property name="lineWrap" type="boolean" value="true"/>
-<Property name="wrapStyleWord" type="boolean" value="true"/>
 </Properties>
 </Component>
 </SubComponents>
@@ -464,9 +461,81 @@
 <Component class="javax.swing.JButton" name="backButton">
 <Properties>
 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="0"/></Property>
+<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="69" green="69" red="69" type="rgb"/></Property>
+<Property name="text" type="java.lang.String" value="‹ Trip details"/>
+<Property name="borderPainted" type="boolean" value="false"/>
+<Property name="contentAreaFilled" type="boolean" value="false"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JTextField" name="search">
+<Properties>
+<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
-<Property name="text" type="java.lang.String" value="Choose trip"/>
+<Property name="text" type="java.lang.String" value="Search name, seat or booking ID"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JButton" name="listButton">
+<Properties>
+<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+<Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="a9" green="85" red="ff" type="rgb"/></Property>
+<Property name="text" type="java.lang.String" value="List view"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JButton" name="mapButton">
+<Properties>
+<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+<Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+<Property name="text" type="java.lang.String" value="Seat map"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JLabel" name="hint">
+<Properties>
+<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="13" style="0"/></Property>
+<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="69" green="69" red="69" type="rgb"/></Property>
+<Property name="text" type="java.lang.String" value="Showing 1–8 of 22 passengers"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JButton" name="previous">
+<Properties>
+<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+<Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+<Property name="text" type="java.lang.String" value="‹"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JButton" name="first">
+<Properties>
+<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+<Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="a9" green="85" red="ff" type="rgb"/></Property>
+<Property name="text" type="java.lang.String" value="1"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JButton" name="second">
+<Properties>
+<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+<Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+<Property name="text" type="java.lang.String" value="2"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JButton" name="third">
+<Properties>
+<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+<Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+<Property name="text" type="java.lang.String" value="3"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JButton" name="next">
+<Properties>
+<Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Arial" size="14" style="1"/></Property>
+<Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="22" green="22" red="22" type="rgb"/></Property>
+<Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+<Property name="text" type="java.lang.String" value="›"/>
 </Properties>
 </Component>
 </SubComponents>

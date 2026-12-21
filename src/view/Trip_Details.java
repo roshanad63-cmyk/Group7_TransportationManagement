@@ -11,9 +11,8 @@ package view;
 public class Trip_Details extends javax.swing.JFrame {
     
 
-    /**
-     * Creates new form Driver_Dashboard
-     */
+    private boolean previewAccepted;
+
     public Trip_Details() {
         initComponents();
         // NetBeans previews use PNGs. Use scalable artwork at runtime.
@@ -25,26 +24,42 @@ public class Trip_Details extends javax.swing.JFrame {
         BtnSetting.setIcon(ViewIcons.SETTINGS);
         jButton1.setIcon(ViewIcons.USERS);
         jButton1.addActionListener(e -> {
-            if (util.Session.getCurrentUser() == null) showManifest(model.DriverTripDetails.sample(), false, true);
+            if (util.Session.getCurrentUser() == null) showPreview(model.DriverTripDetails.sample(previewAccepted));
             else PassengerManifest.openForSession(this);
         });
+        // Preview only. Live assignments are managed by the dashboard.
+        if (util.Session.getCurrentUser() == null) {
+            jButton3.addActionListener(e -> replyInPreview(true));
+            jButton2.addActionListener(e -> replyInPreview(false));
+        }
         jLabel30.setIcon(ViewIcons.BELL);
         ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
         setUserProfile(jLabel25.getText(), jLabel26.getText(), null);
     }
 
+    private void replyInPreview(boolean accepted) {
+        previewAccepted = accepted;
+        jLabel10.setText(accepted ? "   Accepted" : "   Rejected");
+        jLabel10.setBackground(new java.awt.Color(accepted ? 0xdff4e5 : 0xffe3e3));
+        jLabel10.setForeground(new java.awt.Color(accepted ? 0x16843c : 0xb91c1c));
+        jButton1.setEnabled(accepted);
+        jButton2.setVisible(false);
+        jButton3.setVisible(false);
+    }
+
     /** Keep the designer's navigation and profile in the same window while viewing the manifest. */
-    void showManifest(model.DriverTripDetails trip, boolean standalone, boolean preview) {
+    void showPreview(model.DriverTripDetails trip) {
+        if (trip.canCall() && !previewAccepted) replyInPreview(true);
         var manifest = new PassengerManifest();
+        manifest.bind(trip);
+        showPanel(manifest, true);
+    }
+
+    void showPanel(PassengerManifest manifest, boolean preview) {
         var original = getContentPane();
         String title = getTitle();
         setTitle(preview ? "Passenger Manifest • Preview" : "Passenger Manifest");
-        manifest.attach(trip, standalone ? (preview ? "Close preview" : "Choose trip") : "Trip details", () -> {
-            if (standalone) {
-                dispose();
-                if (!preview) PassengerManifest.openForSession(null);
-                return;
-            }
+        manifest.onBack(() -> {
             setContentPane(original);
             setTitle(title);
             revalidate();
@@ -291,12 +306,12 @@ public class Trip_Details extends javax.swing.JFrame {
         jLabel8.setText("Fare");
 
         jLabel9.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jLabel9.setText("Passangers");
+        jLabel9.setText("Passengers");
 
         jLabel10.setBackground(new java.awt.Color(255, 240, 204));
         jLabel10.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(153, 94, 0));
-        jLabel10.setText("   Awating Reply");
+        jLabel10.setText("   Awaiting reply");
         jLabel10.setOpaque(true);
 
         jLabel11.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
@@ -309,7 +324,7 @@ public class Trip_Details extends javax.swing.JFrame {
         jLabel13.setText("Rs.1000");
 
         jLabel14.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
-        jLabel14.setText("20 of 40");
+        jLabel14.setText("22 of 40");
 
         jLabel15.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         jLabel15.setText("Stops");
@@ -584,7 +599,7 @@ public class Trip_Details extends javax.swing.JFrame {
         jLabel24.setText("BA 2 KHA 4521");
 
         jLabel27.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jLabel27.setText("Binod Kc");
+        jLabel27.setText("Binod KC");
 
         jLabel28.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel28.setText("Anita");
@@ -676,7 +691,7 @@ public class Trip_Details extends javax.swing.JFrame {
         jPanel5.setOpaque(false);
 
         jLabel25.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jLabel25.setText("Binod Kc");
+        jLabel25.setText("Binod KC");
 
         jLabel26.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel26.setForeground(new java.awt.Color(112, 112, 112));
