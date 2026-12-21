@@ -101,7 +101,7 @@ public class PassengerManifest extends javax.swing.JPanel {
         var model = (javax.swing.table.DefaultTableModel) table.getModel();
         model.setRowCount(0);
         for (var p : trip.manifest()) {
-            model.addRow(new Object[]{p.seat(),p.name(),display(p.phone()),p.booking(),display(p.note())});
+            model.addRow(new Object[]{p.seat(),p.name(),display(p.phone()),p.booking(),display(p.note()),"View"});
         }
         style(table);
         table.setRowHeight(50);
@@ -160,8 +160,21 @@ public class PassengerManifest extends javax.swing.JPanel {
         heading.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 0));
         header.setFont(new Font("Arial", Font.BOLD, 13));
         header.setDefaultRenderer(heading);
-        int[] widths = {72,198,162,126,346};
+        int[] widths = {72,192,154,122,276,88};
         for (int i=0; i<widths.length; i++) table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
+        var action = table.getColumnModel().getColumn(5);
+        action.setMinWidth(76);
+        action.setMaxWidth(100);
+        action.setCellRenderer(new DefaultTableCellRenderer() {
+            @Override public Component getTableCellRendererComponent(JTable t, Object value,
+                    boolean selected, boolean focus, int row, int column) {
+                super.getTableCellRendererComponent(t, value, selected, focus, row, column);
+                setHorizontalAlignment(SwingConstants.CENTER);
+                setForeground(new Color(0xd71447));
+                setText("<html><u>View</u></html>");
+                return this;
+            }
+        });
         table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             @Override public Component getTableCellRendererComponent(JTable t, Object value,
                     boolean selected, boolean focus, int row, int column) {
@@ -227,14 +240,14 @@ public class PassengerManifest extends javax.swing.JPanel {
         table.setForeground(new java.awt.Color(0x222222));
         table.setBackground(new java.awt.Color(0xffffff));
         table.setRowHeight(50);
-        table.setModel(new javax.swing.table.DefaultTableModel(new Object[]{ "Seat", "Passenger", "Phone", "Booking", "Notes" }, 0) {
+        table.setModel(new javax.swing.table.DefaultTableModel(new Object[]{ "Seat", "Passenger", "Phone", "Booking", "Notes", "Action" }, 0) {
             @Override public boolean isCellEditable(int row, int column) { return false; }
         });
         tableScroll.setViewportView(table);
         hint = new javax.swing.JLabel();
         hint.setFont(new java.awt.Font("Arial", 0, 13));
         hint.setForeground(new java.awt.Color(0x696969));
-        hint.setText("Click a passenger or press Enter to view details.");
+        hint.setText("Click View or select a passenger and press Enter for details.");
         seatsScroll = new javax.swing.JScrollPane();
         seats = new javax.swing.JTextArea();
         seats.setFont(new java.awt.Font("Arial", 0, 14));
