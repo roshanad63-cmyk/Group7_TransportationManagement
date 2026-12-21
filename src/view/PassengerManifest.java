@@ -10,28 +10,36 @@ import util.Session;
 public class PassengerManifest extends javax.swing.JPanel {
     public PassengerManifest() {
         initComponents();
+        BtnDashboard.setIcon(ViewIcons.DASHBOARD);
+        BtnMyTrip.setIcon(ViewIcons.TRIPS);
+        BtnNotifications.setIcon(ViewIcons.NOTIFICATIONS);
+        BtnManageProfile.setIcon(ViewIcons.PROFILE);
+        BtnLogOut.setIcon(ViewIcons.LOGOUT);
+        BtnSetting.setIcon(ViewIcons.SETTINGS);
+        jLabel30.setIcon(ViewIcons.BELL);
+        ViewIcons.configureMenu(jPanel2, Logo, BtnMyTrip);
     }
 
-    /** Launch from a signed-in driver's window. Only assigned trips are offered. */
-    public static void openForDriver(Window owner) {
+    /** Show upcoming trips accessible to the current user. */
+    public static void openForSession(Window owner) {
         try {
-            var driver = new PassengerDao();
-            load(owner, driver, driver::trips, trips -> {
+            var access = new PassengerDao();
+            load(owner, access, access::trips, trips -> {
                 if (trips.isEmpty()) {
-                    JOptionPane.showMessageDialog(owner, "No upcoming trips assigned.");
+                    JOptionPane.showMessageDialog(owner, "No upcoming trips available.");
                     return;
                 }
                 var selected = (PassengerDao.Trip) JOptionPane.showInputDialog(owner,
-                        "Choose an assigned trip", "Passenger Manifest", JOptionPane.PLAIN_MESSAGE,
+                        "Choose an upcoming trip", "Passenger Manifest", JOptionPane.PLAIN_MESSAGE,
                         null, trips.toArray(), trips.get(0));
                 if (selected == null) return;
-                load(owner, driver, () -> driver.details(selected.id()), trip -> {
+                load(owner, access, () -> access.details(selected.id()), trip -> {
                     if (owner instanceof Trip_Details details) {
                         details.showManifest(trip, false, false);
                     } else if (owner == null) {
                         openWindow(trip, false);
                     } else if (showTrip(owner, trip) == 0) {
-                        openForDriver(owner);
+                        openForSession(owner);
                     }
                 });
             });
@@ -40,13 +48,13 @@ public class PassengerManifest extends javax.swing.JPanel {
         }
     }
 
-    private static <T> void load(Window owner, PassengerDao driver,
+    private static <T> void load(Window owner, PassengerDao access,
                                  java.util.concurrent.Callable<T> query, java.util.function.Consumer<T> display) {
         new SwingWorker<T, Void>() {
             @Override protected T doInBackground() throws Exception { return query.call(); }
 
             @Override protected void done() {
-                if (!driver.isCurrentDriver() || (owner != null && !owner.isDisplayable())) return;
+                if (!access.isCurrentViewer() || (owner != null && !owner.isDisplayable())) return;
                 try {
                     display.accept(get());
                 } catch (InterruptedException ex) {
@@ -68,9 +76,8 @@ public class PassengerManifest extends javax.swing.JPanel {
         return PassengerDialog.open(owner, "Passenger Manifest", page, page.backButton);
     }
 
-    void attach(DriverTripDetails trip, JPanel profile, String backLabel, Runnable back) {
+    void attach(DriverTripDetails trip, String backLabel, Runnable back) {
         bind(trip);
-        ((GroupLayout)getLayout()).replace(profileSlot, profile);
         backButton.setText(backLabel);
         backButton.addActionListener(e -> back.run());
         registerKeyboardAction(e -> back.run(), KeyStroke.getKeyStroke("ESCAPE"),
@@ -86,7 +93,11 @@ public class PassengerManifest extends javax.swing.JPanel {
     }
 
     private void bind(DriverTripDetails trip) {
-        profileSlot.setText(trip.driver() + "   •   Driver");
+        var viewer = Session.getCurrentUser();
+        String name = viewer == null ? trip.driver() : viewer.getFullName();
+        String role = viewer == null ? "Driver" : viewer.getRoleLabel();
+        ViewIcons.setUserProfile(jLabel25, jLabel26, jLabel29, name, role, null);
+        if (viewer != null && !"DRIVER".equals(viewer.getRole())) BtnMyTrip.setText("Trips");
         route.setText(journey(trip));
         route.setToolTipText(route.getText());
         booked.setText(trip.manifest().size() + " booked");
@@ -200,7 +211,7 @@ public class PassengerManifest extends javax.swing.JPanel {
             System.getProperties().putIfAbsent("flatlaf.useNativeLibrary", "false");
             com.formdev.flatlaf.FlatLightLaf.setup();
             if (Session.getCurrentUser() == null) openWindow(DriverTripDetails.sample(), true);
-            else openForDriver(null);
+            else openForSession(null);
         });
     }
 
@@ -211,10 +222,172 @@ public class PassengerManifest extends javax.swing.JPanel {
         title.setFont(new java.awt.Font("Arial", 1, 24));
         title.setForeground(new java.awt.Color(0x222222));
         title.setText("Passenger Manifest");
-        profileSlot = new javax.swing.JLabel();
-        profileSlot.setFont(new java.awt.Font("Arial", 1, 16));
-        profileSlot.setForeground(new java.awt.Color(0x222222));
-        profileSlot.setText("Binod KC   •   Driver");
+        jPanel2 = new javax.swing.JPanel();
+        jSeparator1 = new javax.swing.JSeparator();
+        Logo = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        BtnDashboard = new javax.swing.JButton();
+        BtnMyTrip = new javax.swing.JButton();
+        BtnNotifications = new javax.swing.JButton();
+        BtnManageProfile = new javax.swing.JButton();
+        BtnLogOut = new javax.swing.JButton();
+        BtnSetting = new javax.swing.JButton();
+        jPanel5 = new javax.swing.JPanel();
+        jLabel25 = new javax.swing.JLabel();
+        jLabel26 = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
+        jLabel30 = new javax.swing.JLabel();
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221)));
+        jPanel2.setPreferredSize(new java.awt.Dimension(240, 720));
+
+        Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/gati logo.png"))); // NOI18N
+        Logo.setPreferredSize(new java.awt.Dimension(240, 76));
+
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(119, 119, 119));
+        jLabel2.setText("MENU");
+
+        BtnDashboard.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        BtnDashboard.setForeground(new java.awt.Color(25, 25, 25));
+        BtnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/dashboard.png"))); // NOI18N
+        BtnDashboard.setText("    Dashboard");
+        BtnDashboard.setBorder(null);
+        BtnDashboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnDashboard.setPreferredSize(new java.awt.Dimension(215, 42));
+
+        BtnMyTrip.setBackground(new java.awt.Color(255, 133, 169));
+        BtnMyTrip.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        BtnMyTrip.setForeground(new java.awt.Color(25, 25, 25));
+        BtnMyTrip.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/trips.png"))); // NOI18N
+        BtnMyTrip.setText("    My Trip");
+        BtnMyTrip.setBorder(null);
+        BtnMyTrip.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnMyTrip.setPreferredSize(new java.awt.Dimension(215, 42));
+
+        BtnNotifications.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        BtnNotifications.setForeground(new java.awt.Color(25, 25, 25));
+        BtnNotifications.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/notifications.png"))); // NOI18N
+        BtnNotifications.setText("    Notifications");
+        BtnNotifications.setBorder(null);
+        BtnNotifications.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnNotifications.setPreferredSize(new java.awt.Dimension(215, 42));
+
+        BtnManageProfile.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        BtnManageProfile.setForeground(new java.awt.Color(25, 25, 25));
+        BtnManageProfile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/profile.png"))); // NOI18N
+        BtnManageProfile.setText("    Manage Profile");
+        BtnManageProfile.setBorder(null);
+        BtnManageProfile.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnManageProfile.setPreferredSize(new java.awt.Dimension(215, 42));
+
+        BtnLogOut.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        BtnLogOut.setForeground(new java.awt.Color(25, 25, 25));
+        BtnLogOut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/logout.png"))); // NOI18N
+        BtnLogOut.setText("    Log Out");
+        BtnLogOut.setBorder(null);
+        BtnLogOut.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnLogOut.setPreferredSize(new java.awt.Dimension(215, 42));
+
+        BtnSetting.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        BtnSetting.setForeground(new java.awt.Color(25, 25, 25));
+        BtnSetting.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/settings.png"))); // NOI18N
+        BtnSetting.setText("    Setting");
+        BtnSetting.setBorder(null);
+        BtnSetting.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnSetting.setPreferredSize(new java.awt.Dimension(215, 42));
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jSeparator1)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(BtnManageProfile, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE)
+                            .addComponent(BtnNotifications, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(BtnDashboard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(BtnMyTrip, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(BtnSetting, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(BtnLogOut, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(54, 54, 54)
+                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(BtnDashboard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(BtnMyTrip, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(BtnNotifications, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(BtnManageProfile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 331, Short.MAX_VALUE)
+                .addComponent(BtnSetting, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(BtnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20))
+        );
+
+        jPanel5.setOpaque(false);
+
+        jLabel25.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        jLabel25.setText("Binod Kc");
+
+        jLabel26.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel26.setForeground(new java.awt.Color(112, 112, 112));
+        jLabel26.setText("Driver");
+
+
+        jLabel29.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/bk.png"))); // NOI18N
+
+        jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/icons/bell.png"))); // NOI18N
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addComponent(jLabel30, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(jLabel29)
+                .addGap(0, 0, 0)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel25, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
+                    .addComponent(jLabel26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel29, javax.swing.GroupLayout.DEFAULT_SIZE, 57, Short.MAX_VALUE)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(jLabel26)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(jLabel30, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+
         line = new javax.swing.JSeparator();
         route = new javax.swing.JLabel();
         route.setFont(new java.awt.Font("Arial", 0, 14));
@@ -240,7 +413,16 @@ public class PassengerManifest extends javax.swing.JPanel {
         table.setForeground(new java.awt.Color(0x222222));
         table.setBackground(new java.awt.Color(0xffffff));
         table.setRowHeight(50);
-        table.setModel(new javax.swing.table.DefaultTableModel(new Object[]{ "Seat", "Passenger", "Phone", "Booking", "Notes", "Action" }, 0) {
+        table.setModel(new javax.swing.table.DefaultTableModel(new Object[][] {
+            {"1C", "Laxmi Magar", "9812 300 411", "GT-2045", "—", "View"},
+            {"1D", "Dipak Karki", "9860 245 777", "GT-2044", "Travelling with a child", "View"},
+            {"2A", "Hari Rai", "9803 441 908", "GT-2042", "—", "View"},
+            {"3B", "Rita Shrestha", "9841 555 120", "GT-2030", "Heavy luggage", "View"},
+            {"4A", "Suman Basnet", "9818 772 601", "GT-2047", "—", "View"},
+            {"5B", "Sita Gurung", "9812 345 678", "GT-2041", "Window seat", "View"},
+            {"6A", "Mina Tamang", "9856 777 321", "GT-2043", "—", "View"},
+            {"7D", "Bikash Pun", "9801 100 202", "GT-2050", "Needs a stop at Mugling", "View"}
+        }, new String[]{"Seat", "Passenger", "Phone", "Booking", "Notes", "Action"}) {
             @Override public boolean isCellEditable(int row, int column) { return false; }
         });
         tableScroll.setViewportView(table);
@@ -266,11 +448,13 @@ public class PassengerManifest extends javax.swing.JPanel {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup()
+        layout.setHorizontalGroup(layout.createSequentialGroup()
+            .addComponent(jPanel2, 240, 240, 240)
+            .addGroup(layout.createParallelGroup()
             .addGroup(layout.createSequentialGroup()
                 .addGap(28)
                 .addComponent(title, 0, 640, 32767)
-                .addComponent(profileSlot, 264, 264, 264)
+                .addComponent(jPanel5, 264, 264, 264)
                 .addGap(28))
             .addGroup(layout.createSequentialGroup()
                 .addComponent(line, 0, 960, 32767))
@@ -295,12 +479,14 @@ public class PassengerManifest extends javax.swing.JPanel {
                 .addComponent(seatsScroll, 0, 764, 32767)
                 .addGap(10)
                 .addComponent(backButton, 130, 130, 130)
-                .addGap(28)));
-        layout.setVerticalGroup(layout.createParallelGroup().addGroup(layout.createSequentialGroup()
+                .addGap(28))));
+        layout.setVerticalGroup(layout.createParallelGroup()
+            .addComponent(jPanel2, 0, 720, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
             .addGap(9)
             .addGroup(layout.createParallelGroup()
                 .addComponent(title, 57, 57, 57)
-                .addComponent(profileSlot, 57, 57, 57))
+                .addComponent(jPanel5, 57, 57, 57))
             .addGap(9)
             .addGroup(layout.createParallelGroup()
                 .addComponent(line, 1, 1, 1))
@@ -324,7 +510,21 @@ public class PassengerManifest extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel title;
-    private javax.swing.JLabel profileSlot;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JLabel Logo;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JButton BtnDashboard;
+    private javax.swing.JButton BtnMyTrip;
+    private javax.swing.JButton BtnNotifications;
+    private javax.swing.JButton BtnManageProfile;
+    private javax.swing.JButton BtnLogOut;
+    private javax.swing.JButton BtnSetting;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel29;
+    private javax.swing.JLabel jLabel30;
     private javax.swing.JSeparator line;
     private javax.swing.JLabel route;
     private javax.swing.JLabel booked;

@@ -8,49 +8,59 @@ import model.DriverTripDetails;
 import model.UserData;
 import util.Session;
 
-/** Access to upcoming manifests is scoped to the authenticated driver. */
+/** Check session identity locally and verify current role and assignment in each query. */
 public final class PassengerDao {
-    private final UserData driver;
-    private final int driverId;
+    private final UserData viewer;
+    private final int viewerId;
+    private final String role;
 
     public PassengerDao() throws SQLException {
-        driver = Session.getCurrentUser();
-        driverId = driver == null ? 0 : driver.getId();
-        if (!isCurrentDriver()) throw new SQLException("An active driver session is required.");
+        viewer = Session.getCurrentUser();
+        viewerId = viewer == null ? 0 : viewer.getId();
+        role = viewer == null ? null : viewer.getRole();
+        if (!isCurrentViewer()) throw new SQLException("An active driver, staff or administrator session is required.");
     }
 
-    public boolean isCurrentDriver() {
-        return driver != null && driver == Session.getCurrentUser() && driverId > 0
-                && driverId == driver.getId() && "DRIVER".equals(driver.getRole())
-                && "ACTIVE".equals(driver.getStatus()) && !driver.isLocked();
+    public boolean isCurrentViewer() {
+        return viewer != null && viewer == Session.getCurrentUser() && viewerId > 0
+                && viewerId == viewer.getId() && role != null && role.equals(viewer.getRole())
+                && ("ADMIN".equals(role) || "STAFF".equals(role) || "DRIVER".equals(role))
+                && "ACTIVE".equals(viewer.getStatus()) && !viewer.isLocked();
     }
 
     private Connection connect() throws SQLException {
-        if (!isCurrentDriver()) throw new SQLException("Driver session ended.");
+        if (!isCurrentViewer()) throw new SQLException("Session ended.");
         return MySqlConnection.connect();
+    }
+
+    private void bindViewer(PreparedStatement statement) throws SQLException {
+        statement.setInt(1, viewerId);
+        statement.setString(2, role);
     }
 
     public record Trip(int id, String route, String departure) {
         @Override public String toString() { return "T-" + id + "   " + route + "   ·   " + departure; }
     }
 
-    private static final String ASSIGNED = """
+    private static final String VISIBLE = """
             FROM trips t JOIN routes r ON r.id=t.route_id
-            JOIN vehicles v ON v.id=t.vehicle_id JOIN users d ON d.id=t.driver_id
-            WHERE d.id=? AND d.role='DRIVER' AND d.status='ACTIVE' AND d.locked=0
-              AND t.driver_response<>'REJECTED' AND t.status='SCHEDULED'
+            JOIN vehicles v ON v.id=t.vehicle_id LEFT JOIN users d ON d.id=t.driver_id
+            JOIN users actor ON actor.id=? AND actor.role=? AND actor.status='ACTIVE' AND actor.locked=0
+            WHERE (actor.role IN ('ADMIN','STAFF') OR
+                   (actor.role='DRIVER' AND t.driver_id=actor.id AND t.driver_response<>'REJECTED'))
+              AND t.status='SCHEDULED'
               AND TIMESTAMP(t.trip_date,t.departure)>NOW()
             """;
     private static final String JOURNEY = """
             SELECT t.id, CONCAT(r.origin,' → ',r.destination) AS route,
                    DATE_FORMAT(TIMESTAMP(t.trip_date,t.departure),'%e %b %Y, %l:%i %p') AS departure,
-                   d.full_name AS driver_name,v.capacity
+                   COALESCE(d.full_name,'Unassigned') AS driver_name,v.capacity
             """;
 
     public List<Trip> trips() throws SQLException {
         try (var c = connect();
-             var p = c.prepareStatement(JOURNEY + ASSIGNED + " ORDER BY t.trip_date,t.departure,t.id")) {
-            p.setInt(1, driverId);
+             var p = c.prepareStatement(JOURNEY + VISIBLE + " ORDER BY t.trip_date,t.departure,t.id")) {
+            bindViewer(p);
             var trips = new ArrayList<Trip>();
             try (var r = p.executeQuery()) {
                 while (r.next()) trips.add(new Trip(r.getInt(1), r.getString(2), r.getString(3)));
@@ -61,15 +71,15 @@ public final class PassengerDao {
 
     public DriverTripDetails details(int tripId) throws SQLException {
         String sql = "SELECT trip.*,b.seat,u.full_name,u.phone,COALESCE(NULLIF(b.code,''),CONCAT('GT-',b.id)),b.note FROM ("
-                + JOURNEY + ASSIGNED + """
+                + JOURNEY + VISIBLE + """
                   AND t.id=?) trip
                 LEFT JOIN bookings b ON b.trip_id=trip.id AND b.status='CONFIRMED'
                 LEFT JOIN users u ON u.id=b.user_id
                 ORDER BY CAST(REGEXP_SUBSTR(b.seat,'[0-9]+') AS UNSIGNED),b.seat,b.id
                 """;
         try (var c = connect(); var p = c.prepareStatement(sql)) {
-            p.setInt(1, driverId);
-            p.setInt(2, tripId);
+            bindViewer(p);
+            p.setInt(3, tripId);
             try (var r = p.executeQuery()) {
                 if (!r.next()) throw new SQLException("This trip is no longer available to you.");
                 String route = r.getString(2), departure = r.getString(3), driver = r.getString(4);
