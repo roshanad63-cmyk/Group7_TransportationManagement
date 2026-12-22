@@ -21,8 +21,7 @@ public class TripDao {
             + "(SELECT COUNT(*) FROM route_stops s WHERE s.route_id = r.id) AS stop_total "
             + "FROM trips t JOIN routes r ON r.id = t.route_id JOIN vehicles v ON v.id = t.vehicle_id ";
 
-    private static final String UPCOMING = "(t.trip_date > CURDATE() "
-            + "OR (t.trip_date = CURDATE() AND t.departure >= CURTIME()))";
+    private static final String UPCOMING = "TIMESTAMP(t.trip_date,t.departure) >= ?";
 
     private final MySqlConnection mysql = new MySqlConnection();
 
@@ -35,6 +34,7 @@ public class TripDao {
         List<Object> params = new ArrayList<>();
         params.add(like(from));
         params.add(like(to));
+        params.add(java.time.LocalDateTime.now(RouteFareDao.ZONE));
         if (date != null) {
             params.add(java.sql.Date.valueOf(date));
         }
@@ -81,39 +81,40 @@ public class TripDao {
 
     private List<TripResult> query(String whereAndOrder, List<Object> params) {
         List<TripResult> list = new ArrayList<>();
-        Connection conn = mysql.openConnection();
-        if (conn == null) {
-            return list;
-        }
-        try (PreparedStatement ps = conn.prepareStatement(BASE_SELECT + whereAndOrder)) {
-            for (int i = 0; i < params.size(); i++) {
-                ps.setObject(i + 1, params.get(i));
+        try (Connection conn=MySqlConnection.connect()) {
+            String base=BASE_SELECT;
+            if (RouteFareDao.has(conn,"route_vehicle_fares","fare")) {
+                base=base.replace("r.base_fare", "f.fare AS base_fare").replace("v.fare_factor", "1 AS fare_factor")
+                    + "JOIN route_vehicle_fares f ON f.route_id=r.id AND f.vehicle_type=v.type ";
             }
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    TripResult t = new TripResult();
-                    t.tripId = rs.getInt("id");
-                    t.routeId = rs.getInt("route_id");
-                    t.tripDate = rs.getDate("trip_date").toLocalDate();
-                    t.departure = rs.getTime("departure").toLocalTime();
-                    t.origin = rs.getString("origin");
-                    t.destination = rs.getString("destination");
-                    t.distanceKm = rs.getInt("distance_km");
-                    t.durationMin = rs.getInt("duration_min");
-                    t.vehicleName = rs.getString("name");
-                    t.vehicleType = rs.getString("type");
-                    t.vehicleStatus = rs.getString("vehicle_status");
-                    t.capacity = rs.getInt("capacity");
-                    t.fare = (int) Math.round(rs.getInt("base_fare") * rs.getDouble("fare_factor"));
-                    t.seatsLeft = Math.max(0, t.capacity - rs.getInt("booked"));
-                    t.stopCount = Math.max(0, rs.getInt("stop_total") - 2);
-                    list.add(t);
+            try (PreparedStatement ps = conn.prepareStatement(base + whereAndOrder)) {
+                for (int i = 0; i < params.size(); i++) {
+                    ps.setObject(i + 1, params.get(i));
+                }
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        TripResult t = new TripResult();
+                        t.tripId = rs.getInt("id");
+                        t.routeId = rs.getInt("route_id");
+                        t.tripDate = rs.getDate("trip_date").toLocalDate();
+                        t.departure = rs.getTime("departure").toLocalTime();
+                        t.origin = rs.getString("origin");
+                        t.destination = rs.getString("destination");
+                        t.distanceKm = rs.getInt("distance_km");
+                        t.durationMin = rs.getInt("duration_min");
+                        t.vehicleName = rs.getString("name");
+                        t.vehicleType = rs.getString("type");
+                        t.vehicleStatus = rs.getString("vehicle_status");
+                        t.capacity = rs.getInt("capacity");
+                        t.fare = (int) Math.round(rs.getInt("base_fare") * rs.getDouble("fare_factor"));
+                        t.seatsLeft = Math.max(0, t.capacity - rs.getInt("booked"));
+                        t.stopCount = Math.max(0, rs.getInt("stop_total") - 2);
+                        list.add(t);
+                    }
                 }
             }
         } catch (SQLException e) {
-            System.out.println("trip query error: " + e.getMessage());
-        } finally {
-            mysql.closeConnection(conn);
+            throw new IllegalStateException("Trip query failed",e);
         }
         return list;
     }
