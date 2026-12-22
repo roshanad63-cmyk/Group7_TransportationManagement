@@ -5,8 +5,12 @@
         <group>
             <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/ManageDriversandHelpers.java</file>
             <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/ManageStaff.java</file>
-            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/CompareVehiclesPanel.java</file>
-            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/VehiclesPanel.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/ManageStaffController.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/StaffValidator.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/StaffFormDialog.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/images/sg_logo.png.png</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/MainController.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/VehiclesController.java</file>
         </group>
     </open-files>
 </project-private>
