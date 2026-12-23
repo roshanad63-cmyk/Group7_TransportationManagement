@@ -133,7 +133,7 @@ public class ChangePassword extends javax.swing.JPanel {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ahhhhhhhhhhhhhhhh.jpg"))); // NOI18N
         jLabel1.setText("jLabel1");
-        add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-210, -140, 810, 860));
+        add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-210, -60, 810, 860));
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed

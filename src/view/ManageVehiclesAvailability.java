@@ -227,7 +227,7 @@ public class ManageVehiclesAvailability extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(112, 112, 112));
-        jLabel4.setText("Edit, Update or remove vehicle.");
+        jLabel4.setText("Only avaiaibility");
 
         UpComingTripDetails.setBackground(new java.awt.Color(255, 255, 255));
         UpComingTripDetails.setPreferredSize(new java.awt.Dimension(584, 420));
