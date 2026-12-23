@@ -9,8 +9,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Arrays;
 import javax.swing.JOptionPane;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
 public class MySqlConnection implements DatabaseConnection {
@@ -25,20 +23,17 @@ public class MySqlConnection implements DatabaseConnection {
         }
         Runnable prompt = () -> {
             if (password != null) return;
-            JTextField login = new JTextField(user, 20);
-            JPasswordField field = new JPasswordField(20);
+            var fields = new view.DatabasePrompt(PORT, user);
             var owner = KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow();
-            int ok = JOptionPane.showConfirmDialog(owner, new Object[]{
-                "MySQL on localhost:" + PORT + " / gati", "Username", login,
-                "Password (kept only for this session)", field},
+            int ok = JOptionPane.showConfirmDialog(owner, fields,
                 "Connect to Gati", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
             if (ok == JOptionPane.OK_OPTION) {
-                user = login.getText().strip();
-                char[] secret = field.getPassword();
+                user = fields.username();
+                char[] secret = fields.password();
                 password = new String(secret);
                 Arrays.fill(secret, '\0');
             }
-            field.setText("");
+            fields.clearPassword();
         };
         try {
             if (SwingUtilities.isEventDispatchThread()) prompt.run();

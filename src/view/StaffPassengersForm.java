@@ -34,7 +34,7 @@ public class StaffPassengersForm extends JPanel {
         for (var p : data.people()) model.addRow(new Object[]{p.seat(), p.name(),
                 data.phonesVisible() ? value(p.phone()) : "Hidden", p.code()});
         int n = data.people().size();
-        if (n == 0) form.messageScroll.setViewportView(new JLabel("No passengers have booked this trip.", 0));
+        if (n == 0) form.messageScroll.setViewportView(new PassengersEmptyPanel());
         form.table.getColumnModel().getColumn(0).setPreferredWidth(46);
         form.table.getColumnModel().getColumn(1).setPreferredWidth(156);
         form.table.getColumnModel().getColumn(2).setPreferredWidth(140);

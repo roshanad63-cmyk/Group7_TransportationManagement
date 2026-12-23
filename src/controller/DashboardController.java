@@ -111,18 +111,7 @@ public final class DashboardController {
         if (!(frame instanceof RootPaneContainer host)) return;
         var glass = new JPanel(new java.awt.GridBagLayout());
         glass.setBackground(new java.awt.Color(0xfff7f5));
-        var box = new JPanel(new java.awt.GridLayout(0, 1, 0, 16));
-        box.setOpaque(false);
-        var label = new JLabel(text, SwingConstants.CENTER);
-        label.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 18));
-        box.add(label);
-        if (retry) {
-            var button = new JButton("Try again");
-            button.setBackground(new java.awt.Color(0xff85a9));
-            button.addActionListener(e -> refresh());
-            box.add(button);
-        }
-        glass.add(box);
+        glass.add(new view.DashboardStatusPanel(text, retry ? this::refresh : null));
         host.setGlassPane(glass);
         glass.setVisible(true);
     }
