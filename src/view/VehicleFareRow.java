@@ -1,41 +1,44 @@
 package view;
 
 public class VehicleFareRow extends javax.swing.JPanel {
-    public VehicleFareRow() {
-        initComponents();
-    }
+    public VehicleFareRow() { initComponents(); }
 
-    javax.swing.JToggleButton bind(dao.RouteFareDao.Fare fare, boolean selected) {
-        String type=fare.type().replace("&","&amp;").replace("<","&lt;");
-        String summary=fare.total()+(fare.total()==1?" seat":" seats")+" · "+fare.left()+" left · "+RoutePopup.TIME.format(fare.time());
-        vehicle.setText("<html><table cellspacing='0' cellpadding='0'><tr><td width='206'>"
-            +"<b>"+type+"</b><br><font color='#555555' size='3'>"+summary+"</font>"
-            +"</td><td align='right' width='85'><b>"+(fare.available()?RoutePopup.money(fare.price()):"Unavailable")
-            +"</b></td></tr></table></html>");
-        vehicle.setBackground(java.awt.Color.WHITE);
-        vehicle.putClientProperty("FlatLaf.style","selectedBackground: #ffe4ea");
-        vehicle.setSelected(selected && fare.available());
-        vehicle.putClientProperty("fare",fare);
-        return vehicle;
+
+    RoutePopup.FareFields fields() {
+        return new RoutePopup.FareFields(vehicle, seats, price);
     }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
         setBackground(java.awt.Color.WHITE);
         vehicle = new javax.swing.JToggleButton();
+        vehicle.setBackground(new java.awt.Color(0xffffff));
         vehicle.setFont(new java.awt.Font("Segoe UI", 1, 14));
-        vehicle.setText("<html><b>Tourist Bus</b>　　　 Rs 1,000<br>40 seats · 12 left · 6:30 AM</html>");
-
+        vehicle.setText("Tourist Bus");
+        seats = new javax.swing.JLabel();
+        seats.setForeground(new java.awt.Color(0x6b6b6b));
+        seats.setFont(new java.awt.Font("Segoe UI", 0, 12));
+        seats.setText("40 seats · 12 left");
+        price = new javax.swing.JLabel();
+        price.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        price.setText("Rs 1,000");
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         setLayout(layout);
         layout.setHorizontalGroup(layout.createParallelGroup()
-            .addGroup(layout.createSequentialGroup().addComponent(vehicle,0,390,32767)));
-        layout.setVerticalGroup(layout.createSequentialGroup()
-            .addGroup(layout.createParallelGroup().addComponent(vehicle,52,52,52)));
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup()
+                .addGroup(layout.createSequentialGroup().addComponent(vehicle, 0, 150, 32767).addGap(8).addComponent(seats, 0, 164, 32767).addGap(8).addComponent(price, 0, 110, 32767))
+                )
+            ));
+        layout.setVerticalGroup(layout.createParallelGroup()
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup().addComponent(vehicle, 38, 38, 38).addComponent(seats, 38, 38, 38).addComponent(price, 38, 38, 38))
+            ));
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JToggleButton vehicle;
+    private javax.swing.JLabel seats;
+    private javax.swing.JLabel price;
     // End of variables declaration//GEN-END:variables
 }
-

@@ -7,7 +7,8 @@ public class RouteMessagePopup extends javax.swing.JPanel {
 
     static void showMessage(java.awt.Component parent,String text) {
         RouteMessagePopup panel=new RouteMessagePopup();
-        panel.message.setText("<html>"+text+"</html>");
+        panel.message.putClientProperty("html.disable",true);
+        panel.message.setText(text);
         panel.close.setBackground(RoutePopup.PINK);
         panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16,24,22,24));
         javax.swing.JDialog dialog=new javax.swing.JDialog(javax.swing.SwingUtilities.getWindowAncestor(parent),
@@ -18,6 +19,9 @@ public class RouteMessagePopup extends javax.swing.JPanel {
         dialog.getRootPane().setDefaultButton(panel.close);
         panel.registerKeyboardAction(e->dialog.dispose(),javax.swing.KeyStroke.getKeyStroke("ESCAPE"),
                 javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
+        panel.setPreferredSize(new java.awt.Dimension(
+                Math.max(panel.getPreferredSize().width, panel.message.getPreferredSize().width + 48),
+                panel.getPreferredSize().height));
         dialog.pack();
         dialog.setLocationRelativeTo(parent);
         dialog.setVisible(true);

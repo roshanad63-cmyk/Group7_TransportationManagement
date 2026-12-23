@@ -204,9 +204,16 @@ public final class RouteFeature {
                     var model=new DefaultTableModel(new String[]{"Route","Departure","Vehicle","Seats","Price","Details"},0) {
                         public boolean isCellEditable(int row,int col) { return false; }
                     };
-                    results.stream().skip(1).forEach(t->model.addRow(t.departure==null?new Object[]{name(t),"Inactive","—","—","—","<html><u>Details</u></html>"}:new Object[]{name(t),RoutePopup.TIME.format(t.departure),t.vehicleType,
-                        t.seatsLeft+" left",RoutePopup.money(t.fare),"<html><u>Details</u></html>"}));
+                    results.stream().skip(1).forEach(t->model.addRow(t.departure==null?new Object[]{name(t),"Inactive","—","—","—","Details"}:new Object[]{name(t),RoutePopup.TIME.format(t.departure),t.vehicleType,
+                        t.seatsLeft+" left",RoutePopup.money(t.fare),"Details"}));
                     p.getResultsTable().setModel(model);
+                    var link=new javax.swing.table.DefaultTableCellRenderer();
+                    p.getResultsTable().getColumnModel().getColumn(5).setCellRenderer((table,value,selected,focus,row,col)->{
+                        var cell=link.getTableCellRendererComponent(table,value,selected,focus,row,col);
+                        cell.setFont(table.getFont().deriveFont(java.util.Map.of(
+                                java.awt.font.TextAttribute.UNDERLINE,java.awt.font.TextAttribute.UNDERLINE_ON)));
+                        return cell;
+                    });
                     p.getMoreLabel().setText("More trips ("+model.getRowCount()+")");
                 }
             }.execute();

@@ -2,36 +2,57 @@ package view;
 
 public class VehicleFullPopup extends javax.swing.JPanel {
     public VehicleFullPopup() { initComponents(); }
-    public RoutePopup.Controls controls() { return new RoutePopup.Controls(this,title,subtitle,preview,close,action); }
+
+    RoutePopup.Controls controls() {
+        return new RoutePopup.Controls(this, title, subtitle, close, action,
+                null, null, null);
+    }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
         setBackground(java.awt.Color.WHITE);
-        title = new javax.swing.JLabel("Sedan Car is full");
+        title = new javax.swing.JLabel();
         title.setFont(new java.awt.Font("Segoe UI", 1, 21));
-        subtitle = new javax.swing.JLabel("No seats are left on this trip. Try another vehicle or time.");
+        title.setText("Sedan Car is full");
+        subtitle = new javax.swing.JLabel();
+        subtitle.setForeground(new java.awt.Color(0x6b6b6b));
         subtitle.setFont(new java.awt.Font("Segoe UI", 0, 13));
-        preview = new javax.swing.JLabel("");
-        preview.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        close = new javax.swing.JButton("Close");
+        subtitle.setText("No seats are left on this trip. Try another vehicle or time.");
+        close = new javax.swing.JButton();
+        close.setBackground(new java.awt.Color(0xffffff));
         close.setFont(new java.awt.Font("Segoe UI", 1, 14));
-        close.setBackground(java.awt.Color.WHITE);
-        action = new javax.swing.JButton("Choose another");
+        close.setText("Close");
+        action = new javax.swing.JButton();
+        action.setBackground(new java.awt.Color(0xff8aaa));
         action.setFont(new java.awt.Font("Segoe UI", 1, 14));
-        action.setBackground(new java.awt.Color(255,133,168));
-        javax.swing.GroupLayout g = new javax.swing.GroupLayout(this);
-        setLayout(g);
-        g.setHorizontalGroup(g.createSequentialGroup().addGap(26).addGroup(g.createParallelGroup()
-            .addComponent(title,0,398,32767).addComponent(subtitle,0,398,32767).addComponent(preview,0,398,32767)
-            .addGroup(g.createSequentialGroup().addComponent(close,0,130,32767).addGap(10).addComponent(action,0,258,32767))).addGap(26));
-        g.setVerticalGroup(g.createSequentialGroup().addGap(22).addComponent(title,30,30,30).addComponent(subtitle,24,24,24)
-            .addGap(10).addComponent(preview,0,4,32767).addGap(12).addGroup(g.createParallelGroup().addComponent(close,40,40,40).addComponent(action,40,40,40)).addGap(24));
+        action.setText("Choose another");
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup()
+            .addGroup(layout.createSequentialGroup()
+                .addGap(24)
+                .addGroup(layout.createParallelGroup()
+                .addGroup(layout.createSequentialGroup().addComponent(title, 0, 398, 32767))
+                .addGroup(layout.createSequentialGroup().addComponent(subtitle, 0, 398, 32767))
+                .addGroup(layout.createSequentialGroup().addComponent(close, 0, 130, 32767).addGap(8).addComponent(action, 0, 260, 32767))
+                )
+                .addGap(24)
+            ));
+        layout.setVerticalGroup(layout.createParallelGroup()
+            .addGroup(layout.createSequentialGroup()
+                .addGap(24)
+                .addGroup(layout.createParallelGroup().addComponent(title, 31, 31, 31))
+                .addGroup(layout.createParallelGroup().addComponent(subtitle, 23, 23, 23))
+                .addGap(14)
+                .addGap(10)
+                .addGroup(layout.createParallelGroup().addComponent(close, 40, 40, 40).addComponent(action, 40, 40, 40))
+                .addGap(24)
+            ));
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel title;
     private javax.swing.JLabel subtitle;
-    private javax.swing.JLabel preview;
     private javax.swing.JButton close;
     private javax.swing.JButton action;
     // End of variables declaration//GEN-END:variables

@@ -12,7 +12,50 @@ import javax.swing.*;
 
 public final class RoutePopup {
     public enum Page { DETAILS, STOPS, MAP, FULL }
-    public record Controls(JPanel panel,JLabel title,JLabel subtitle,JLabel preview,JButton close,JButton action) {}
+    record Controls(JPanel panel, JLabel title, JLabel subtitle, JButton close, JButton action,
+                    DetailFields details, StopList stops, RouteDrawing drawing) {}
+    record DetailFields(JLabel distance, JLabel duration, JLabel departure, JLabel fare,
+                        JButton stops, JButton map, JPanel extra, java.util.List<FareFields> rows) {}
+    record FareFields(JToggleButton vehicle, JLabel seats, JLabel price) {
+        void hide() {
+            vehicle.setVisible(false);
+            seats.setVisible(false);
+            price.setVisible(false);
+        }
+
+        void display(Fare fare, boolean selected) {
+            vehicle.putClientProperty("html.disable",true);
+            vehicle.setText(fare.type());
+            vehicle.setSelected(selected && fare.available());
+            vehicle.putClientProperty("fare",fare);
+            vehicle.putClientProperty("FlatLaf.style","selectedBackground: #ffe3ea");
+            seats.setText(fare.total()+" seats · "+fare.left()+" left · "+TIME.format(fare.time()));
+            seats.setToolTipText(seats.getText());
+            price.setText(fare.available()?money(fare.price()):"Unavailable");
+            MouseAdapter click=new MouseAdapter() {
+                public void mouseClicked(MouseEvent e) { vehicle.doClick(); }
+            };
+            seats.addMouseListener(click);
+            price.addMouseListener(click);
+        }
+    }
+    record StopList(JPanel extra, java.util.List<StopFields> rows) {}
+    record StopFields(JLabel time, JLabel marker, JLabel station, JLabel line, JLabel note) {
+        void hide() {
+            for(JLabel field:new JLabel[]{time,marker,station,line,note}) field.setVisible(false);
+        }
+        void display(Stop stop, Fare fare, int index, int count) {
+            time.setText(fare==null?"+"+stop.minutes()+" min":TIME.format(fare.time().plusMinutes(stop.minutes())));
+            String label=index==0?"Boarding point":index==count-1?"Final stop":"";
+            marker.setText(label.isEmpty()?"○":"●");
+            if(index==count-1) line.setText("");
+            station.putClientProperty("html.disable",true);
+            note.putClientProperty("html.disable",true);
+            station.setText(stop.name());
+            note.setText(label+(!label.isEmpty() && !stop.note().isBlank()?" · ":"")+stop.note());
+            note.setToolTipText(note.getText());
+        }
+    }
     static final Color PINK=new Color(255,133,168), PALE=new Color(255,228,234);
     static final DateTimeFormatter TIME=DateTimeFormatter.ofPattern("h:mm a",Locale.ENGLISH);
     private final int route,preferred;
@@ -23,7 +66,8 @@ public final class RoutePopup {
     private final Page page;
     private final Controls ui;
     private final JDialog dialog;
-    private final JPanel content=new JPanel(new BorderLayout());
+    private final JPanel shade;
+    private JComponent visible;
     private Fare chosen;
 
     public RoutePopup(Component owner,int route,LocalDate date,int trip,boolean featured,Page page,Runnable login,IntConsumer select) {
@@ -44,17 +88,17 @@ public final class RoutePopup {
         dialog=new JDialog(window,Dialog.ModalityType.APPLICATION_MODAL);
         dialog.setUndecorated(true);
         dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        JPanel shade=new JPanel(new GridBagLayout()) {
+        shade=new JPanel(new GridBagLayout()) {
             protected void paintComponent(Graphics g) {
                 g.setColor(new Color(0,0,0,98));
                 g.fillRect(0,0,getWidth(),getHeight());
             }
         };
         shade.setOpaque(false);
-        shade.add(ui.panel());
+
         shade.addMouseListener(new MouseAdapter() {
             public void mousePressed(MouseEvent e) {
-                if(!ui.panel().getBounds().contains(e.getPoint())) dialog.dispose();
+                if(visible!=null && !visible.getBounds().contains(e.getPoint())) dialog.dispose();
             }
         });
         dialog.setContentPane(shade);
@@ -63,11 +107,35 @@ public final class RoutePopup {
         else shade.setBackground(Color.LIGHT_GRAY);
         dialog.setBounds(window.getBounds());
         ui.close().addActionListener(e->dialog.dispose());
-        ui.panel().registerKeyboardAction(e->dialog.dispose(),KeyStroke.getKeyStroke("ESCAPE"),JComponent.WHEN_IN_FOCUSED_WINDOW);
-        ui.subtitle().setForeground(Color.DARK_GRAY);
-        ui.title().setForeground(Color.BLACK);
-        content.setOpaque(false);
-        ((GroupLayout)ui.panel().getLayout()).replace(ui.preview(),content);
+        dialog.getRootPane().registerKeyboardAction(e->dialog.dispose(),KeyStroke.getKeyStroke("ESCAPE"),JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ui.title().putClientProperty("html.disable",true);
+        ui.subtitle().putClientProperty("html.disable",true);
+    }
+
+    private void present(JComponent panel) {
+        shade.removeAll();
+        visible=panel;
+        // Recalculate GroupLayout after binding more rows than the design sample.
+        panel.invalidate();
+        Dimension size=panel.getPreferredSize();
+        int height=Math.max(160,dialog.getHeight()-36);
+        int width=Math.max(220,dialog.getWidth()-36);
+        if(size.height>height || size.width>width) {
+            JScrollPane scroll=new JScrollPane(panel);
+            scroll.setBorder(null);
+            scroll.getVerticalScrollBar().setUnitIncrement(24);
+            scroll.setPreferredSize(new Dimension(Math.min(width,size.width+22),Math.min(height,size.height+22)));
+            visible=scroll;
+        }
+        shade.add(visible);
+        shade.revalidate();
+        shade.repaint();
+    }
+
+    private void showState(String message,Runnable retry) {
+        RouteStatePanel state=new RouteStatePanel(message,retry,dialog::dispose);
+        state.setBorder(BorderFactory.createEmptyBorder(20,24,20,24));
+        present(state);
     }
 
     public void show() {
@@ -75,13 +143,7 @@ public final class RoutePopup {
         dialog.setVisible(true);
     }
     private void load() {
-        ui.title().setText("Loading…");
-        ui.subtitle().setText("Checking route and fare details");
-        if(ui.action()!=null) ui.action().setVisible(false);
-        if(page==Page.FULL) ui.panel().setPreferredSize(null);
-        content.removeAll();
-        content.revalidate();
-        content.repaint();
+        showState("Loading…",null);
         new SwingWorker<Details,Void>() {
             protected Details doInBackground() throws Exception { return RouteFareDao.load(route,date,featured); }
             protected void done() {
@@ -91,14 +153,11 @@ public final class RoutePopup {
                     if(d.role()!=RouteFareDao.access()) { dialog.dispose(); return; }
                     render(d);
                 } catch(Exception ex) {
-                    ui.title().setText("Couldn’t load route");
-                    ui.subtitle().setText(ex.getCause() instanceof java.util.NoSuchElementException?
-                        "Route not found.":"Check the date and connection, then try again.");
-                    content.removeAll();
-                    content.add(new RouteStatePanel("Route information unavailable.",RoutePopup.this::load));
-                    if(page==Page.FULL) ui.panel().setPreferredSize(new Dimension(460,230));
-                    ui.panel().revalidate();
-                    ui.panel().repaint();
+                    if(ex.getCause() instanceof java.util.NoSuchElementException) showState("Route not found",null);
+                    else {
+                        System.getLogger("routes").log(System.Logger.Level.ERROR,"Route load failed",ex);
+                        showState("Couldn't load route details",RoutePopup.this::load);
+                    }
                 }
             }
         }.execute();
@@ -127,24 +186,30 @@ public final class RoutePopup {
             case MAP -> {
                 ui.title().setText("Route map");
                 ui.subtitle().setText(d.name()+"   ·   "+d.stops().size()+" stops");
-                content.add(d.mapped()?new RouteDrawing(d,true,null):new RouteStatePanel("No map coordinates available.",null));
+                if(!d.mapped()) { showState("Map not available",null); return; }
+                ui.drawing().display(d.stops());
             }
             case STOPS -> {
                 ui.title().setText("Stops");
-                if(d.stops().isEmpty()) content.add(new RouteStatePanel("No stops available.",null));
-                else scroll(new RouteDrawing(d,false,chosen));
+                if(d.stops().isEmpty()) { showState("No stops available.",null); return; }
+                StopList list=ui.stops();
+                int count=d.stops().size();
+                for(int i=0;i<Math.max(count,list.rows().size());i++) {
+                    StopFields fields;
+                    if(i<list.rows().size()) fields=list.rows().get(i);
+                    else {
+                        RouteStopRow extra=new RouteStopRow();
+                        list.extra().add(extra);
+                        fields=extra.fields();
+                    }
+                    if(i<count) fields.display(d.stops().get(i),chosen,i,count);
+                    else fields.hide();
+                }
             }
             case DETAILS -> details(d);
         }
-        ui.panel().revalidate();
-        ui.panel().repaint();
-    }
-    private void scroll(Component component) {
-        JScrollPane pane=new JScrollPane(component);
-        pane.setBorder(null);
-        pane.getViewport().setBackground(Color.WHITE);
-        pane.getVerticalScrollBar().setUnitIncrement(20);
-        content.add(pane);
+        present(ui.panel());
+        ui.close().requestFocusInWindow();
     }
     private void details(Details d) {
         ui.title().setText(d.name());
@@ -152,17 +217,25 @@ public final class RoutePopup {
             chosen=d.fares().stream().filter(Fare::available).findFirst().orElse(chosen);
         ui.subtitle().setText(d.role().management()?(d.active()?"Active":"Inactive")+" route   ·   "+d.upcoming()+" upcoming trips":
             (d.recommended()?"Recommended"+(d.stops().size()>2?"   ·   ":""):"")+String.join(" · ",d.stops().stream().skip(1).limit(Math.max(0,d.stops().size()-2)).map(Stop::name).toList()));
-        RouteStatsPanel stats=new RouteStatsPanel();
-        stats.display(d,chosen);
-        content.add(stats,BorderLayout.NORTH);
-        JPanel rows=new JPanel(new GridLayout(0,1,0,6));
-        rows.setBackground(Color.WHITE);
+        DetailFields fields=ui.details();
+        fields.distance().setText(d.km()+" km");
+        fields.duration().setText(d.minutes()/60+"h "+d.minutes()%60+"m");
+        fields.departure().setText(chosen==null?"—":TIME.format(chosen.time()));
+        fields.fare().setText(d.lowest().isPresent()?money(d.lowest().getAsInt()):"—");
         ButtonGroup group=new ButtonGroup();
-        for(Fare f:d.fares()) {
-            VehicleFareRow fareRow=new VehicleFareRow();
-            JToggleButton row=fareRow.bind(f,f==chosen);
+        for(int i=0;i<Math.max(fields.rows().size(),d.fares().size());i++) {
+            FareFields fareRow;
+            if(i<fields.rows().size()) fareRow=fields.rows().get(i);
+            else {
+                VehicleFareRow extra=new VehicleFareRow();
+                fields.extra().add(extra);
+                fareRow=extra.fields();
+            }
+            if(i>=d.fares().size()) { fareRow.hide(); continue; }
+            Fare f=d.fares().get(i);
+            fareRow.display(f,f==chosen);
+            JToggleButton row=fareRow.vehicle();
             group.add(row);
-            rows.add(fareRow);
             row.addActionListener(e->{
                 if(!f.available()) {
                     group.clearSelection();
@@ -174,21 +247,16 @@ public final class RoutePopup {
                     return;
                 }
                 chosen=f;
-                stats.select(f);
-                ui.action().setEnabled(true);
+                fields.departure().setText(TIME.format(f.time()));
+                if(ui.action()!=null) ui.action().setEnabled(true);
             });
         }
-        if(d.fares().isEmpty()) rows.add(new RouteStatePanel("No departures on this date.",null));
-        JPanel wrap=new JPanel(new BorderLayout());
-        wrap.setBackground(Color.WHITE);
-        wrap.add(rows,BorderLayout.NORTH);
-        scroll(wrap);
-        RouteLinksPanel links=new RouteLinksPanel();
-        Runnable showStops=()->child(Page.STOPS,chosen==null?0:chosen.trip());
-        links.bind(Math.max(0,d.stops().size()-2),showStops,()->child(Page.MAP,0));
-        content.add(links,BorderLayout.SOUTH);
-        if(d.role().management()) action("View stops",showStops);
-        else {
+        if(d.fares().isEmpty()) fields.extra().add(new RouteStatePanel("No departures on this date.",null,null));
+        int count=Math.max(0,d.stops().size()-2);
+        fields.stops().setText(count+(count==1?" stop":" stops"));
+        fields.stops().addActionListener(e->child(Page.STOPS,chosen==null?0:chosen.trip()));
+        fields.map().addActionListener(e->child(Page.MAP,0));
+        if(!d.role().management()) {
             action(d.role()==Access.VISITOR?"Log in to book":"Select seats",()->{
                 if(d.role()!=RouteFareDao.access()) { dialog.dispose(); return; }
                 if(d.role()==Access.VISITOR) { dialog.dispose(); login.run(); }
