@@ -17,51 +17,6 @@ public class ManageDriversandHelpers extends javax.swing.JFrame {
      */
     public ManageDriversandHelpers() {
         initComponents();
-        // Makes the page work (database, search, filters, add/edit/delete, sidebar).
-        new controller.ManageDriversHelpersController(this);
-    }
-
-    // ---- Used by ManageDriversHelpersController (kept outside the generated code) ----
-
-    public javax.swing.JTable getTable() { return jTable1; }
-    public javax.swing.JTextField getSearchField() { return jTextField1; }
-    public javax.swing.JComboBox<String> getRoleCombo() { return jComboBox1; }
-    public javax.swing.JComboBox<String> getAvailabilityCombo() { return jComboBox2; }
-    public javax.swing.JLabel getSummaryLabel() { return jLabel31; }
-    public javax.swing.JComponent[] getAddButton() { return new javax.swing.JComponent[]{jPanel3, jLabel16}; }
-    public javax.swing.JLabel getNotificationLabel() { return jLabel36; }
-
-    /** The icon and text of one sidebar entry. */
-    public javax.swing.JComponent[] getSidebarItem(String name) {
-        switch (name) {
-            case "Dashboard":         return new javax.swing.JComponent[]{jLabel27, jLabel4};
-            case "Vehicles":          return new javax.swing.JComponent[]{jLabel17, jLabel5};
-            case "Users":             return new javax.swing.JComponent[]{jLabel19, jLabel6};
-            case "Staff":             return new javax.swing.JComponent[]{jPanel12, jLabel29, jLabel21, jLabel18};
-            case "Drivers & Helpers": return new javax.swing.JComponent[]{jLabel22, jLabel8};
-            case "Routes & Fares":    return new javax.swing.JComponent[]{jLabel7, jLabel9};
-            case "Trips":             return new javax.swing.JComponent[]{jLabel23, jLabel10};
-            case "Reports":           return new javax.swing.JComponent[]{jLabel24, jLabel11};
-            case "Manage Profile":    return new javax.swing.JComponent[]{jLabel25, jLabel12};
-            case "Settings":          return new javax.swing.JComponent[]{jLabel40, jLabel13};
-            case "Logout":            return new javax.swing.JComponent[]{jLabel42, jLabel14};
-            default:                  return new javax.swing.JComponent[0];
-        }
-    }
-
-    /** Puts Edit and Delete buttons on the same line as the "Showing ..." label, under the table. */
-    public void addRowButtons(javax.swing.JButton edit, javax.swing.JButton delete) {
-        javax.swing.JPanel row = new javax.swing.JPanel(new java.awt.BorderLayout());
-        javax.swing.JPanel buttons = new javax.swing.JPanel(
-                new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
-        row.setOpaque(false);
-        buttons.setOpaque(false);
-        buttons.add(edit);
-        buttons.add(delete);
-        ((javax.swing.GroupLayout) jPanel2.getLayout()).replace(jLabel31, row);
-        row.add(jLabel31, java.awt.BorderLayout.CENTER);
-        row.add(buttons, java.awt.BorderLayout.EAST);
-        row.setPreferredSize(new java.awt.Dimension(898, 30));
     }
 
     /**
@@ -253,7 +208,7 @@ public class ManageDriversandHelpers extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel2.setText("Drivers and Helpers");
 
-        jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/sg_logo.png.png"))); // NOI18N
+        jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/sg logo.png.png"))); // NOI18N
 
         jLabel32.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel32.setText("Sita Gurung");
