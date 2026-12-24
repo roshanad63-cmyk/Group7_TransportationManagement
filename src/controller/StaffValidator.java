@@ -87,6 +87,21 @@ public final class StaffValidator {
         return null;
     }
 
+    public static String validateAddress(String address) {
+        if (address == null || address.isBlank()) {
+            return "Address is required.";
+        }
+        return address.trim().length() > 255 ? "Address must be at most 255 characters." : null;
+    }
+
+    public static String validateLicence(String licence) {
+        if (licence == null || licence.isBlank()) {
+            return "Licence number is required for drivers.";
+        }
+        return licence.trim().matches("[A-Za-z0-9 /-]{4,30}") ? null
+                : "Licence number must be 4 to 30 letters, numbers, spaces, / or -.";
+    }
+
     /** Removes spaces and dashes so "98-12 345 678" is stored as "9812345678". */
     public static String cleanPhone(String phone) {
         return phone == null ? "" : phone.trim().replaceAll("[\\s\\-()]", "");

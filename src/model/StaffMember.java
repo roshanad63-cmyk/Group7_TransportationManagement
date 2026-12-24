@@ -15,6 +15,12 @@ public class StaffMember {
     private String status = ACTIVE;
     private LocalDate joined;
 
+    // Used only for drivers and helpers.
+    private String role;
+    private String address = "";
+    private String licenceNumber = "";
+    private String availability = "AVAILABLE";
+
     public StaffMember() {
     }
 
@@ -42,6 +48,18 @@ public class StaffMember {
 
     public LocalDate getJoined() { return joined; }
     public void setJoined(LocalDate joined) { this.joined = joined; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public String getLicenceNumber() { return licenceNumber; }
+    public void setLicenceNumber(String licenceNumber) { this.licenceNumber = licenceNumber; }
+
+    public String getAvailability() { return availability; }
+    public void setAvailability(String availability) { this.availability = availability; }
 
     /** "ACTIVE" -> "Active" (what the table and the dropdown show). */
     public String getStatusLabel() {

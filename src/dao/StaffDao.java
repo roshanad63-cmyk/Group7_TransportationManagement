@@ -181,6 +181,135 @@ public class StaffDao {
         }
     }
 
+    // ------------------------------------------------ Drivers and helpers
+
+    private static final String CREW = "role IN ('DRIVER','HELPER')";
+
+    /**
+     * Drivers and helpers matching the search text and filters. A blank keyword
+     * or a null role / availability means "no filter". The availability filter
+     * is AVAILABLE, UNAVAILABLE or INACTIVE (an inactive account).
+     */
+    public List<StaffMember> searchCrew(String keyword, String role, String availability) throws SQLException {
+        StringBuilder sql = new StringBuilder("SELECT id, full_name, email, phone, role, status, address, "
+                + "licence_number, availability, created_at FROM users WHERE " + CREW);
+        List<String> params = new ArrayList<>();
+        if (keyword != null && !keyword.isBlank()) {
+            String like = "%" + escapeLike(keyword.trim()) + "%";
+            String[] columns = {"full_name", "email", "phone", "licence_number", "address"};
+            sql.append(" AND (");
+            for (int i = 0; i < columns.length; i++) {
+                sql.append(i == 0 ? "" : " OR ").append(columns[i])
+                   .append(" LIKE ? ESCAPE '").append(LIKE_ESCAPE).append("'");
+                params.add(like);
+            }
+            sql.append(")");
+        }
+        if (role != null) {
+            sql.append(" AND role = ?");
+            params.add(role);
+        }
+        if (StaffMember.INACTIVE.equals(availability)) {
+            sql.append(" AND status = 'INACTIVE'");
+        } else if (availability != null) {
+            sql.append(" AND status = 'ACTIVE' AND availability = ?");
+            params.add(availability);
+        }
+        sql.append(" ORDER BY full_name, id");
+
+        List<StaffMember> list = new ArrayList<>();
+        Connection conn = open();
+        try (PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                ps.setString(i + 1, params.get(i));
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    StaffMember m = new StaffMember(rs.getString("full_name"), rs.getString("email"),
+                            rs.getString("phone"), rs.getString("status"));
+                    m.setId(rs.getInt("id"));
+                    m.setRole(rs.getString("role"));
+                    m.setAddress(rs.getString("address"));
+                    m.setLicenceNumber(rs.getString("licence_number"));
+                    m.setAvailability(rs.getString("availability"));
+                    Timestamp created = rs.getTimestamp("created_at");
+                    m.setJoined(created == null ? null : created.toLocalDateTime().toLocalDate());
+                    list.add(m);
+                }
+            }
+        } finally {
+            mysql.closeConnection(conn);
+        }
+        return list;
+    }
+
+    public int countCrew() throws SQLException {
+        Connection conn = open();
+        try (PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM users WHERE " + CREW);
+                ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getInt(1) : 0;
+        } finally {
+            mysql.closeConnection(conn);
+        }
+    }
+
+    public int insertCrew(StaffMember m, String plainPassword) throws SQLException {
+        String sql = "INSERT INTO users (full_name, email, phone, role, status, address, licence_number, "
+                + "availability, password_hash, email_verified) VALUES (?,?,?,?,?,?,?,?,?,1)";
+        Connection conn = open();
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            setCrewValues(ps, m);
+            ps.setString(9, hashPassword(plainPassword));
+            ps.executeUpdate();
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                return keys.next() ? keys.getInt(1) : 0;
+            }
+        } finally {
+            mysql.closeConnection(conn);
+        }
+    }
+
+    /** Returns false if this driver or helper no longer exists. */
+    public boolean updateCrew(StaffMember m) throws SQLException {
+        String sql = "UPDATE users SET full_name = ?, email = ?, phone = ?, role = ?, status = ?, address = ?, "
+                + "licence_number = ?, availability = ? WHERE id = ? AND " + CREW;
+        Connection conn = open();
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            setCrewValues(ps, m);
+            ps.setInt(9, m.getId());
+            return ps.executeUpdate() > 0;
+        } finally {
+            mysql.closeConnection(conn);
+        }
+    }
+
+    public boolean deleteCrew(int id) throws SQLException {
+        return changeCrew("DELETE FROM users WHERE id = ? AND " + CREW, id);
+    }
+
+    public boolean deactivateCrew(int id) throws SQLException {
+        return changeCrew("UPDATE users SET status = 'INACTIVE' WHERE id = ? AND " + CREW, id);
+    }
+
+    private boolean changeCrew(String sql, int id) throws SQLException {
+        Connection conn = open();
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        } finally {
+            mysql.closeConnection(conn);
+        }
+    }
+
+    /** Fills parameters 1 to 8, shared by insertCrew and updateCrew. */
+    private static void setCrewValues(PreparedStatement ps, StaffMember m) throws SQLException {
+        String[] values = {m.getFullName(), m.getEmail(), m.getPhone(), m.getRole(), m.getStatus(),
+            m.getAddress(), "DRIVER".equals(m.getRole()) ? m.getLicenceNumber() : null, m.getAvailability()};
+        for (int i = 0; i < values.length; i++) {
+            ps.setString(i + 1, values[i]);
+        }
+    }
+
     /** MySQL error 1062: a UNIQUE key (the email) was violated. */
     public static boolean isDuplicate(SQLException e) {
         return e.getErrorCode() == 1062;

@@ -17,6 +17,32 @@ public class ManageTripAssignment extends javax.swing.JFrame {
      */
     public ManageTripAssignment() {
         initComponents();
+        new controller.TripAssignmentController(this);
+    }
+
+    public javax.swing.JTable getTable() { return jTable1; }
+    public javax.swing.JTextField getSearchField() { return jTextField1; }
+    public javax.swing.JComboBox<String> getRouteCombo() { return jComboBox1; }
+    public javax.swing.JComboBox<String> getStatusCombo() { return jComboBox2; }
+    public javax.swing.JLabel getSummaryLabel() { return jLabel31; }
+    public javax.swing.JComponent[] getAddCrewButton() { return new javax.swing.JComponent[]{jPanel3, jLabel16}; }
+    public javax.swing.JLabel getNotificationLabel() { return jLabel36; }
+
+    /** The label(s) and icon that make up one sidebar entry. */
+    public javax.swing.JComponent[] getSidebarItem(String name) {
+        return switch (name) {
+            case "Dashboard" -> new javax.swing.JComponent[]{jLabel4, jLabel27};
+            case "Bookings" -> new javax.swing.JComponent[]{jLabel7, jLabel39};
+            case "Trip Assignment" -> new javax.swing.JComponent[]{jPanel14, jLabel28, jLabel20};
+            case "Vehicle Availability" -> new javax.swing.JComponent[]{jLabel5, jLabel17};
+            case "Drivers & Helpers" -> new javax.swing.JComponent[]{jLabel8, jLabel22};
+            case "Users" -> new javax.swing.JComponent[]{jLabel6, jLabel19};
+            case "Reports" -> new javax.swing.JComponent[]{jLabel11, jLabel24};
+            case "Manage Profile" -> new javax.swing.JComponent[]{jLabel9, jLabel25};
+            case "Settings" -> new javax.swing.JComponent[]{jLabel13, jLabel40};
+            case "Logout" -> new javax.swing.JComponent[]{jLabel14, jLabel42};
+            default -> new javax.swing.JComponent[0];
+        };
     }
 
     /**
@@ -128,7 +154,7 @@ public class ManageTripAssignment extends javax.swing.JFrame {
         jLabel28.setText("  Trip Assignment");
         jLabel28.setPreferredSize(new java.awt.Dimension(31, 14));
 
-        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/tripicon.png (2).png"))); // NOI18N
+        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/tripicon.png.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
         jPanel14.setLayout(jPanel14Layout);
@@ -193,7 +219,7 @@ public class ManageTripAssignment extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel2.setText("Trip Assignment");
 
-        jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/sg logo.png.png"))); // NOI18N
+        jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/sg_logo.png.png"))); // NOI18N
 
         jLabel32.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel32.setText("Sita Gurung");

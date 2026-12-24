@@ -3,14 +3,31 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/ManageDriversandHelpers.java</file>
-            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/ManageStaff.java</file>
-            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/ManageStaffController.java</file>
-            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/StaffValidator.java</file>
-            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/StaffFormDialog.java</file>
             <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/images/sg_logo.png.png</file>
             <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/MainController.java</file>
             <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/VehiclesController.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/VehicleAssignment.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/database/MySqlConnection.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/dao/VehicleDao.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/database/DatabaseConnection.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/CompareController.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/CompareVehiclesPanel.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/VehiclesPanel.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/ManageDriversandHelpers.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/ManageDriverAssignment.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/ManageStaffController.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/ManageDriversHelpersController.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/dao/StaffDao.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/model/StaffMember.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/ManageStaff.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/StaffFormDialog.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/ManageTripAssignment.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/CrewFormDialog.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/StaffValidator.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/controller/TripAssignmentController.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/dao/TripAssignmentDao.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/model/TripAssignment.java</file>
+            <file>file:/C:/Users/Lenovo/OneDrive/Documents/NetBeansProjects/Group7_TransportationManagement/Group7_TransportationManagement/src/view/TripAssignmentDialog.java</file>
         </group>
     </open-files>
 </project-private>
