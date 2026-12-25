@@ -17,6 +17,39 @@ public class VehicleAssignment extends javax.swing.JFrame {
      */
     public VehicleAssignment() {
         initComponents();
+        new controller.VehicleAssignmentController(this);
+    }
+
+    // ---- Accessors used by VehicleAssignmentController (outside the generated code) ----
+    public javax.swing.JTable getTable() { return jTable1; }
+    public javax.swing.JTextField getSearchField() { return jTextField1; }
+    public javax.swing.JComboBox<String> getTypeCombo() { return jComboBox1; }
+    public javax.swing.JComboBox<String> getStatusCombo() { return jComboBox2; }
+    public javax.swing.JLabel getSummaryLabel() { return jLabel31; }
+    public javax.swing.JLabel getAvailableLabel() { return jLabel18; }
+    public javax.swing.JLabel getUnavailableLabel() { return jLabel16; }
+    public javax.swing.JLabel getNotificationLabel() { return jLabel36; }
+
+    /** Places a button in the empty strip below the table. */
+    public void addActionButton(javax.swing.JButton button, int x) {
+        jPanel2.add(button, new org.netbeans.lib.awtextra.AbsoluteConstraints(x, 645, 90, 30));
+    }
+
+    /** The parts that make up one sidebar entry. */
+    public javax.swing.JComponent[] getSidebarItem(String name) {
+        return switch (name) {
+            case "Dashboard" -> new javax.swing.JComponent[]{jLabel4, jLabel27};
+            case "Bookings" -> new javax.swing.JComponent[]{jLabel7, jLabel39};
+            case "Trip Assignment" -> new javax.swing.JComponent[]{jPanel14, jLabel28};
+            case "Vehicle Availability" -> new javax.swing.JComponent[]{jPanel16, jLabel33, jLabel21};
+            case "Driver Availability" -> new javax.swing.JComponent[]{jPanel15, jLabel29, jLabel23};
+            case "Users" -> new javax.swing.JComponent[]{jLabel6, jLabel19};
+            case "Reports" -> new javax.swing.JComponent[]{jLabel11, jLabel24};
+            case "Manage Profile" -> new javax.swing.JComponent[]{jLabel9, jLabel25};
+            case "Settings" -> new javax.swing.JComponent[]{jLabel13, jLabel40};
+            case "Logout" -> new javax.swing.JComponent[]{jLabel14, jLabel42};
+            default -> new javax.swing.JComponent[0];
+        };
     }
 
     /**
