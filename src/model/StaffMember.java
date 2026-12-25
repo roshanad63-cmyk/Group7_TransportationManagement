@@ -54,4 +54,21 @@ public class StaffMember {
         }
         return status.substring(0, 1).toUpperCase() + status.substring(1).toLowerCase();
     }
+    
+    private String address = "";
+    private String role = "DRIVER";
+    private String licenceNumber = "";
+    private String availability = "AVAILABLE";
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    public String getLicenceNumber() { return licenceNumber; }
+    public void setLicenceNumber(String licenceNumber) { this.licenceNumber = licenceNumber; }
+
+    public String getAvailability() { return availability; }
+    public void setAvailability(String availability) { this.availability = availability; }
 }
