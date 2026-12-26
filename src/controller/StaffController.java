@@ -21,7 +21,7 @@ import view.SettingsPanel;
 import view.StaffDashboardPanel;
 import view.StaffFrame;
 import view.TripAssignmentPanel;
-import view.UsersViewPanel;
+import view.UsersViewPanel1;
 import view.VehicleAvailabilityPanel;
 
 /** Controls the staff window: sidebar navigation and which page is shown. */
@@ -36,7 +36,7 @@ public class StaffController {
     private final AssignTripPanel assignForm = new AssignTripPanel();
     private final VehicleAvailabilityPanel vehiclesPanel = new VehicleAvailabilityPanel();
     private final DriverAvailabilityPanel driversPanel = new DriverAvailabilityPanel();
-    private final UsersViewPanel usersPanel = new UsersViewPanel();
+    private final UsersViewPanel1 usersPanel = new UsersViewPanel1();
     private final ReportsPanel reportsPanel = new ReportsPanel();
     private final NotificationsPanel notificationsPanel = new NotificationsPanel();
     private final ManageProfilePanel profilePanel = new ManageProfilePanel();
