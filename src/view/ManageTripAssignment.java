@@ -17,32 +17,6 @@ public class ManageTripAssignment extends javax.swing.JFrame {
      */
     public ManageTripAssignment() {
         initComponents();
-        new controller.TripAssignmentController(this);
-    }
-
-    public javax.swing.JTable getTable() { return jTable1; }
-    public javax.swing.JTextField getSearchField() { return jTextField1; }
-    public javax.swing.JComboBox<String> getRouteCombo() { return jComboBox1; }
-    public javax.swing.JComboBox<String> getStatusCombo() { return jComboBox2; }
-    public javax.swing.JLabel getSummaryLabel() { return jLabel31; }
-    public javax.swing.JComponent[] getAddCrewButton() { return new javax.swing.JComponent[]{jPanel3, jLabel16}; }
-    public javax.swing.JLabel getNotificationLabel() { return jLabel36; }
-
-    /** The label(s) and icon that make up one sidebar entry. */
-    public javax.swing.JComponent[] getSidebarItem(String name) {
-        return switch (name) {
-            case "Dashboard" -> new javax.swing.JComponent[]{jLabel4, jLabel27};
-            case "Bookings" -> new javax.swing.JComponent[]{jLabel7, jLabel39};
-            case "Trip Assignment" -> new javax.swing.JComponent[]{jPanel14, jLabel28, jLabel20};
-            case "Vehicle Availability" -> new javax.swing.JComponent[]{jLabel5, jLabel17};
-            case "Drivers & Helpers" -> new javax.swing.JComponent[]{jLabel8, jLabel22};
-            case "Users" -> new javax.swing.JComponent[]{jLabel6, jLabel19};
-            case "Reports" -> new javax.swing.JComponent[]{jLabel11, jLabel24};
-            case "Manage Profile" -> new javax.swing.JComponent[]{jLabel9, jLabel25};
-            case "Settings" -> new javax.swing.JComponent[]{jLabel13, jLabel40};
-            case "Logout" -> new javax.swing.JComponent[]{jLabel14, jLabel42};
-            default -> new javax.swing.JComponent[0];
-        };
     }
 
     /**

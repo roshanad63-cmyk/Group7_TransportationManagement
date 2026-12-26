@@ -8,12 +8,12 @@ package view;
  *
  * @author han
  */
-public class VehiclesPanel extends javax.swing.JPanel {
+public class TripAssignmentPanel extends javax.swing.JPanel {
 
     /**
-     * Creates new form VehiclesPanel
+     * Creates new form TripAssignmentPanel
      */
-    public VehiclesPanel() {
+    public TripAssignmentPanel() {
         initComponents();
     }
 
@@ -29,37 +29,44 @@ public class VehiclesPanel extends javax.swing.JPanel {
         subtitleLabel = new javax.swing.JLabel();
         searchLabel = new javax.swing.JLabel();
         searchField = new javax.swing.JTextField();
-        typeCombo = new javax.swing.JComboBox<>();
         statusCombo = new javax.swing.JComboBox<>();
-        compareButton = new javax.swing.JButton();
-        vehiclesScroll = new javax.swing.JScrollPane();
-        vehiclesTable = new javax.swing.JTable();
+        listScroll = new javax.swing.JScrollPane();
+        listTable = new javax.swing.JTable();
+        summaryLabel = new javax.swing.JLabel();
+        prevButton = new javax.swing.JButton();
+        pageLabel = new javax.swing.JLabel();
+        nextButton = new javax.swing.JButton();
 
-        compareButton.setText("Compare (0)");
-
-        searchLabel.setText("Search");
-
-        statusCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Any status", "Available", "Unavailable" }));
-
-        subtitleLabel.setText("Browse vehicle types, seating and fares. Tick two or more to compare.");
-
-        typeCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All types" }));
-
-        vehiclesTable.setModel(new javax.swing.table.DefaultTableModel(
+        listTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "Compare",
+                "Route",
+                "Date and time",
                 "Vehicle",
-                "Type",
-                "Seats",
-                "Amenities",
-                "From",
-                "Status"
+                "Driver",
+                "Helper",
+                "Status",
+                "",
+                ""
             }
         ));
-        vehiclesScroll.setViewportView(vehiclesTable);
+        listScroll.setViewportView(listTable);
+
+        nextButton.setText(">");
+
+        pageLabel.setText("Page 1 of 1");
+
+        prevButton.setText("<");
+
+        searchLabel.setText("Search");
+
+        statusCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Any status", "Unassigned", "Awaiting response", "Accepted", "Rejected" }));
+
+        subtitleLabel.setText("Give every scheduled trip a driver, a helper and a vehicle.");
+
+        summaryLabel.setText("Showing 0 of 0");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -74,12 +81,16 @@ public class VehiclesPanel extends javax.swing.JPanel {
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(searchField, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(typeCombo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(statusCombo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(listScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 700, Short.MAX_VALUE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(summaryLabel)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(prevButton)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(statusCombo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(pageLabel)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(compareButton))
-                                    .addComponent(vehiclesScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 700, Short.MAX_VALUE))
+                                        .addComponent(nextButton)))
                                 .addGap(20, 20, 20))
         );
         layout.setVerticalGroup(
@@ -91,24 +102,30 @@ public class VehiclesPanel extends javax.swing.JPanel {
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                     .addComponent(searchLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(typeCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(statusCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(compareButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(statusCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(15, 15, 15)
-                                .addComponent(vehiclesScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+                                .addComponent(listScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+                                .addGap(10, 10, 10)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(summaryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(prevButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(pageLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(nextButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(20, 20, 20))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton compareButton;
+    private javax.swing.JScrollPane listScroll;
+    private javax.swing.JTable listTable;
+    private javax.swing.JButton nextButton;
+    private javax.swing.JLabel pageLabel;
+    private javax.swing.JButton prevButton;
     private javax.swing.JTextField searchField;
     private javax.swing.JLabel searchLabel;
     private javax.swing.JComboBox<String> statusCombo;
     private javax.swing.JLabel subtitleLabel;
-    private javax.swing.JComboBox<String> typeCombo;
-    private javax.swing.JScrollPane vehiclesScroll;
-    private javax.swing.JTable vehiclesTable;
+    private javax.swing.JLabel summaryLabel;
     // End of variables declaration//GEN-END:variables
 
     public javax.swing.JLabel getSubtitleLabel() {
@@ -119,19 +136,27 @@ public class VehiclesPanel extends javax.swing.JPanel {
         return searchField;
     }
 
-    public javax.swing.JComboBox<String> getTypeCombo() {
-        return typeCombo;
-    }
-
     public javax.swing.JComboBox<String> getStatusCombo() {
         return statusCombo;
     }
 
-    public javax.swing.JButton getCompareButton() {
-        return compareButton;
+    public javax.swing.JTable getListTable() {
+        return listTable;
     }
 
-    public javax.swing.JTable getVehiclesTable() {
-        return vehiclesTable;
+    public javax.swing.JLabel getSummaryLabel() {
+        return summaryLabel;
+    }
+
+    public javax.swing.JButton getPrevButton() {
+        return prevButton;
+    }
+
+    public javax.swing.JLabel getPageLabel() {
+        return pageLabel;
+    }
+
+    public javax.swing.JButton getNextButton() {
+        return nextButton;
     }
 }
