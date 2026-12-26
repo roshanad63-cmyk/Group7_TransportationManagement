@@ -17,53 +17,6 @@ public class ManageStaff extends javax.swing.JFrame {
      */
     public ManageStaff() {
         initComponents();
-        // Makes the page work (database, search, filter, add/edit/delete, sidebar).
-        new controller.ManageStaffController(this);
-    }
-
-    // ---- Accessors used by ManageStaffController (kept outside the generated code) ----
-
-    public javax.swing.JTable getTable() {
-        return jTable1;
-    }
-
-    public javax.swing.JTextField getSearchField() {
-        return jTextField1;
-    }
-
-    public javax.swing.JComboBox<String> getStatusCombo() {
-        return jComboBox1;
-    }
-
-    /** The "Showing x of y staff" label under the table. */
-    public javax.swing.JLabel getSummaryLabel() {
-        return jLabel26;
-    }
-
-    /** The pink "+ Add Staff" button (a panel holding a label). */
-    public javax.swing.JPanel getAddStaffPanel() {
-        return jPanel3;
-    }
-
-    public javax.swing.JLabel getAddStaffLabel() {
-        return jLabel16;
-    }
-
-    /** The icon and the text label of one sidebar entry, e.g. "Dashboard" or "Drivers & Helpers". */
-    public javax.swing.JLabel[] getSidebarItem(String name) {
-        switch (name) {
-            case "Dashboard":         return new javax.swing.JLabel[]{jLabel27, jLabel4};
-            case "Vehicles":          return new javax.swing.JLabel[]{jLabel17, jLabel5};
-            case "Users":             return new javax.swing.JLabel[]{jLabel19, jLabel6};
-            case "Drivers & Helpers": return new javax.swing.JLabel[]{jLabel22, jLabel8};
-            case "Routes & Fares":    return new javax.swing.JLabel[]{jLabel7, jLabel9};
-            case "Trips":             return new javax.swing.JLabel[]{jLabel23, jLabel10};
-            case "Reports":           return new javax.swing.JLabel[]{jLabel24, jLabel11};
-            case "Manage Profile":    return new javax.swing.JLabel[]{jLabel25, jLabel12};
-            case "Settings":          return new javax.swing.JLabel[]{jLabel40, jLabel13};
-            case "Logout":            return new javax.swing.JLabel[]{jLabel42, jLabel14};
-            default:                  return new javax.swing.JLabel[0];
-        }
     }
 
     /**
