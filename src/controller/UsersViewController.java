@@ -3,7 +3,7 @@ package controller;
 import dao.StaffOpsDao;
 import javax.swing.JOptionPane;
 import model.PassengerInfo;
-import view.UsersViewPanel;
+import view.UsersViewPanel1;
 
 /** Staff: read-only list of passenger accounts. */
 public class UsersViewController {
@@ -11,10 +11,10 @@ public class UsersViewController {
     private static final String[] COLUMNS = {"Name", "Email", "Joined", "Bookings", "Status", ""};
 
     private final StaffOpsDao dao = new StaffOpsDao();
-    private final UsersViewPanel panel;
+    private final UsersViewPanel1 panel;
     private final AdminListSupport<PassengerInfo> support;
 
-    public UsersViewController(UsersViewPanel panel) {
+    public UsersViewController(UsersViewPanel1 panel) {
         this.panel = panel;
         support = new AdminListSupport<>(panel.getListTable(), panel.getSearchField(), panel.getSummaryLabel(),
                 panel.getPageLabel(), panel.getPrevButton(), panel.getNextButton(), COLUMNS,
