@@ -76,6 +76,8 @@ public final class RouteFeature {
                 signIn(frame);
                 if(Session.getCurrentUser()!=null) p.getSearchButton().doClick();
             };
+            // This standalone branch has no registration screen.
+            frame.getSignUpButton().setVisible(false);
             frame.getLoginButton().addActionListener(e->{
                 if(Session.getCurrentUser()==null) login.run();
                 else { Session.clear(); frame.getLoginButton().setText("Login"); p.getSearchButton().doClick(); }
@@ -142,14 +144,35 @@ public final class RouteFeature {
     private static final class Search {
         private final SearchRoutesPanel p;
         private List<TripResult> results=List.of();
+        private List<TripResult> matches;
+        private final List<JCheckBox> types;
+        private final List<JCheckBox> prices;
         Search(SearchRoutesPanel p,RouteFeature feature) {
             this.p=p;
+            types=List.of(p.getBusCheck(),p.getCarCheck(),p.getMicrobusCheck(),p.getTouristCheck());
+            prices=List.of(p.getPriceUnder500Check(),p.getPrice500to1000Check(),
+                    p.getPrice1000to2000Check(),p.getPriceOver2000Check());
+            for(var group:List.of(types,prices))
+                for(var box:group) box.addActionListener(e->applyFilters());
+            var time=p.getTimeSlider();
+            time.addChangeListener(e->applyFilters());
+            p.getClearAllButton().addActionListener(e->{
+                for(var group:List.of(types,prices))
+                    for(var box:group) box.setSelected(false);
+                if(time.getValue()==time.getMaximum()) applyFilters();
+                else time.setValue(time.getMaximum());
+            });
+            p.getDateField().addActionListener(e->p.getSearchButton().doClick());
             feature.bindSearch(p,()->results.isEmpty()?null:results.get(0),i->results.get(i+1));
             p.getSearchButton().addActionListener(e->refresh());
             refresh();
         }
         void refresh() {
+            matches=null;
             results=List.of();
+            p.getMoreLabel().setText("More trips (0)");
+            p.getReasonLabel().setVisible(false);
+            p.getRecommendedTagLabel().setVisible(false);
             p.getResultsTable().setModel(new DefaultTableModel());
             p.getRecRouteLabel().setText("");
             p.getRecInfoLabel().setText("");
@@ -163,6 +186,7 @@ public final class RouteFeature {
                 date=input.isEmpty()?null:LocalDate.parse(input,DateTimeFormatter.ofPattern("M/d/uuuu").withResolverStyle(ResolverStyle.STRICT));
                 if(date!=null && date.isBefore(LocalDate.now(RouteFareDao.ZONE))) throw new DateTimeException("Past date");
             } catch(DateTimeException ex) {
+                p.getSubtitleLabel().setText("Check your trip date.");
                 RouteMessagePopup.showMessage(p,"Enter today or a later date (mm/dd/yyyy).");
                 return;
             }
@@ -181,42 +205,73 @@ public final class RouteFeature {
                 protected void done() {
                     p.getSearchButton().setEnabled(true);
                     if(session!=Session.getCurrentUser()) { refresh(); return; }
-                    try { results=get(); }
+                    try { matches=get(); }
                     catch(Exception ex) { p.getSubtitleLabel().setText("Search failed. Try again."); return; }
-                    boolean found=!results.isEmpty();
-                    p.getViewDetailsButton().setEnabled(found);
-                    p.getViewMapButton().setEnabled(found);
-                    p.getSubtitleLabel().setText(found?"Select a trip to view fares.":"No upcoming trips found.");
-                    p.getRecRouteLabel().setText(found?name(results.get(0)):"—");
-                    p.getRecInfoLabel().setText("");
-                    p.getRecStopsLabel().setText("");
-                    p.getRecPriceLabel().setText("");
-                    boolean scheduled=found && results.get(0).departure!=null;
-                    p.getRecommendedTagLabel().setVisible(scheduled);
-                    p.getReasonLabel().setVisible(scheduled);
-                    if(found && !scheduled) p.getRecInfoLabel().setText("Inactive route");
-                    if(scheduled) {
-                        var t=results.get(0);
-                        p.getRecInfoLabel().setText(t.tripDate+"   "+RoutePopup.TIME.format(t.departure)+"   "+t.vehicleType);
-                        p.getRecStopsLabel().setText(t.stopCount+" stops");
-                        p.getRecPriceLabel().setText(RoutePopup.money(t.fare));
-                    }
-                    var model=new DefaultTableModel(new String[]{"Route","Departure","Vehicle","Seats","Price","Details"},0) {
-                        public boolean isCellEditable(int row,int col) { return false; }
-                    };
-                    results.stream().skip(1).forEach(t->model.addRow(t.departure==null?new Object[]{name(t),"Inactive","—","—","—","Details"}:new Object[]{name(t),RoutePopup.TIME.format(t.departure),t.vehicleType,
-                        t.seatsLeft+" left",RoutePopup.money(t.fare),"Details"}));
-                    p.getResultsTable().setModel(model);
-                    var link=new javax.swing.table.DefaultTableCellRenderer();
-                    p.getResultsTable().getColumnModel().getColumn(5).setCellRenderer((table,value,selected,focus,row,col)->{
-                        var cell=link.getTableCellRendererComponent(table,value,selected,focus,row,col);
-                        cell.setFont(table.getFont().deriveFont(java.util.Map.of(
-                                java.awt.font.TextAttribute.UNDERLINE,java.awt.font.TextAttribute.UNDERLINE_ON)));
-                        return cell;
-                    });
-                    p.getMoreLabel().setText("More trips ("+model.getRowCount()+")");
+                    applyFilters();
                 }
             }.execute();
+        }
+
+        private void applyFilters() {
+            int hour=p.getTimeSlider().getValue();
+            boolean limited=hour<p.getTimeSlider().getMaximum();
+            p.getTimeInfoLabel().setText(limited?"Leaves by "+RoutePopup.TIME.format(LocalTime.of(hour,0)):"Leaves any time");
+            long vehicleCount=types.stream().filter(AbstractButton::isSelected).count();
+            long priceCount=prices.stream().filter(AbstractButton::isSelected).count();
+            long count=vehicleCount+priceCount+(limited?1:0);
+            p.getActiveFiltersLabel().setText("Active filters: "+(count==0?"none":count));
+            if(matches==null) return;
+            results=matches.stream().filter(t->{
+                if(t.departure==null) return count==0;
+                if(limited && t.departure.isAfter(LocalTime.of(hour,0))) return false;
+                if(vehicleCount>0) {
+                    String type=java.util.Objects.toString(t.vehicleType,"").toLowerCase(java.util.Locale.ROOT);
+                    boolean tourist=type.contains("tourist") || type.contains("coach");
+                    boolean micro=type.contains("micro") || type.contains("minibus");
+                    boolean selected=(types.get(0).isSelected() && type.contains("bus") && !micro && !tourist)
+                            || (types.get(1).isSelected() && (type.contains("car") || type.contains("sedan")))
+                            || (types.get(2).isSelected() && micro)
+                            || (types.get(3).isSelected() && tourist);
+                    if(!selected) return false;
+                }
+                return priceCount==0 || prices.get(0).isSelected() && t.fare<500
+                        || prices.get(1).isSelected() && t.fare>=500 && t.fare<1000
+                        || prices.get(2).isSelected() && t.fare>=1000 && t.fare<=2000
+                        || prices.get(3).isSelected() && t.fare>2000;
+            }).toList();
+            boolean found=!results.isEmpty();
+            p.getViewDetailsButton().setEnabled(found);
+            p.getViewMapButton().setEnabled(found);
+            p.getSubtitleLabel().setText(found?"Select a trip to view fares.":
+                    matches.isEmpty()?"No upcoming trips found.":"No trips match these filters.");
+            p.getRecRouteLabel().setText(found?name(results.get(0)):"—");
+            p.getRecInfoLabel().setText("");
+            p.getRecStopsLabel().setText("");
+            p.getRecPriceLabel().setText("");
+            boolean scheduled=found && results.get(0).departure!=null;
+            p.getRecommendedTagLabel().setVisible(scheduled);
+            p.getReasonLabel().setVisible(scheduled);
+            if(found && !scheduled) p.getRecInfoLabel().setText("Inactive route");
+            if(scheduled) {
+                var t=results.get(0);
+                p.getRecInfoLabel().setText(t.tripDate+"   "+RoutePopup.TIME.format(t.departure)+"   "+t.vehicleType);
+                p.getRecStopsLabel().setText(t.stopCount+" stops");
+                p.getRecPriceLabel().setText(RoutePopup.money(t.fare));
+            }
+            var model=new DefaultTableModel(new String[]{"Route","Departure","Vehicle","Seats","Price","Details"},0) {
+                public boolean isCellEditable(int row,int col) { return false; }
+            };
+            results.stream().skip(1).forEach(t->model.addRow(t.departure==null?new Object[]{name(t),"Inactive","—","—","—","Details"}:new Object[]{name(t),RoutePopup.TIME.format(t.departure),t.vehicleType,
+                t.seatsLeft+" left",RoutePopup.money(t.fare),"Details"}));
+            p.getResultsTable().setModel(model);
+            var link=new javax.swing.table.DefaultTableCellRenderer();
+            p.getResultsTable().getColumnModel().getColumn(5).setCellRenderer((table,value,selected,focus,row,col)->{
+                var cell=link.getTableCellRendererComponent(table,value,selected,focus,row,col);
+                cell.setFont(table.getFont().deriveFont(java.util.Map.of(
+                        java.awt.font.TextAttribute.UNDERLINE,java.awt.font.TextAttribute.UNDERLINE_ON)));
+                return cell;
+            });
+            p.getMoreLabel().setText("More trips ("+model.getRowCount()+")");
         }
         String name(TripResult t) { return t.origin+" → "+t.destination; }
     }

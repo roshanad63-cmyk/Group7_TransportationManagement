@@ -33,9 +33,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
     private <T> T request(java.awt.Window owner, java.util.concurrent.Callable<T> task) {
         JDialog wait = new JDialog(owner, "Gati", java.awt.Dialog.ModalityType.APPLICATION_MODAL);
         wait.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
-        JLabel message = new JLabel("Working with MySQL...");
-        message.setBorder(BorderFactory.createEmptyBorder(18, 32, 18, 32));
-        wait.add(message);
+        wait.add(new VehicleProgressPanel());
         wait.pack();
         wait.setLocationRelativeTo(owner);
         SwingWorker<T, Void> worker = new SwingWorker<>() {
@@ -162,9 +160,6 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         UpComingTripDetails.setLayout(new BorderLayout());
         UpComingTripDetails.add(jScrollPane2);
         jScrollPane2.setBorder(BorderFactory.createLineBorder(LINE));
-        jComboBox1.addItem("SUV");
-        jComboBox2.setModel(new DefaultComboBoxModel<>(new String[]{
-            "Any status", "Available", "Unavailable"}));
         for (JComponent input : new JComponent[]{jTextField1, jComboBox1, jComboBox2}) {
             input.setFont(jLabel4.getFont().deriveFont(15f));
             input.setBackground(Color.WHITE);
@@ -175,10 +170,6 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         BtnManageProfile1.setText("Routes & Fares");
         BtnSetting.setText("Settings");
         BtnLogOut.setForeground(RED);
-        TripDetails.setModel(new DefaultTableModel(new String[]{
-                "Vehicle", "Plate", "Type", "Capacity", "Amenities", "Status", "", ""}, 0) {
-            @Override public boolean isCellEditable(int row, int col) { return col >= 6; }
-        });
         TripDetails.setFont(jLabel4.getFont().deriveFont(14f));
         TripDetails.setForeground(INK);
         TripDetails.setGridColor(LINE);
@@ -473,25 +464,12 @@ public class Manage_Vehicle extends javax.swing.JFrame {
     }
 
     private final JPanel emptyState = new JPanel(new java.awt.GridBagLayout());
-    private final JLabel emptyTitle = new JLabel("", SwingConstants.CENTER);
-    private final JLabel emptyHint = new JLabel("", SwingConstants.CENTER);
-    private final JButton clearSearch = new JButton("Clear search and filters");
+    private final VehicleSearchState feedback = new VehicleSearchState();
 
     private void configureSearchFeedback() {
         emptyState.setBackground(Color.WHITE);
-        JPanel message = new JPanel(new BorderLayout(0, 10));
-        message.setOpaque(false);
-        emptyTitle.setFont(jLabel3.getFont().deriveFont(17f));
-        emptyHint.setFont(jLabel4.getFont().deriveFont(13f));
-        emptyHint.setForeground(jLabel4.getForeground());
-        clearSearch.setPreferredSize(new Dimension(270, 34));
-        clearSearch.setBackground(jButton1.getBackground());
-        clearSearch.setFont(jButton1.getFont().deriveFont(13f));
-        clearSearch.addActionListener(e -> resetSearch());
-        message.add(emptyTitle, BorderLayout.NORTH);
-        message.add(emptyHint, BorderLayout.CENTER);
-        message.add(clearSearch, BorderLayout.SOUTH);
-        emptyState.add(message);
+        feedback.onClear(this::resetSearch);
+        emptyState.add(feedback);
         TripDetails.setLayout(new BorderLayout());
         TripDetails.add(emptyState, BorderLayout.CENTER);
         jTextField1.registerKeyboardAction(e -> resetSearch(),
@@ -510,17 +488,16 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         emptyState.setVisible(count == 0);
         if (!connected) {
             boolean loading = !jButton1.isEnabled();
-            emptyTitle.setText(loading ? "Loading vehicles…" : "Database unavailable");
-            emptyHint.setText(loading ? "" : "Click Reconnect to retry.");
-            clearSearch.setVisible(false);
+            feedback.display(loading ? "Loading vehicles…" : "Database unavailable",
+                    loading ? "" : "Click Reconnect to retry.", false);
             return;
         }
         if (count == 0) {
             boolean noVehicles = vehicles.isEmpty();
-            emptyTitle.setText(noVehicles ? "No vehicles added yet" : "No matching vehicles");
-            emptyHint.setText(noVehicles ? "Click Add Vehicle to begin."
-                    : "Try another name or plate.");
-            clearSearch.setVisible(!noVehicles || !jTextField1.getText().isEmpty()
+            feedback.display(noVehicles ? "No vehicles added yet" : "No matching vehicles",
+                    noVehicles ? "Click Add Vehicle to begin."
+                    : "Try another name or plate.",
+                    !noVehicles || !jTextField1.getText().isEmpty()
                     || jComboBox1.getSelectedIndex() != 0 || jComboBox2.getSelectedIndex() != 0);
         }
     }
@@ -596,52 +573,12 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         refresh.run();
     }
 
-    private JPanel card(String title, JComponent body) {
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.WHITE);
-        panel.setBorder(BorderFactory.createLineBorder(LINE));
-        JLabel heading = new JLabel(title);
-        heading.setFont(jLabel3.getFont().deriveFont(17f));
-        heading.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, LINE),
-                BorderFactory.createEmptyBorder(10, 18, 10, 18)));
-        panel.add(heading, BorderLayout.NORTH);
-        panel.add(body, BorderLayout.CENTER);
-        return panel;
-    }
-
     private void displayEditor(Vehicle vehicle, JPanel details) {
         setListVisible(false);
         jLabel4.setText("Editing " + vehicle.name());
-        JButton delete = new JButton("Delete vehicle");
-        delete.setFont(jButton1.getFont());
-        delete.setUI(new javax.swing.plaf.basic.BasicButtonUI());
-        delete.setOpaque(true);
-        delete.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
-        delete.setForeground(RED);
-        delete.setBackground(Color.WHITE);
-        delete.setPreferredSize(new Dimension(200, 40));
-        delete.addActionListener(e -> deleteVehicle(vehicle));
-        JTextArea note = new JTextArea("Deleting a vehicle is permanent. Reassign any scheduled trips first.");
-        note.setFont(jLabel4.getFont());
-        note.setForeground(jLabel4.getForeground());
-        note.setEditable(false);
-        note.setFocusable(false);
-        note.setLineWrap(true);
-        note.setWrapStyleWord(true);
-        note.setRows(3);
-        note.setColumns(20);
-        JPanel warning = new JPanel(new BorderLayout(0, 10));
-        warning.setBackground(Color.WHITE);
-        warning.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
-        warning.add(note, BorderLayout.CENTER);
-        warning.add(delete, BorderLayout.SOUTH);
-        JPanel removal = new JPanel(new BorderLayout());
-        removal.setBackground(Color.WHITE);
-        removal.add(warning, BorderLayout.NORTH);
         JPanel left = details;
         left.setBorder(BorderFactory.createLineBorder(LINE));
-        JPanel right = card("Remove vehicle", removal);
+        JPanel right = new VehicleRemovalPanel(() -> deleteVehicle(vehicle));
         // Size both cards from the viewport so a narrow editor scrolls vertically only.
         JPanel canvas = new JPanel(null) {
             private int availableWidth() {
@@ -1055,11 +992,11 @@ public class Manage_Vehicle extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Vehicle", "Plate", "Type", "Capacity", "Amenities", "Status"
+                "Vehicle", "Plate", "Type", "Capacity", "Amenities", "Status", "Edit", "Delete"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false
+                false, false, false, false, false, false, true, true
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -1087,11 +1024,11 @@ public class Manage_Vehicle extends javax.swing.JFrame {
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
         jComboBox1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All types", "Bus", "Minibus", "Car", "Van" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All types", "Bus", "Minibus", "Car", "Van", "SUV" }));
         jComboBox1.setPreferredSize(new java.awt.Dimension(170, 42));
 
         jComboBox2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Any status", "Active", "Inactive", "Maintenance" }));
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Any status", "Available", "Unavailable" }));
         jComboBox2.setPreferredSize(new java.awt.Dimension(170, 42));
 
         jButton1.setBackground(new java.awt.Color(255, 133, 169));
