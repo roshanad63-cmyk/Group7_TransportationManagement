@@ -266,7 +266,7 @@ public class Manage_Staff extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Vehicle", "Plate", "Type", "Capacity", "Amenities", "Status", ""
+                "Vehicle", "Email", "Type", "Capacity", "Amenities", "Status", ""
             }
         ) {
             boolean[] canEdit = new boolean [] {
