@@ -1,379 +1,845 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-
+<?xml version='1.0' encoding='UTF-8'?>
 <Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
   <AuxValues>
-    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
-    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
-    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
-    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
-    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3" />
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2" />
   </AuxValues>
-
+  <Properties>
+    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+      <Color blue="f5" green="f7" red="ff" type="rgb" />
+    </Property>
+  </Properties>
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" alignment="0" attributes="0">
-              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="subtitleLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Group type="102" alignment="0" attributes="0">
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="fromLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="fromField" alignment="0" pref="180" max="32767" attributes="0"/>
-                      </Group>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="toLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="toField" alignment="0" pref="180" max="32767" attributes="0"/>
-                      </Group>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="dateLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="dateField" alignment="0" pref="150" max="32767" attributes="0"/>
-                      </Group>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="searchButton" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="filtersLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="busCheck" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="carCheck" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="microbusCheck" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="touristCheck" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="priceLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="priceUnder500Check" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="price500to1000Check" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="price1000to2000Check" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="priceOver2000Check" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="timeLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="timeSlider" alignment="0" min="-2" pref="200" max="-2" attributes="0"/>
-                          <Component id="timeRangeLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="timeInfoLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Group type="102" alignment="0" attributes="0">
-                              <Component id="activeFiltersLabel" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="clearAllButton" min="-2" max="-2" attributes="0"/>
-                          </Group>
-                          <Group type="102" alignment="0" attributes="0">
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Component id="recommendedTagLabel" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="reasonLabel" min="-2" max="-2" attributes="0"/>
-                                  </Group>
-                                  <Component id="recRouteLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                                  <Component id="recInfoLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                                  <Component id="recStopsLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                              </Group>
-                              <EmptySpace max="32767" attributes="0"/>
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="recPriceLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                                  <Component id="viewDetailsButton" alignment="0" min="-2" max="-2" attributes="0"/>
-                              </Group>
-                          </Group>
-                          <Component id="moreLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="resultsScroll" alignment="0" pref="520" max="32767" attributes="0"/>
-                          <Component id="viewMapButton" alignment="0" max="32767" attributes="0"/>
-                      </Group>
-                  </Group>
-              </Group>
-              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+        <Component id="subtitleLabel" min="0" pref="1144" max="32767" attributes="0" />
+        <Component id="searchCard" min="0" pref="1144" max="32767" attributes="0" />
+        <Group type="102" attributes="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="typeCard" min="228" pref="228" max="228" attributes="0" />
+            <Component id="priceCard" min="228" pref="228" max="228" attributes="0" />
+            <Component id="timeCard" min="228" pref="228" max="228" attributes="0" />
           </Group>
+          <EmptySpace min="19" pref="19" max="19" attributes="0" />
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <Component id="activeFiltersLabel" min="101" pref="101" max="101" attributes="0" />
+              <Component id="chipOne" min="142" pref="142" max="142" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="chipTwo" min="142" pref="142" max="142" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="extraCount" min="0" pref="391" max="32767" attributes="0" />
+              <Component id="clearAllButton" min="105" pref="105" max="105" attributes="0" />
+            </Group>
+            <Component id="recommendation" min="0" pref="897" max="32767" attributes="0" />
+            <Component id="moreLabel" min="0" pref="897" max="32767" attributes="0" />
+            <Component id="resultsScroll" min="0" pref="897" max="32767" attributes="0" />
+            <Component id="viewMapButton" min="0" pref="897" max="32767" attributes="0" />
+          </Group>
+        </Group>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" alignment="0" attributes="0">
-              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-              <Component id="subtitleLabel" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="1" attributes="0">
-                  <Group type="102" alignment="1" attributes="0">
-                      <Component id="fromLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="fromField" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="1" attributes="0">
-                      <Component id="toLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="toField" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="1" attributes="0">
-                      <Component id="dateLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="dateField" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Component id="searchButton" alignment="1" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+        <Group type="102" attributes="0">
+          <Component id="subtitleLabel" min="20" pref="20" max="20" attributes="0" />
+          <EmptySpace min="6" pref="6" max="6" attributes="0" />
+          <Component id="searchCard" min="84" pref="84" max="84" attributes="0" />
+          <EmptySpace min="10" pref="10" max="10" attributes="0" />
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <Component id="typeCard" min="148" pref="148" max="148" attributes="0" />
+              <EmptySpace min="9" pref="9" max="9" attributes="0" />
+              <Component id="priceCard" min="148" pref="148" max="148" attributes="0" />
+              <EmptySpace min="9" pref="9" max="9" attributes="0" />
+              <Component id="timeCard" min="124" pref="124" max="124" attributes="0" />
+            </Group>
+            <Group type="102" attributes="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" alignment="0" attributes="0">
-                      <Component id="filtersLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                      <Component id="busCheck" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="carCheck" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="microbusCheck" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="touristCheck" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                      <Component id="priceLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                      <Component id="priceUnder500Check" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="price500to1000Check" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="price1000to2000Check" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="priceOver2000Check" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                      <Component id="timeLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                      <Component id="timeSlider" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="timeRangeLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="timeInfoLabel" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="activeFiltersLabel" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="clearAllButton" alignment="3" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Group type="102" alignment="0" attributes="0">
-                              <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="recommendedTagLabel" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="reasonLabel" alignment="3" min="-2" max="-2" attributes="0"/>
-                              </Group>
-                              <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                              <Component id="recRouteLabel" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                              <Component id="recInfoLabel" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="recStopsLabel" min="-2" max="-2" attributes="0"/>
-                          </Group>
-                          <Group type="102" alignment="0" attributes="0">
-                              <Component id="recPriceLabel" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                              <Component id="viewDetailsButton" min="-2" max="-2" attributes="0"/>
-                          </Group>
-                      </Group>
-                      <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                      <Component id="moreLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                      <Component id="resultsScroll" pref="200" max="32767" attributes="0"/>
-                      <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                      <Component id="viewMapButton" min="-2" max="-2" attributes="0"/>
-                  </Group>
+                <Component id="activeFiltersLabel" min="26" pref="26" max="26" attributes="0" />
+                <Component id="chipOne" min="26" pref="26" max="26" attributes="0" />
+                <Component id="chipTwo" min="26" pref="26" max="26" attributes="0" />
+                <Component id="extraCount" min="26" pref="26" max="26" attributes="0" />
+                <Component id="clearAllButton" min="26" pref="26" max="26" attributes="0" />
               </Group>
-              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+              <EmptySpace min="7" pref="7" max="7" attributes="0" />
+              <Component id="recommendation" min="126" pref="126" max="126" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Component id="moreLabel" min="23" pref="23" max="23" attributes="0" />
+              <EmptySpace min="6" pref="6" max="6" attributes="0" />
+              <Component id="resultsScroll" min="0" pref="192" max="32767" attributes="0" />
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+              <Component id="viewMapButton" min="40" pref="40" max="40" attributes="0" />
+            </Group>
           </Group>
+        </Group>
       </Group>
     </DimensionLayout>
   </Layout>
   <SubComponents>
     <Component class="javax.swing.JLabel" name="subtitleLabel">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Search, filter and compare trips. Pick one to choose your seat."/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="fromLabel">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="From"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="fromField">
-    </Component>
-    <Component class="javax.swing.JLabel" name="toLabel">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="To"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="toField">
-    </Component>
-    <Component class="javax.swing.JLabel" name="dateLabel">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Date (mm/dd/yyyy)"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="dateField">
-    </Component>
-    <Component class="javax.swing.JButton" name="searchButton">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Search"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="filtersLabel">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Segoe UI" size="16" style="1"/>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="68" green="68" red="68" type="rgb" />
         </Property>
-        <Property name="text" type="java.lang.String" value="Vehicle type"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JCheckBox" name="busCheck">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Bus"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JCheckBox" name="carCheck">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Car"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JCheckBox" name="microbusCheck">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Microbus"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JCheckBox" name="touristCheck">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Tourist coach"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="priceLabel">
-      <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Segoe UI" size="16" style="1"/>
+          <Font name="Segoe UI" size="14" style="0" />
         </Property>
-        <Property name="text" type="java.lang.String" value="Price range"/>
+        <Property name="text" type="java.lang.String" value="Search, filter and compare trips. Log in only when you are ready to book." />
       </Properties>
     </Component>
-    <Component class="javax.swing.JCheckBox" name="priceUnder500Check">
+    <Container class="javax.swing.JPanel" name="searchCard">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Under Rs 500"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JCheckBox" name="price500to1000Check">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Rs 500 - 1,000"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JCheckBox" name="price1000to2000Check">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Rs 1,000 - 2,000"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JCheckBox" name="priceOver2000Check">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Above Rs 2,000"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="timeLabel">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Segoe UI" size="16" style="1"/>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ff" green="ff" red="ff" type="rgb" />
         </Property>
-        <Property name="text" type="java.lang.String" value="Departure time"/>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+          <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+            <LineBorder>
+              <Color PropertyName="color" blue="da" green="de" red="eb" type="rgb" />
+            </LineBorder>
+          </Border>
+        </Property>
       </Properties>
-    </Component>
-    <Component class="javax.swing.JSlider" name="timeSlider">
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <EmptySpace min="4" pref="4" max="4" attributes="0" />
+              <EmptySpace min="14" pref="14" max="14" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="fromLabel" min="0" pref="270" max="32767" attributes="0" />
+                <Component id="fromField" min="0" pref="270" max="32767" attributes="0" />
+              </Group>
+              <EmptySpace min="14" pref="14" max="14" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="toLabel" min="0" pref="270" max="32767" attributes="0" />
+                <Component id="toField" min="0" pref="270" max="32767" attributes="0" />
+              </Group>
+              <EmptySpace min="14" pref="14" max="14" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="dateLabel" min="0" pref="270" max="32767" attributes="0" />
+                <Component id="dateField" min="0" pref="270" max="32767" attributes="0" />
+              </Group>
+              <EmptySpace min="14" pref="14" max="14" attributes="0" />
+              <Component id="searchButton" min="136" pref="136" max="136" attributes="0" />
+              <EmptySpace min="18" pref="18" max="18" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="fromLabel" min="20" pref="20" max="20" attributes="0" />
+                <Component id="toLabel" min="20" pref="20" max="20" attributes="0" />
+                <Component id="dateLabel" min="20" pref="20" max="20" attributes="0" />
+              </Group>
+              <EmptySpace min="3" pref="3" max="3" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="fromField" min="40" pref="40" max="40" attributes="0" />
+                <Component id="toField" min="40" pref="40" max="40" attributes="0" />
+                <Component id="dateField" min="40" pref="40" max="40" attributes="0" />
+                <Component id="searchButton" min="40" pref="40" max="40" attributes="0" />
+              </Group>
+              <EmptySpace min="11" pref="11" max="11" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="fromLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="From" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="fromField">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="15" style="0" />
+            </Property>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="toLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="To" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="toField">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="15" style="0" />
+            </Property>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="dateLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Date" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="dateField">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="15" style="0" />
+            </Property>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="searchButton">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="a9" green="85" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="15" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Search" />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="typeCard">
       <Properties>
-        <Property name="maximum" type="int" value="22"/>
-        <Property name="minimum" type="int" value="6"/>
-        <Property name="value" type="int" value="22"/>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ff" green="ff" red="ff" type="rgb" />
+        </Property>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+          <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+            <LineBorder>
+              <Color PropertyName="color" blue="da" green="de" red="eb" type="rgb" />
+            </LineBorder>
+          </Border>
+        </Property>
       </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="timeRangeLabel">
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <EmptySpace min="17" pref="17" max="17" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="filtersLabel" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="busCheck" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="carCheck" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="microbusCheck" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="touristCheck" min="0" pref="190" max="32767" attributes="0" />
+              </Group>
+              <EmptySpace min="15" pref="15" max="15" attributes="0" />
+            </Group>
+            <Component id="typeCardLine" min="0" pref="222" max="32767" attributes="0" />
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <Component id="filtersLabel" min="34" pref="34" max="34" attributes="0" />
+              <Component id="typeCardLine" min="1" pref="1" max="1" attributes="0" />
+              <EmptySpace min="5" pref="5" max="5" attributes="0" />
+              <Component id="busCheck" min="25" pref="25" max="25" attributes="0" />
+              <Component id="carCheck" min="25" pref="25" max="25" attributes="0" />
+              <Component id="microbusCheck" min="25" pref="25" max="25" attributes="0" />
+              <Component id="touristCheck" min="25" pref="25" max="25" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="filtersLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="16" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Filters" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JSeparator" name="typeCardLine" />
+        <Component class="javax.swing.JCheckBox" name="busCheck">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Bus" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="carCheck">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Car" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="microbusCheck">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Microbus" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="touristCheck">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Tourist coach" />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="priceCard">
       <Properties>
-        <Property name="text" type="java.lang.String" value="6 AM - 10 PM"/>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ff" green="ff" red="ff" type="rgb" />
+        </Property>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+          <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+            <LineBorder>
+              <Color PropertyName="color" blue="da" green="de" red="eb" type="rgb" />
+            </LineBorder>
+          </Border>
+        </Property>
       </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="timeInfoLabel">
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <EmptySpace min="17" pref="17" max="17" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="priceLabel" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="priceUnder500Check" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="price500to1000Check" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="price1000to2000Check" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="priceOver2000Check" min="0" pref="190" max="32767" attributes="0" />
+              </Group>
+              <EmptySpace min="15" pref="15" max="15" attributes="0" />
+            </Group>
+            <Component id="priceCardLine" min="0" pref="222" max="32767" attributes="0" />
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <Component id="priceLabel" min="34" pref="34" max="34" attributes="0" />
+              <Component id="priceCardLine" min="1" pref="1" max="1" attributes="0" />
+              <EmptySpace min="5" pref="5" max="5" attributes="0" />
+              <Component id="priceUnder500Check" min="25" pref="25" max="25" attributes="0" />
+              <Component id="price500to1000Check" min="25" pref="25" max="25" attributes="0" />
+              <Component id="price1000to2000Check" min="25" pref="25" max="25" attributes="0" />
+              <Component id="priceOver2000Check" min="25" pref="25" max="25" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="priceLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="16" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Price range" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JSeparator" name="priceCardLine" />
+        <Component class="javax.swing.JCheckBox" name="priceUnder500Check">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Under Rs 500" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="price500to1000Check">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Rs 500 – 1,000" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="price1000to2000Check">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Rs 1,000 – 2,000" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="priceOver2000Check">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Over Rs 2,000" />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="timeCard">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Leaves any time"/>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ff" green="ff" red="ff" type="rgb" />
+        </Property>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+          <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+            <LineBorder>
+              <Color PropertyName="color" blue="da" green="de" red="eb" type="rgb" />
+            </LineBorder>
+          </Border>
+        </Property>
       </Properties>
-    </Component>
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <EmptySpace min="17" pref="17" max="17" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="timeLabel" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="timeSlider" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="timeRangeLabel" min="0" pref="190" max="32767" attributes="0" />
+                <Component id="timeInfoLabel" min="0" pref="190" max="32767" attributes="0" />
+              </Group>
+              <EmptySpace min="15" pref="15" max="15" attributes="0" />
+            </Group>
+            <Component id="timeCardLine" min="0" pref="222" max="32767" attributes="0" />
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <Component id="timeLabel" min="34" pref="34" max="34" attributes="0" />
+              <Component id="timeCardLine" min="1" pref="1" max="1" attributes="0" />
+              <EmptySpace min="5" pref="5" max="5" attributes="0" />
+              <Component id="timeSlider" min="26" pref="26" max="26" attributes="0" />
+              <Component id="timeRangeLabel" min="22" pref="22" max="22" attributes="0" />
+              <Component id="timeInfoLabel" min="28" pref="28" max="28" attributes="0" />
+              <EmptySpace min="8" pref="8" max="8" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="timeLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="16" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Departure time" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JSeparator" name="timeCardLine" />
+        <Component class="javax.swing.JSlider" name="timeSlider">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="a9" green="85" red="ff" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="maximum" type="int" value="22" />
+            <Property name="minimum" type="int" value="6" />
+            <Property name="value" type="int" value="22" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="timeRangeLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="68" green="68" red="68" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="13" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="6 AM                         10 PM" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="timeInfoLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="13" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Any departure time" />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
     <Component class="javax.swing.JLabel" name="activeFiltersLabel">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Active filters: none"/>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="68" green="68" red="68" type="rgb" />
+        </Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="13" style="0" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Active filters" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="chipOne">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="e7" green="e9" red="f0" type="rgb" />
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="23" green="23" red="23" type="rgb" />
+        </Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="13" style="1" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Car  ×" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="chipTwo">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="e7" green="e9" red="f0" type="rgb" />
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="23" green="23" red="23" type="rgb" />
+        </Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="13" style="1" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="Rs 500 – 1,000  ×" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="extraCount">
+      <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="68" green="68" red="68" type="rgb" />
+        </Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="13" style="0" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="" />
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="clearAllButton">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Clear all"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="recommendedTagLabel">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Segoe UI" size="12" style="1"/>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ff" green="ff" red="ff" type="rgb" />
         </Property>
-        <Property name="text" type="java.lang.String" value="Recommended"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="reasonLabel">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Fastest trip with the fewest stops"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="recRouteLabel">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Segoe UI" size="20" style="1"/>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="23" green="23" red="23" type="rgb" />
         </Property>
-        <Property name="text" type="java.lang.String" value="Route"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="recInfoLabel">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Info"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="recStopsLabel">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Stops"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="recPriceLabel">
-      <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Segoe UI" size="20" style="1"/>
+          <Font name="Segoe UI" size="15" style="1" />
         </Property>
-        <Property name="text" type="java.lang.String" value="Rs 0"/>
+        <Property name="text" type="java.lang.String" value="Clear all" />
       </Properties>
     </Component>
-    <Component class="javax.swing.JButton" name="viewDetailsButton">
+    <Container class="javax.swing.JPanel" name="recommendation">
       <Properties>
-        <Property name="text" type="java.lang.String" value="View Details"/>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ff" green="ff" red="ff" type="rgb" />
+        </Property>
+        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+          <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+            <LineBorder thickness="2">
+              <Color PropertyName="color" blue="a9" green="85" red="ff" type="rgb" />
+            </LineBorder>
+          </Border>
+        </Property>
       </Properties>
-    </Component>
+      <Layout>
+        <DimensionLayout dim="0">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <EmptySpace min="18" pref="18" max="18" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <Component id="recommendedTagLabel" min="111" pref="111" max="111" attributes="0" />
+                  <EmptySpace min="10" pref="10" max="10" attributes="0" />
+                  <Component id="reasonLabel" min="0" pref="310" max="32767" attributes="0" />
+                </Group>
+                <Component id="recRouteLabel" min="0" pref="470" max="32767" attributes="0" />
+                <Group type="102" attributes="0">
+                  <Component id="recInfoLabel" min="315" pref="315" max="315" attributes="0" />
+                  <EmptySpace min="10" pref="10" max="10" attributes="0" />
+                  <Component id="recStopsLabel" min="0" pref="90" max="32767" attributes="0" />
+                </Group>
+                <Component id="viaLabel" min="0" pref="470" max="32767" attributes="0" />
+              </Group>
+              <EmptySpace min="14" pref="14" max="14" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Component id="recPriceLabel" min="140" pref="140" max="140" attributes="0" />
+                <Component id="viewDetailsButton" min="140" pref="140" max="140" attributes="0" />
+              </Group>
+              <EmptySpace min="18" pref="18" max="18" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+        <DimensionLayout dim="1">
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" attributes="0">
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+              <Group type="103" groupAlignment="0" attributes="0">
+                <Group type="102" attributes="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="recommendedTagLabel" min="22" pref="22" max="22" attributes="0" />
+                    <Component id="reasonLabel" min="22" pref="22" max="22" attributes="0" />
+                  </Group>
+                  <EmptySpace min="4" pref="4" max="4" attributes="0" />
+                  <Component id="recRouteLabel" min="28" pref="28" max="28" attributes="0" />
+                  <EmptySpace min="3" pref="3" max="3" attributes="0" />
+                  <Group type="103" groupAlignment="0" attributes="0">
+                    <Component id="recInfoLabel" min="21" pref="21" max="21" attributes="0" />
+                    <Component id="recStopsLabel" min="21" pref="21" max="21" attributes="0" />
+                  </Group>
+                  <EmptySpace min="3" pref="3" max="3" attributes="0" />
+                  <Component id="viaLabel" min="21" pref="21" max="21" attributes="0" />
+                </Group>
+                <Group type="102" attributes="0">
+                  <EmptySpace min="10" pref="10" max="10" attributes="0" />
+                  <Component id="recPriceLabel" min="32" pref="32" max="32" attributes="0" />
+                  <EmptySpace min="7" pref="7" max="7" attributes="0" />
+                  <Component id="viewDetailsButton" min="40" pref="40" max="40" attributes="0" />
+                </Group>
+              </Group>
+              <EmptySpace min="10" pref="10" max="10" attributes="0" />
+            </Group>
+          </Group>
+        </DimensionLayout>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="recommendedTagLabel">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ea" green="e3" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="13" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="  Recommended" />
+            <Property name="opaque" type="boolean" value="true" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="reasonLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="68" green="68" red="68" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="13" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Fastest route with the fewest stops" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="recRouteLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="20" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Kathmandu → Pokhara" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="recInfoLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Departs 6:30 AM     ·     6h 30m" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="recStopsLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="4 stops" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="viaLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="68" green="68" red="68" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="13" style="0" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Mugling   ·   Damauli   ·   Dumre   ·   Bandipur" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="recPriceLabel">
+          <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="21" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="Rs 1,000" />
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="viewDetailsButton">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="15" style="1" />
+            </Property>
+            <Property name="text" type="java.lang.String" value="View Details" />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
     <Component class="javax.swing.JLabel" name="moreLabel">
       <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Segoe UI" size="14" style="1"/>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="23" green="23" red="23" type="rgb" />
         </Property>
-        <Property name="text" type="java.lang.String" value="More trips (0)"/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="15" style="1" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="More trips on this route" />
       </Properties>
     </Component>
     <Container class="javax.swing.JScrollPane" name="resultsScroll">
-      <AuxValues>
-        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
-      </AuxValues>
-
-      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
       <SubComponents>
         <Component class="javax.swing.JTable" name="resultsTable">
           <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="23" green="23" red="23" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0" />
+            </Property>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
               <Table columnCount="6" rowCount="0">
-                <Column editable="true" title="Route" type="java.lang.Object"/>
-                <Column editable="true" title="Departure" type="java.lang.Object"/>
-                <Column editable="true" title="Vehicle" type="java.lang.Object"/>
-                <Column editable="true" title="Seats" type="java.lang.Object"/>
-                <Column editable="true" title="Price" type="java.lang.Object"/>
-                <Column editable="true" title="Details" type="java.lang.Object"/>
+                <Column editable="false" title="Route" type="java.lang.Object" />
+                <Column editable="false" title="Departure" type="java.lang.Object" />
+                <Column editable="false" title="Vehicle" type="java.lang.Object" />
+                <Column editable="false" title="Seats" type="java.lang.Object" />
+                <Column editable="false" title="Price" type="java.lang.Object" />
+                <Column editable="false" title="Details" type="java.lang.Object" />
               </Table>
             </Property>
           </Properties>
@@ -382,7 +848,16 @@
     </Container>
     <Component class="javax.swing.JButton" name="viewMapButton">
       <Properties>
-        <Property name="text" type="java.lang.String" value="View on map"/>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="ff" green="ff" red="ff" type="rgb" />
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="23" green="23" red="23" type="rgb" />
+        </Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="15" style="1" />
+        </Property>
+        <Property name="text" type="java.lang.String" value="View on map" />
       </Properties>
     </Component>
   </SubComponents>

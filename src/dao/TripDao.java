@@ -18,7 +18,10 @@ public class TripDao {
             + "v.name, v.type, v.capacity, v.status AS vehicle_status, v.fare_factor, "
             + "(SELECT COUNT(*) FROM bookings b WHERE b.trip_id = t.id "
             + "    AND b.status IN ('PENDING','CONFIRMED')) AS booked, "
-            + "(SELECT COUNT(*) FROM route_stops s WHERE s.route_id = r.id) AS stop_total "
+            + "(SELECT COUNT(*) FROM route_stops s WHERE s.route_id = r.id) AS stop_total, "
+            + "(SELECT GROUP_CONCAT(s.name ORDER BY s.seq SEPARATOR ' · ') FROM route_stops s "
+            + " WHERE s.route_id=r.id AND s.seq>(SELECT MIN(seq) FROM route_stops WHERE route_id=s.route_id) "
+            + " AND s.seq<(SELECT MAX(seq) FROM route_stops WHERE route_id=s.route_id)) AS via "
             + "FROM trips t JOIN routes r ON r.id = t.route_id JOIN vehicles v ON v.id = t.vehicle_id ";
 
     private static final String UPCOMING = "TIMESTAMP(t.trip_date,t.departure) >= ?";
@@ -109,6 +112,7 @@ public class TripDao {
                         t.fare = (int) Math.round(rs.getInt("base_fare") * rs.getDouble("fare_factor"));
                         t.seatsLeft = Math.max(0, t.capacity - rs.getInt("booked"));
                         t.stopCount = Math.max(0, rs.getInt("stop_total") - 2);
+                        t.via = java.util.Objects.toString(rs.getString("via"), "");
                         list.add(t);
                     }
                 }

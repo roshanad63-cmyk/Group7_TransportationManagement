@@ -22,4 +22,5 @@ public class TripResult {
     public int seatsLeft;
     /** Intermediate stops (route_stops minus the first and last). */
     public int stopCount;
+    public String via = "";
 }

@@ -17,6 +17,30 @@ public class RoutesVisitorFrame extends javax.swing.JFrame {
      */
     public RoutesVisitorFrame() {
         initComponents();
+        setTitle("Gati | Routes");
+        ViewIcons.configureLogo(logoLabel);
+        logoLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        divider.setOpaque(true);
+        divider.setBackground(new java.awt.Color(0xebdeda));
+        loginButton.setContentAreaFilled(false);
+        loginButton.setBorderPainted(false);
+        loginButton.setFont(loginButton.getFont().deriveFont(java.util.Map.of(
+                java.awt.font.TextAttribute.UNDERLINE,java.awt.font.TextAttribute.UNDERLINE_ON)));
+        signUpButton.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+        loginButton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        signUpButton.setCursor(loginButton.getCursor());
+        var scroll=new javax.swing.JScrollPane(page);
+        scroll.setBorder(null);
+        scroll.getVerticalScrollBar().setUnitIncrement(20);
+        scroll.getViewport().addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override public void componentResized(java.awt.event.ComponentEvent event) {
+                var size=scroll.getViewport().getExtentSize();
+                page.setPreferredSize(new java.awt.Dimension(Math.max(900,size.width),Math.max(667,size.height)));
+            }
+        });
+        setContentPane(scroll);
+        var bounds=java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        setSize(Math.min(1200,bounds.width),Math.min(720,bounds.height));
     }
 
     /**
@@ -27,91 +51,74 @@ public class RoutesVisitorFrame extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-
-        logoLabel = new javax.swing.JLabel();
-        loginButton = new javax.swing.JButton();
-        signUpButton = new javax.swing.JButton();
-        titleLabel = new javax.swing.JLabel();
-        searchRoutesPanel = new view.SearchRoutesPanel();
-
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
-        loginButton.setText("Login");
-
-        logoLabel.setFont(new java.awt.Font("Segoe UI", 3, 28)); // NOI18N
-        logoLabel.setText("Gati");
-
-        signUpButton.setText("Sign Up");
-
-        titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        page = new javax.swing.JPanel();
+        page.setBackground(new java.awt.Color(0xfff7f5));
+        logoLabel = new javax.swing.JLabel();
+        logoLabel.setForeground(new java.awt.Color(0x232323));
+        logoLabel.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        logoLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/gati logo.png")));
+        divider = new javax.swing.JSeparator();
+        titleLabel = new javax.swing.JLabel();
+        titleLabel.setForeground(new java.awt.Color(0x232323));
+        titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 24));
         titleLabel.setText("Routes");
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(15, 15, 15)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(logoLabel)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(loginButton)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(signUpButton))
-                                    .addComponent(titleLabel)
-                                    .addComponent(searchRoutesPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE))
-                                .addGap(15, 15, 15))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(15, 15, 15)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(logoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(loginButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(signUpButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(10, 10, 10)
-                                .addComponent(titleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(5, 5, 5)
-                                .addComponent(searchRoutesPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
-                                .addGap(15, 15, 15))
-        );
-
+        loginButton = new javax.swing.JButton();
+        loginButton.setBackground(new java.awt.Color(0xffffff));
+        loginButton.setForeground(new java.awt.Color(0x232323));
+        loginButton.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        loginButton.setText("Login");
+        signUpButton = new javax.swing.JButton();
+        signUpButton.setBackground(new java.awt.Color(0xff85a9));
+        signUpButton.setForeground(new java.awt.Color(0x232323));
+        signUpButton.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        signUpButton.setText("Sign Up");
+        searchRoutesPanel = new view.SearchRoutesPanel();
+        javax.swing.GroupLayout pageLayout = new javax.swing.GroupLayout(page);
+        page.setLayout(pageLayout);
+        pageLayout.setHorizontalGroup(pageLayout.createParallelGroup()
+            .addGroup(pageLayout.createSequentialGroup().addGap(28)
+            .addGroup(pageLayout.createParallelGroup()
+            .addGroup(pageLayout.createSequentialGroup()
+            .addComponent(logoLabel, 0, 130, 32767)
+            .addComponent(loginButton, 90, 90, 90).addGap(10)
+            .addComponent(signUpButton, 112, 112, 112))
+            .addComponent(titleLabel, 0, 1144, 32767)
+            .addComponent(searchRoutesPanel, 0, 1144, 32767)).addGap(28))
+            .addComponent(divider, 0, 1200, 32767));
+        pageLayout.setVerticalGroup(pageLayout.createParallelGroup()
+            .addGroup(pageLayout.createSequentialGroup().addGap(3)
+            .addGroup(pageLayout.createParallelGroup()
+            .addComponent(logoLabel, 54, 54, 54)
+            .addGroup(pageLayout.createSequentialGroup().addGap(7)
+            .addGroup(pageLayout.createParallelGroup()
+            .addComponent(loginButton, 40, 40, 40)
+            .addComponent(signUpButton, 40, 40, 40)))).addGap(3)
+            .addComponent(divider, 1, 1, 1).addGap(6)
+            .addComponent(titleLabel, 30, 30, 30)
+            .addComponent(searchRoutesPanel, 0, 558, 32767).addGap(12)));
+        javax.swing.GroupLayout thisLayout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(thisLayout);
+        thisLayout.setHorizontalGroup(thisLayout.createParallelGroup()
+            .addComponent(page, 0, 1200, 32767));
+        thisLayout.setVerticalGroup(thisLayout.createParallelGroup()
+            .addComponent(page, 0, 667, 32767));
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new RoutesVisitorFrame().setVisible(true));
-    }
+    public static void main(String[] args) { RouteFeature.main(args); }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton loginButton;
+    private javax.swing.JPanel page;
     private javax.swing.JLabel logoLabel;
-    private view.SearchRoutesPanel searchRoutesPanel;
-    private javax.swing.JButton signUpButton;
+    private javax.swing.JSeparator divider;
     private javax.swing.JLabel titleLabel;
+    private javax.swing.JButton loginButton;
+    private javax.swing.JButton signUpButton;
+    private view.SearchRoutesPanel searchRoutesPanel;
     // End of variables declaration//GEN-END:variables
 
     public javax.swing.JButton getLoginButton() {
