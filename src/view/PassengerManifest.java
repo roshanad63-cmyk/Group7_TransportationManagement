@@ -139,14 +139,7 @@ public class PassengerManifest extends javax.swing.JPanel {
     private <T> void load(java.util.concurrent.Callable<T> query, java.util.function.Consumer<T> accept,
                           Runnable retry) {
         reset();
-        var placeholders = new JPanel(new GridLayout(SIZE, 1, 0, 12));
-        placeholders.setBackground(Color.WHITE);
-        placeholders.setBorder(BorderFactory.createEmptyBorder(16, 18, 16, 18));
-        for (int i = 0; i < SIZE; i++) {
-            var bar = new JPanel();
-            bar.setBackground(new Color(0xfaf3f0));
-            placeholders.add(bar);
-        }
+        var placeholders = new ManifestLoadingPanel();
         route.setText("Loading passengers…");
         content(placeholders, false);
         worker = new SwingWorker<T, Void>() {
@@ -310,34 +303,9 @@ public class PassengerManifest extends javax.swing.JPanel {
         var cards = new JPanel(new GridLayout(0, 1, 0, 10));
         cards.setBackground(getBackground());
         for (var p : rows) {
-            var card = new JPanel(new BorderLayout(8, 6));
-            card.setBackground(Color.WHITE);
-            card.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE),
-                    BorderFactory.createEmptyBorder(12, 14, 12, 14)));
-            var view = new JButton("<html><u>View</u></html>");
-            view.setForeground(new Color(0xd71447));
-            view.setFont(new Font("Arial", Font.BOLD, 14));
-            view.setContentAreaFilled(false);
-            view.setBorderPainted(false);
-            view.addActionListener(e -> open(p));
-            var name = new JLabel(p.seat() + "    " + p.name());
-            name.setFont(new Font("Arial", Font.BOLD, 16));
-            card.add(name, BorderLayout.CENTER);
-            card.add(view, BorderLayout.EAST);
-            var details = new JPanel(new GridLayout(2, 1, 0, 6));
-            details.setOpaque(false);
-            details.add(new JLabel(p.booking() + "    ·    " + (trip.canCall() ? display(p.phone()) : "Hidden until accepted")));
-            var note = new JLabel("Notes    " + display(p.note()));
-            note.setForeground(new Color(0x696969));
-            details.add(note);
-            card.add(details, BorderLayout.SOUTH);
-            card.setPreferredSize(new Dimension(260, 116));
-            card.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            card.addMouseListener(new java.awt.event.MouseAdapter() {
-                @Override public void mouseClicked(java.awt.event.MouseEvent e) {
-                    if (SwingUtilities.isLeftMouseButton(e)) open(p);
-                }
-            });
+            var card = new ManifestPassengerCard(p.seat() + "    " + p.name(),
+                    p.booking() + "    ·    " + (trip.canCall() ? display(p.phone()) : "Hidden until accepted"),
+                    "Notes    " + display(p.note()), () -> open(p));
             cards.add(card);
         }
         return cards;
@@ -348,31 +316,7 @@ public class PassengerManifest extends javax.swing.JPanel {
         panel.setBackground(getBackground());
         var mapView = new ManifestSeatMap(trip, seats, matches, this::open);
         mapView.setPreferredSize(new Dimension(compact ? 270 : 346, mapView.getPreferredSize().height));
-        var key = new JPanel(new GridLayout(compact ? 1 : 0, compact ? 2 : 1, 8, 12));
-        key.setBackground(Color.WHITE);
-        key.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE),
-                BorderFactory.createEmptyBorder(16, 16, 16, 16)));
-        if (!compact) {
-            var title = new JLabel("Seat key");
-            title.setFont(new Font("Arial", Font.BOLD, 16));
-            key.add(title);
-        }
-        for (boolean taken : new boolean[]{true, false}) {
-            var item = new JPanel(new BorderLayout(12, 0));
-            item.setOpaque(false);
-            var swatch = new JPanel();
-            swatch.setBackground(taken ? new Color(0xffe3eb) : Color.WHITE);
-            swatch.setPreferredSize(new Dimension(36, 36));
-            swatch.setBorder(BorderFactory.createLineBorder(taken ? PINK : Color.LIGHT_GRAY));
-            item.add(swatch, BorderLayout.WEST);
-            item.add(new JLabel(taken ? "Booked" : "Empty"));
-            key.add(item);
-        }
-        if (!compact) {
-            key.add(new JLabel("Tap a booked seat to see the passenger."));
-            key.add(new JLabel("A dot marks a passenger note."));
-            if (!trip.canCall()) key.add(new JLabel("Phone numbers are hidden until you accept."));
-        }
+        var key = new ManifestSeatKey(compact, trip.canCall());
         var c = new GridBagConstraints();
         c.anchor = GridBagConstraints.NORTH;
         c.fill = GridBagConstraints.HORIZONTAL;

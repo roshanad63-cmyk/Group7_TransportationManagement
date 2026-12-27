@@ -37,10 +37,13 @@ public class ManifestSeatMap extends JPanel {
             };
             button.setPreferredSize(new Dimension(40, 38));
             button.setMinimumSize(button.getPreferredSize());
-            button.setFont(new Font("Arial", Font.BOLD, 12));
+            // 1A and 1C are the editable empty and booked style samples.
+            JLabel sample = p == null ? seat1A : seat1C;
+            button.setFont(sample.getFont());
+            button.setForeground(sample.getForeground());
             button.setMargin(new Insets(0, 0, 0, 0));
-            button.setBackground(p == null ? Color.WHITE : new Color(0xffe3eb));
-            button.setBorder(BorderFactory.createLineBorder(p == null ? new Color(0xcccccc) : PassengerManifest.PINK));
+            button.setBackground(sample.getBackground());
+            button.setBorder(sample.getBorder());
             boolean active = p != null && matches.contains(p);
             button.setFocusable(active);
             button.setToolTipText(seat.label() + (p == null ? ", empty" : note ? ", booked with notes" : ", booked"));
