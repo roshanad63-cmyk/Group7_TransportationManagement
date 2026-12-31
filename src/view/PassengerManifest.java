@@ -5,7 +5,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
 import dao.PassengerDao;
 import model.ManifestTrip;
-import util.Session;
+import model.Session;
 import java.util.List;
 import model.ManifestTrip.Passenger;
 

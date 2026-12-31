@@ -4,7 +4,7 @@ import database.MySqlConnection;
 import java.sql.*;
 import java.time.*;
 import java.util.*;
-import util.Session;
+import model.Session;
 
 public final class RouteFareDao {
     public static final ZoneId ZONE = ZoneId.of("Asia/Kathmandu");

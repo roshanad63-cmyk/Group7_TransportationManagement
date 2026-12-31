@@ -5,7 +5,7 @@ public final class MainController {
     private MainController() {}
 
     public static void open(String[] args) {
-        var user = util.Session.getCurrentUser();
+        var user = model.Session.getCurrentUser();
         String role = user == null ? (args.length == 0 ? "admin" : args[0]) : user.getRole();
         role = role.toLowerCase(java.util.Locale.ROOT);
         switch (role) {

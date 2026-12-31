@@ -8,7 +8,7 @@ import model.UserData;
 import model.DashboardVehicle;
 import model.DriverTripDetails;
 import model.DriverTripDetails.Stop;
-import util.PasswordUtil;
+import model.PasswordUtil;
 
 /** Each refresh reads a consistent snapshot. Mutations recheck the actor and lock the trip. */
 public final class DashboardDao implements DashboardData {

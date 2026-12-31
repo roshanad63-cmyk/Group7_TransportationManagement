@@ -32,7 +32,7 @@ public class Trip_Details extends javax.swing.JPanel {
 
     /** Bind the existing GUI Builder controls to the trip chosen on the driver dashboard. */
     public void openFor(Driver_Dashboard dashboard, model.DriverTripDetails trip) {
-        var viewer = util.Session.getCurrentUser();
+        var viewer = model.Session.getCurrentUser();
         setUserProfile(viewer == null ? trip.driver() : viewer.getFullName(), viewer == null ? "Driver" : viewer.getRoleLabel(), null);
         jLabel4.setText("Trip  T-" + trip.id());
         jLabel1.setText(trip.route());

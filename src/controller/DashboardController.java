@@ -19,7 +19,7 @@ import model.DashboardVehicle;
 import view.DashboardAddVehicleForm;
 import view.DashboardDeleteVehicleForm;
 import view.DashboardVehiclesForm;
-import util.Session;
+import model.Session;
 import view.DashboardBookingForm;
 import view.DashboardMessageForm;
 import view.DashboardSelectionForm;

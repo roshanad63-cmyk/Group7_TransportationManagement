@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import model.ManifestTrip;
 import model.UserData;
-import util.Session;
+import model.Session;
 
 /** Check session identity locally and verify current role and assignment in each query. */
 public final class PassengerDao {

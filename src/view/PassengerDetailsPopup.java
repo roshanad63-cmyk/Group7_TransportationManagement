@@ -54,7 +54,7 @@ public class PassengerDetailsPopup extends JPanel {
 
     private void dial() {
         try {
-            if (util.Session.getCurrentUser() == null) {
+            if (model.Session.getCurrentUser() == null) {
                 call.setToolTipText("Calls are unavailable in the sample preview.");
                 call.setText("Preview only");
                 return;

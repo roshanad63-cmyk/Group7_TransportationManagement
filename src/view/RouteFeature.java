@@ -13,7 +13,7 @@ import java.util.function.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import model.TripResult;
-import util.Session;
+import model.Session;
 import static view.RoutePopup.Page.*;
 
 public final class RouteFeature {
@@ -108,7 +108,7 @@ public final class RouteFeature {
                         UserDao users=new UserDao();
                         var user=users.findByEmail(email);
                         if(user==null || user.isLocked() || !"ACTIVE".equals(user.getStatus())) return null;
-                        if(!util.PasswordUtil.verify(new String(password),user.getPasswordHash())) {
+                        if(!model.PasswordUtil.verify(new String(password),user.getPasswordHash())) {
                             users.recordFailedAttempt(user.getId());
                             return null;
                         }

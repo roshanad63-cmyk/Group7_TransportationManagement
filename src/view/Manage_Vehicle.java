@@ -1236,7 +1236,7 @@ public class Manage_Vehicle extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        View.launch(Manage_Vehicle::new);
+        View.launch(() -> View.frameOf(new Manage_Vehicle()));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
