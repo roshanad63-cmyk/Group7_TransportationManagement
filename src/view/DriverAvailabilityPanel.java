@@ -109,7 +109,7 @@ public class DriverAvailabilityPanel extends javax.swing.JFrame {
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 224, 221)));
         jPanel2.setPreferredSize(new java.awt.Dimension(240, 720));
 
-        Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/gati logo.png"))); // NOI18N
+        Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/view/Gati logo and tagline.png"))); // NOI18N
         Logo.setPreferredSize(new java.awt.Dimension(240, 76));
 
         jLabel2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -118,6 +118,7 @@ public class DriverAvailabilityPanel extends javax.swing.JFrame {
 
         BtnDashboard.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BtnDashboard.setForeground(new java.awt.Color(25, 25, 25));
+        BtnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/layout-grid.png"))); // NOI18N
         BtnDashboard.setText("    Dashboard");
         BtnDashboard.setBorder(null);
         BtnDashboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -126,6 +127,7 @@ public class DriverAvailabilityPanel extends javax.swing.JFrame {
 
         BtnMyTrip.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         BtnMyTrip.setForeground(new java.awt.Color(25, 25, 25));
+        BtnMyTrip.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ticket.png"))); // NOI18N
         BtnMyTrip.setText("    Bookings");
         BtnMyTrip.setBorder(null);
         BtnMyTrip.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -212,16 +214,15 @@ public class DriverAvailabilityPanel extends javax.swing.JFrame {
                             .addComponent(BtnManageProfile3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE)
                             .addComponent(BtnManageProfile5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE)))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(59, 59, 59)
-                                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap()
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
             .addComponent(jSeparator1)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(45, 45, 45)
+                .addComponent(Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
