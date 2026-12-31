@@ -164,7 +164,7 @@ public enum ViewIcons implements Icon {
         configureLogo(logo);
     }
 
-    private static void configureLogo(JLabel logo) {
+    static void configureLogo(JLabel logo) {
         logo.setHorizontalAlignment(SwingConstants.CENTER);
         java.net.URL resource = ViewIcons.class.getResource("/view/gati-hd.png");
         if (resource == null) return; // Keep the original form icon as a fallback.
