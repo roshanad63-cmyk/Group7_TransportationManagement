@@ -12,7 +12,8 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 public class MySqlConnection implements DatabaseConnection {
-    private static volatile String password = System.getenv("GATI_DB_PASSWORD");
+    private static volatile String password = System.getenv("GATI_DB_PASSWORD") != null
+            ? System.getenv("GATI_DB_PASSWORD") : System.getenv("47611");
     private static volatile String user = System.getenv().getOrDefault("GATI_DB_USER", "root");
     private static final String PORT = System.getenv().getOrDefault("GATI_DB_PORT", "3306");
 

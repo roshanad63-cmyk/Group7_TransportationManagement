@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="subtitleLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="passengersTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="passengersValue" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="passengersNote" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="vehiclesTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="vehiclesValue" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="vehiclesNote" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="routesTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="routesValue" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="routesNote" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="bookingsTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="bookingsValue" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="bookingsNote" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="recentTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="recentScroll" alignment="0" pref="500" max="32767" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="quickTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="addVehicleButton" alignment="0" pref="200" max="32767" attributes="0"/>
+                          <Component id="addRouteButton" alignment="0" pref="200" max="32767" attributes="0"/>
+                          <Component id="addUserButton" alignment="0" pref="200" max="32767" attributes="0"/>
+                          <Component id="addStaffButton" alignment="0" pref="200" max="32767" attributes="0"/>
+                          <Component id="teamTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="staffLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="driversLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="helpersLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
+              </Group>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+              <Component id="subtitleLabel" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="passengersTitle" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="passengersValue" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="passengersNote" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="vehiclesTitle" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="vehiclesValue" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="vehiclesNote" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="routesTitle" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="routesValue" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="routesNote" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="bookingsTitle" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="bookingsValue" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="bookingsNote" min="-2" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="recentTitle" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                      <Component id="recentScroll" pref="220" max="32767" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="quickTitle" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                      <Component id="addVehicleButton" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="addRouteButton" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="addUserButton" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="addStaffButton" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                      <Component id="teamTitle" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                      <Component id="staffLabel" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="driversLabel" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="helpersLabel" min="-2" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="subtitleLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="System overview."/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="passengersTitle">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Passengers"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="passengersValue">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="26" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="0"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="passengersNote">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="active accounts"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="vehiclesTitle">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Vehicles"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="vehiclesValue">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="26" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="0"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="vehiclesNote">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="0 available"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="routesTitle">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Active routes"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="routesValue">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="26" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="0"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="routesNote">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="in service"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="bookingsTitle">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Bookings this month"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="bookingsValue">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="26" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="0"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="bookingsNote">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="0 confirmed"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="recentTitle">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="16" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Recent bookings"/>
+      </Properties>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="recentScroll">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="recentTable">
+          <Properties>
+            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+              <Table columnCount="4" rowCount="0">
+                <Column editable="true" title="Booking" type="java.lang.Object"/>
+                <Column editable="true" title="Passenger" type="java.lang.Object"/>
+                <Column editable="true" title="Route" type="java.lang.Object"/>
+                <Column editable="true" title="Status" type="java.lang.Object"/>
+              </Table>
+            </Property>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="quickTitle">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="16" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Quick actions"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="addVehicleButton">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="+ Add vehicle"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="addRouteButton">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="+ Add route"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="addUserButton">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="+ Add user"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="addStaffButton">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="+ Add driver or helper"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="teamTitle">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="16" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Team"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="staffLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Staff: 0"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="driversLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Drivers: 0"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="helpersLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Helpers: 0"/>
+      </Properties>
+    </Component>
+  </SubComponents>
+</Form>

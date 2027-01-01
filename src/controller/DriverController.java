@@ -12,7 +12,6 @@ import model.Session;
 import model.UserData;
 import view.AccessDeniedPanel;
 import view.DriverDashboardPanel;
-import view.DriverFrame;
 import view.DriverTripDetailsPanel;
 import view.ManageProfilePanel;
 import view.ManifestPanel;

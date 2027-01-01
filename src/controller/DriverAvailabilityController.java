@@ -4,7 +4,6 @@ import dao.StaffDao;
 import dao.StaffOpsDao;
 import javax.swing.JOptionPane;
 import model.StaffInfo;
-import view.DriverAvailabilityPanel1;
 
 /** Staff: change only the availability of drivers and helpers. */
 public class DriverAvailabilityController {
@@ -13,16 +12,16 @@ public class DriverAvailabilityController {
 
     private final StaffDao staffDao = new StaffDao();
     private final StaffOpsDao opsDao = new StaffOpsDao();
-    private final DriverAvailabilityPanel1 panel;
+    private final DriverAvailabilityPanel panel;
     private final AdminListSupport<StaffInfo> support;
 
-    public DriverAvailabilityController(DriverAvailabilityPanel1 panel) {
+    public DriverAvailabilityController(DriverAvailabilityPanel panel) {
         this.panel = panel;
         support = new AdminListSupport<>(panel.getListTable(), panel.getSearchField(), panel.getSummaryLabel(),
                 panel.getPageLabel(), panel.getPrevButton(), panel.getNextButton(), COLUMNS,
                 s -> new Object[]{s.fullName, Fmt.status(s.role), s.phone == null || s.phone.isEmpty() ? "-" : s.phone,
                     Fmt.status(s.availability), "AVAILABLE".equals(s.availability) ? "Mark unavailable" : "Mark available"},
-                this::matches, null, this::toggle, panel.getRoleCombo(), panel.getAvailabilityCombo());
+                this::matches, null, this::toggle, panel.getStatusCombo());
     }
 
     public void load() {
@@ -30,10 +29,8 @@ public class DriverAvailabilityController {
     }
 
     private boolean matches(StaffInfo s, String q) {
-        String role = AdminListSupport.selected(panel.getRoleCombo());
-        String avail = AdminListSupport.selected(panel.getAvailabilityCombo());
+        String avail = AdminListSupport.selected(panel.getStatusCombo());
         if (!q.isEmpty() && !s.fullName.toLowerCase().contains(q)) return false;
-        if (!role.isEmpty() && !role.startsWith("All") && !role.equalsIgnoreCase(s.role)) return false;
         return avail.isEmpty() || avail.startsWith("Any") || avail.equalsIgnoreCase(s.availability);
     }
 

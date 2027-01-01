@@ -62,6 +62,22 @@ public class RoutesAdminController {
 
     private void toggle(RouteInfo r) {
         boolean deactivate = "ACTIVE".equals(r.status);
+        if (!deactivate) {
+            Object[] options = {"Activate", "Delete permanently", "Cancel"};
+            int choice = JOptionPane.showOptionDialog(list, "Activate this route or permanently delete it?",
+                    "Route status", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+            if (choice == 2 || choice < 0) return;
+            if (choice == 1) {
+                int confirm = JOptionPane.showConfirmDialog(list,
+                        "Delete " + r.origin + " → " + r.destination + "? This cannot be undone.",
+                        "Delete route", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+                if (confirm != JOptionPane.YES_OPTION) return;
+                String err = dao.deleteRoute(r.id);
+                if (err != null) warn(err);
+                else load();
+                return;
+            }
+        }
         int ok = JOptionPane.showConfirmDialog(list, (deactivate ? "Deactivate " : "Activate ") + r.origin + " → "
                 + r.destination + "?", "Route status", JOptionPane.YES_NO_OPTION);
         if (ok != JOptionPane.YES_OPTION) return;

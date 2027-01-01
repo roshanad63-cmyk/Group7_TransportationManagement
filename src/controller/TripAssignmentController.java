@@ -89,7 +89,7 @@ public class TripAssignmentController {
     private List<Object[]> vehicleChoices(TripAdminInfo t) {
         List<Object[]> out = new ArrayList<>();
         for (VehicleInfo v : adminDao.listVehicles()) {
-            if ("AVAILABLE".equals(v.status) || v.id == t.vehicleId) {
+            if ("AVAILABLE".equals(v.status)) {
                 out.add(new Object[]{v.id, v.name + " (" + v.plate + ", " + v.capacity + " seats)"});
             }
         }
@@ -100,7 +100,7 @@ public class TripAssignmentController {
         List<Object[]> out = new ArrayList<>();
         for (StaffInfo s : staffDao.list(role)) {
             boolean free = "ACTIVE".equals(s.status) && "AVAILABLE".equals(s.availability);
-            if (free || s.id == currentId) out.add(new Object[]{s.id, s.fullName});
+            if (free) out.add(new Object[]{s.id, s.fullName});
         }
         return out;
     }

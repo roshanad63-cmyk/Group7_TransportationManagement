@@ -28,7 +28,6 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import model.TripAssignment;
 import model.VehicleInfo;
-import view.VehicleAssignment;
 
 /** Makes the Vehicle Availability page work. */
 public class VehicleAssignmentController {
@@ -431,9 +430,9 @@ public class VehicleAssignmentController {
     private void open(String name) {
         switch (name) {
             case "Vehicle Availability" -> reload();
-            case "Trip Assignment" -> show(new view.ManageTripAssignment());
-            case "Driver Availability" -> show(new view.ManageDriverAssignment());
-            case "Users" -> show(new view.ManageStaff());
+            case "Trip Assignment" -> show(new ManageTripAssignment());
+            case "Driver Availability" -> show(new ManageDriverAssignment());
+            case "Users" -> show(new ManageStaff());
             case "Logout" -> {
                 if (JOptionPane.showConfirmDialog(view, "Do you want to log out?", "Logout",
                         JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {

@@ -6,6 +6,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -42,7 +43,21 @@ public class VehiclesController {
 
     /** Reloads vehicles from the database (keeps ticked vehicles that still exist). */
     public void load() {
-        all = vehicleDao.findAllVehicles();
+        boolean failed = false;
+        try {
+            all = vehicleDao.findAllVehicles();
+        } catch (SQLException ex) {
+            failed = true;
+            all = new ArrayList<>();
+            JOptionPane.showMessageDialog(panel,
+                    "Could not load vehicles: " + ex.getMessage(),
+                    "Vehicles", JOptionPane.ERROR_MESSAGE);
+        }
+        if (!failed && all.isEmpty()) {
+            JOptionPane.showMessageDialog(panel,
+                    "No vehicles found in the database.",
+                    "Vehicles", JOptionPane.INFORMATION_MESSAGE);
+        }
         Set<Integer> ids = new LinkedHashSet<>();
         for (VehicleInfo v : all) {
             ids.add(v.id);

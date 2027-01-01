@@ -5,6 +5,7 @@ import java.sql.*;
 import java.time.*;
 import java.util.*;
 import model.Session;
+import model.RouteStopInfo;
 
 public final class RouteFareDao {
     public static final ZoneId ZONE = ZoneId.of("Asia/Kathmandu");
@@ -22,16 +23,13 @@ public final class RouteFareDao {
             default -> throw new SecurityException();
         };
     }
-    public record Stop(int seq,String name,String note,int minutes,Double lat,Double lng) {
-        public boolean mapped() { return lat != null && lng != null && Math.abs(lat)<=90 && Math.abs(lng)<=180; }
-    }
     public record Fare(int trip,String type,LocalTime time,int total,int left,int price,boolean running) {
         public boolean available() { return running && left>0; }
     }
     public record Details(String name,int km,int minutes,boolean active,boolean recommended,
-                          List<Stop> stops,List<Fare> fares,int upcoming,Access role) {
+                          List<RouteStopInfo> stops,List<Fare> fares,int upcoming,Access role) {
         public OptionalInt lowest() { return fares.stream().filter(Fare::available).mapToInt(Fare::price).min(); }
-        public boolean mapped() { return stops.size()>1 && stops.stream().allMatch(Stop::mapped); }
+        public boolean mapped() { return stops.size()>1 && stops.stream().allMatch(RouteStopInfo::mapped); }
     }
     public static Details load(int id, LocalDate day, boolean featured) throws SQLException {
         var role=access();
@@ -39,6 +37,30 @@ public final class RouteFareDao {
             c.setReadOnly(true);
             c.setAutoCommit(false);
             return read(c,id,day,featured,role,LocalDateTime.now(ZONE));
+        }
+
+    }
+
+    public static String saveVehicleFare(int routeId, String vehicleType, int fare) {
+        try (Connection c = MySqlConnection.connect()) {
+            c.setAutoCommit(false);
+            try (Statement s = c.createStatement()) {
+                s.execute("CREATE TABLE IF NOT EXISTS route_vehicle_fares "
+                        + "(route_id INT NOT NULL, vehicle_type VARCHAR(50) NOT NULL, fare INT NOT NULL, "
+                        + "PRIMARY KEY(route_id,vehicle_type))");
+            }
+            try (PreparedStatement p = c.prepareStatement(
+                    "INSERT INTO route_vehicle_fares(route_id,vehicle_type,fare) VALUES(?,?,?) "
+                    + "ON DUPLICATE KEY UPDATE fare=VALUES(fare)")) {
+                p.setInt(1, routeId);
+                p.setString(2, vehicleType);
+                p.setInt(3, fare);
+                p.executeUpdate();
+            }
+            c.commit();
+            return null;
+        } catch (SQLException e) {
+            return "Could not save vehicle fare: " + e.getMessage();
         }
     }
     /** Include routes without departures in staff searches. Never expose them to public searches. */
@@ -87,12 +109,12 @@ public final class RouteFareDao {
                 active="ACTIVE".equalsIgnoreCase(r.getString(5));
             }
         }
-        List<Stop> stops=new ArrayList<>();
+        List<RouteStopInfo> stops=new ArrayList<>();
         String coords=has(c,"route_stops","lat") && has(c,"route_stops","lng") ? "lat,lng" : "NULL,NULL";
         try (var p=c.prepareStatement("SELECT seq,name,note,offset_min,"+coords+" FROM route_stops WHERE route_id=? ORDER BY seq")) {
             p.setInt(1,id);
             try (var r=p.executeQuery()) {
-                while(r.next()) stops.add(new Stop(r.getInt(1),r.getString(2),Objects.toString(r.getString(3),""),r.getInt(4),
+                while(r.next()) stops.add(new RouteStopInfo(r.getInt(1),r.getString(2),Objects.toString(r.getString(3),""),r.getInt(4),
                     r.getObject(5)==null?null:r.getDouble(5),r.getObject(6)==null?null:r.getDouble(6)));
             }
         }

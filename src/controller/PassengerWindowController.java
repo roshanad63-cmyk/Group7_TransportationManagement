@@ -15,12 +15,10 @@ import view.BookingConfirmationPanel;
 import view.BookingDetailsPanel;
 import view.CompareVehiclesPanel;
 import view.DashboardPanel;
-import view.MainFrame;
 import view.ManageProfilePanel;
 import view.MyBookingsPanel;
 import view.NotificationsPanel;
 import view.RouteDetailsPanel;
-import view.SearchRoutesPanel;
 import view.SeatSelectionPanel;
 import view.SettingsPanel;
 import view.VehiclesPanel;
@@ -62,7 +60,7 @@ public class PassengerWindowController {
         this.onLogout = onLogout;
         view.getContentPanel().setLayout(new BorderLayout());
 
-        dashboardController = new DashboardController(dashboardPanel, this::showSearch, this::showVehicles, this::showBookings, this::showBookingDetails);
+        dashboardController = new DashboardController(dashboardPanel, "USER", data -> { });
         searchController = new SearchRoutesController(searchPanel, this::showDetails);
         detailsController = new RouteDetailsController(detailsPanel, this::showSearch, this::showSeats);
         seatController = new SeatSelectionController(seatPanel, this::showSearch, this::showConfirmation);
@@ -70,7 +68,7 @@ public class PassengerWindowController {
         bookingsController = new MyBookingsController(bookingsPanel, this::showBookingDetails);
         bookingDetailsController = new BookingDetailsController(bookingDetailsPanel, this::showBookings);
         vehiclesController = new VehiclesController(vehiclesPanel, this::showCompare);
-        compareController = new CompareController(comparePanel, this::showVehicles);
+        compareController = new CompareController(comparePanel, this::showVehicles, this::showSeats);
         notificationsController = new NotificationsController(notificationsPanel, this::showUnreadCount);
         profileController = new ProfileController(profilePanel, this::signOut, u -> refreshHeader());
         settingsController = new SettingsController(settingsPanel, u -> refreshHeader());
@@ -88,7 +86,8 @@ public class PassengerWindowController {
     public void open() {
         view.setSize(1280, 820);
         view.setLocationRelativeTo(null);
-        if (Session.getCurrentUser() == null) {
+        UserData current = Session.getCurrentUser();
+        if (current == null || !"USER".equals(current.getRole())) {
             AccessDeniedPanel denied = new AccessDeniedPanel();
             denied.getMessageLabel().setText("Please log in to see this page.");
             denied.getActionButton().setText("Go to login");
@@ -104,7 +103,7 @@ public class PassengerWindowController {
     }
 
     private void showDashboard() {
-        dashboardController.load();
+        dashboardController.refresh();
         setPage(dashboardPanel, "Dashboard");
     }
 

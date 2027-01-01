@@ -28,7 +28,7 @@ public class AdminDao {
         Connection c = mysql.openConnection();
         if (c == null) return list;
         try (PreparedStatement ps = c.prepareStatement(
-                "SELECT id, name, plate, type, capacity, amenities, status FROM vehicles ORDER BY name");
+                "SELECT id, name, plate, type, capacity, amenities, status, fare_factor FROM vehicles ORDER BY name");
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) list.add(vehicle(rs));
         } catch (SQLException e) {
@@ -53,23 +53,29 @@ public class AdminDao {
         v.capacity = rs.getInt("capacity");
         v.amenities = rs.getString("amenities");
         v.status = rs.getString("status");
+        v.fareFactor = rs.getDouble("fare_factor");
         return v;
     }
 
     public String saveVehicle(VehicleInfo v) {
         String sql = v.id == 0
-                ? "INSERT INTO vehicles (name, plate, type, capacity, amenities, status) VALUES (?,?,?,?,?,?)"
-                : "UPDATE vehicles SET name=?, plate=?, type=?, capacity=?, amenities=?, status=? WHERE id=?";
+                ? "INSERT INTO vehicles (name, plate, type, capacity, amenities, status, fare_factor) VALUES (?,?,?,?,?,?,?)"
+                : "UPDATE vehicles SET name=?, plate=?, type=?, capacity=?, amenities=?, status=?, fare_factor=? WHERE id=?";
         String dup = "A vehicle with that plate number already exists.";
         if (v.id == 0) {
-            return write(sql, dup, null, v.name, v.plate, v.type, v.capacity, v.amenities, v.status);
+            return write(sql, dup, null, v.name, v.plate, v.type, v.capacity, v.amenities, v.status, v.fareFactor);
         }
-        return write(sql, dup, null, v.name, v.plate, v.type, v.capacity, v.amenities, v.status, v.id);
+        return write(sql, dup, null, v.name, v.plate, v.type, v.capacity, v.amenities, v.status, v.fareFactor, v.id);
     }
 
     public String deleteVehicle(int id) {
         return write("DELETE FROM vehicles WHERE id=?",
                 null, "This vehicle has trips scheduled or past. Mark it Unavailable instead.", id);
+    }
+
+    public String deleteRoute(int id) {
+        return write("DELETE FROM routes WHERE id=?",
+                null, "This route has trips or bookings and cannot be deleted. Deactivate it instead.", id);
     }
 
 

@@ -12,7 +12,6 @@ import model.Session;
 import model.UserData;
 import view.AccessDeniedPanel;
 import view.AdminDashboardPanel;
-import view.AdminFrame;
 import view.ManageProfilePanel;
 import view.PeopleAdminPanel;
 import view.PersonFormPanel;
@@ -23,6 +22,8 @@ import view.SettingsPanel;
 import view.StaffAdminPanel;
 import view.TripFormPanel;
 import view.TripsAdminPanel;
+import view.TripAssignmentPanel;
+import view.VehicleFarePanel;
 import view.UserFormPanel;
 import view.UsersAdminPanel;
 import view.VehicleFormPanel;
@@ -40,6 +41,8 @@ public class AdminController {
     private final PeopleAdminPanel peoplePanel = new PeopleAdminPanel();
     private final RoutesAdminPanel routesPanel = new RoutesAdminPanel();
     private final TripsAdminPanel tripsPanel = new TripsAdminPanel();
+    private final TripAssignmentPanel assignmentPanel = new TripAssignmentPanel();
+    private final VehicleFarePanel vehicleFarePanel = new VehicleFarePanel();
     private final ReportsPanel reportsPanel = new ReportsPanel();
     private final ManageProfilePanel profilePanel = new ManageProfilePanel();
     private final SettingsPanel settingsPanel = new SettingsPanel();
@@ -51,6 +54,8 @@ public class AdminController {
     private final PeopleAdminController peopleController;
     private final RoutesAdminController routesController;
     private final TripsAdminController tripsController;
+    private final AdminAssignmentController assignmentController;
+    private final VehicleFareController vehicleFareController;
     private final ReportsController reportsController;
     private final ProfileController profileController;
     private final SettingsController settingsController;
@@ -77,8 +82,10 @@ public class AdminController {
         routesController = new RoutesAdminController(routesPanel, routeForm, this::showRoutes,
                 title -> setPage(routeForm, title));
         TripFormPanel tripForm = new TripFormPanel();
-        tripsController = new TripsAdminController(tripsPanel, tripForm, this::showTrips,
+        tripsController = new TripsAdminController(tripsPanel, tripForm, this::showSchedules,
                 title -> setPage(tripForm, title));
+        assignmentController = new AdminAssignmentController(assignmentPanel);
+        vehicleFareController = new VehicleFareController(vehicleFarePanel);
         reportsController = new ReportsController(reportsPanel);
         profileController = new ProfileController(profilePanel, this::signOut, u -> refreshHeader());
         settingsController = new SettingsController(settingsPanel, u -> refreshHeader());
@@ -95,6 +102,7 @@ public class AdminController {
         view.getSettingsButton().addActionListener(e -> showSettings());
         view.getDashboardButton().addActionListener(e -> showDashboard());
         view.getLogoutButton().addActionListener(e -> logout());
+        view.getVehicleFaresMenuItem().addActionListener(e -> showVehicleFares());
     }
 
     public void open() {
@@ -140,8 +148,26 @@ public class AdminController {
     }
 
     private void showTrips() {
+        Object[] options = {"Manage schedules", "View assignments", "Cancel"};
+        int choice = JOptionPane.showOptionDialog(view, "Choose a trip page.", "Trips",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+        if (choice == 0) showSchedules();
+        else if (choice == 1) showAssignments();
+    }
+
+    private void showSchedules() {
         tripsController.load();
         setPage(tripsPanel, "Trips and Schedules");
+    }
+
+    private void showAssignments() {
+        assignmentController.load();
+        setPage(assignmentPanel, "Current Trip Assignments");
+    }
+
+    private void showVehicleFares() {
+        vehicleFareController.load();
+        setPage(vehicleFarePanel, "Vehicle fares");
     }
 
     private void showReports() {

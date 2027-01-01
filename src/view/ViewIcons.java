@@ -150,7 +150,7 @@ public enum ViewIcons implements Icon {
     }
 
 
-    static void configureMenu(JPanel menu, JLabel logo, JButton active) {
+    public static void configureMenu(JPanel menu, JLabel logo, JButton active) {
         for (Component item : menu.getComponents()) {
             if (item instanceof JButton button) {
                 button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
@@ -164,7 +164,7 @@ public enum ViewIcons implements Icon {
         configureLogo(logo);
     }
 
-    static void configureLogo(JLabel logo) {
+    public static void configureLogo(JLabel logo) {
         logo.setHorizontalAlignment(SwingConstants.CENTER);
         java.net.URL resource = ViewIcons.class.getResource("/view/gati-hd.png");
         if (resource == null) return; // Keep the original form icon as a fallback.
@@ -185,7 +185,7 @@ public enum ViewIcons implements Icon {
     }
 
     /** Call on the Swing event thread when the signed-in user or their photo changes. */
-    static void setUserProfile(JLabel nameLabel, JLabel roleLabel, JLabel avatar,
+    public static void setUserProfile(JLabel nameLabel, JLabel roleLabel, JLabel avatar,
                                String displayName, String role, BufferedImage photo) {
         String name = displayName == null || displayName.isBlank() ? "Guest" : displayName.strip();
         String title = role == null ? "" : role.strip();

@@ -6,7 +6,6 @@ import dao.DashboardData;
 import dao.DashboardData.Entry;
 import dao.DashboardData.Page;
 import dao.DashboardPreview;
-import view.DashboardEntryForm;
 import java.awt.event.HierarchyEvent;
 import java.awt.Window;
 import java.util.List;
@@ -16,13 +15,7 @@ import java.util.function.Consumer;
 import javax.swing.*;
 import model.UserData;
 import model.DashboardVehicle;
-import view.DashboardAddVehicleForm;
-import view.DashboardDeleteVehicleForm;
-import view.DashboardVehiclesForm;
 import model.Session;
-import view.DashboardBookingForm;
-import view.DashboardMessageForm;
-import view.DashboardSelectionForm;
 
 /** Standalone windows use local samples. Only a matching session loads live data. */
 public final class DashboardController {
@@ -111,7 +104,7 @@ public final class DashboardController {
         if (!(frame instanceof RootPaneContainer host)) return;
         var glass = new JPanel(new java.awt.GridBagLayout());
         glass.setBackground(new java.awt.Color(0xfff7f5));
-        glass.add(new view.DashboardStatusPanel(text, retry ? this::refresh : null));
+        glass.add(new DashboardStatusPanel(text, retry ? this::refresh : null));
         host.setGlassPane(glass);
         glass.setVisible(true);
     }
@@ -121,8 +114,8 @@ public final class DashboardController {
                 data -> {
                     String role = current.user().getRole();
                     if ("DRIVER".equals(role) || "HELPER".equals(role))
-                        new view.DriverPassengersForm().open(frame, trip.id(), data);
-                    else new view.StaffPassengersForm().open(frame, trip.id(), data);
+                        new DriverPassengersForm().open(frame, trip.id(), data);
+                    else new StaffPassengersForm().open(frame, trip.id(), data);
                 });
     }
 
@@ -132,7 +125,7 @@ public final class DashboardController {
 
     public void showSeat(Booking booking) {
         if (booking != null) run(() -> dao.seatMap(booking.id()),
-                data -> new view.PassengerSeatMapForm().open(frame, booking, data));
+                data -> new PassengerSeatMapForm().open(frame, booking, data));
     }
 
     public void refresh() {
@@ -275,9 +268,9 @@ public final class DashboardController {
         if (busy || current == null) return;
         if (type != Entry.PROFILE) {
             var entry = switch (type) {
-                case ROUTE -> new view.AdminAddRouteForm().entry(type, user == null);
-                case USER -> new view.AdminAddUserForm().entry(type, user == null);
-                default -> new view.AdminAddTeamMemberForm().entry(type, user == null);
+                case ROUTE -> new AdminAddRouteForm().entry(type, user == null);
+                case USER -> new AdminAddUserForm().entry(type, user == null);
+                default -> new AdminAddTeamMemberForm().entry(type, user == null);
             };
             entry.open(frame, user == null, () -> save(entry.selected(type), entry.values(), entry.takePassword(),
                     entry::saving, entry::done));
@@ -323,13 +316,13 @@ public final class DashboardController {
     }
 
     public void viewBooking(Booking b) {
-        new view.PassengerViewBookingForm().open(frame, b);
+        new PassengerViewBookingForm().open(frame, b);
     }
 
     public void decide(Booking b, boolean approve) {
         if (busy) return;
-        String reason = approve ? new view.StaffApproveBookingForm().prompt(frame, b)
-                : new view.StaffRejectBookingForm().prompt(frame, b);
+        String reason = approve ? new StaffApproveBookingForm().prompt(frame, b)
+                : new StaffRejectBookingForm().prompt(frame, b);
         if (reason == null) return;
         if (reason.length()>200) { message("Use at most 200 characters."); return; }
         run(() -> { dao.decide(b.id(), approve, reason); return dao.load(); }, render);
@@ -350,7 +343,7 @@ public final class DashboardController {
         run(() -> dao.choices(trip), people -> {
             if (people.vehicles().isEmpty()) { message("No compatible vehicle available."); return; }
             if (people.drivers().isEmpty() && people.helpers().isEmpty()) { message("No crew available for this trip."); return; }
-            var selection = new view.StaffAssignTripForm().assign(frame, trip, people);
+            var selection = new StaffAssignTripForm().assign(frame, trip, people);
             if (selection != null) run(() -> { dao.assign(trip, selection); return dao.load(); }, render);
         });
     }
@@ -362,8 +355,8 @@ public final class DashboardController {
     public void respond(Trip trip, boolean accept) {
         if (busy) return;
         if (trip == null) return;
-        String reason = accept ? new view.DriverAcceptTripForm().prompt(frame, trip)
-                : new view.DriverRejectTripForm().prompt(frame, trip);
+        String reason = accept ? new DriverAcceptTripForm().prompt(frame, trip)
+                : new DriverRejectTripForm().prompt(frame, trip);
         if (reason == null) return;
         if (reason.length()>200) { message("Use at most 200 characters."); return; }
         run(() -> { dao.respond(trip.id(), accept, reason); return dao.load(); }, render);

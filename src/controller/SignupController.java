@@ -2,12 +2,13 @@ package controller;
 
 import dao.UserDao;
 import java.time.LocalDate;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.time.format.DateTimeParseException;
 import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
 import model.UserData;
 import model.PasswordUtil;
-import view.SignUpPanel;
 
 public class SignupController {
 
@@ -24,6 +25,14 @@ public class SignupController {
 
         panel.getRegisterButton().addActionListener(e -> register());
         panel.getBackButton().addActionListener(e -> loginController.showLogin());
+        panel.getDobField().addMouseListener(new MouseAdapter() {
+            @Override public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    LocalDate selected = DatePickerHelper.choose(panel, LocalDate.now());
+                    if (selected != null) panel.getDobField().setText(selected.toString());
+                }
+            }
+        });
     }
 
     /** Called with the email after a successful sign up (opens the Verify Email page). */
@@ -39,8 +48,8 @@ public class SignupController {
         String password = new String(panel.getPasswordField().getPassword());
         String confirm = new String(panel.getConfirmPasswordField().getPassword());
 
-        if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
-            error("Name, email and password are required.");
+        if (name.isEmpty() || email.isEmpty() || dobText.isEmpty() || password.isEmpty()) {
+            error("Name, email, date of birth and password are required.");
             return;
         }
         if (!EMAIL.matcher(email).matches()) {
@@ -56,19 +65,17 @@ public class SignupController {
             return;
         }
 
-        String dob = null;
-        if (!dobText.isEmpty()) {
-            try {
+        String dob;
+        try {
                 LocalDate d = LocalDate.parse(dobText);
                 if (d.isAfter(LocalDate.now())) {
                     error("Date of birth cannot be in the future.");
                     return;
                 }
                 dob = d.toString();
-            } catch (DateTimeParseException ex) {
+        } catch (DateTimeParseException ex) {
                 error("Date of birth must be in the format yyyy-MM-dd.");
                 return;
-            }
         }
 
         if (userDao.emailExists(email)) {

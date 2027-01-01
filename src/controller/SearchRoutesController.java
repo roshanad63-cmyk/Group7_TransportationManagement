@@ -10,13 +10,14 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Locale;
 import java.util.function.BiConsumer;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.RouteStop;
 import model.TripResult;
-import view.SearchRoutesPanel;
 
 /** Logic for the Search Routes page (used by both the visitor window and the main window). */
 public class SearchRoutesController {
@@ -109,12 +110,17 @@ public class SearchRoutesController {
         }
 
         List<TripResult> found = tripDao.search(panel.getFromField().getText(), panel.getToField().getText(), date);
-        List<TripResult> shown = new ArrayList<>();
+        Map<Integer, TripResult> routes = new LinkedHashMap<>();
         for (TripResult t : found) {
             if (matchesFilters(t)) {
-                shown.add(t);
+                TripResult existing = routes.get(t.routeId);
+                if (existing == null || java.time.LocalDateTime.of(t.tripDate, t.departure)
+                        .isBefore(java.time.LocalDateTime.of(existing.tripDate, existing.departure))) {
+                    routes.put(t.routeId, t);
+                }
             }
         }
+        List<TripResult> shown = new ArrayList<>(routes.values());
 
         recommended = shown.stream().min(Comparator
                 .comparingInt((TripResult t) -> t.durationMin)
@@ -195,6 +201,8 @@ public class SearchRoutesController {
 
         if (has) {
             TripResult r = recommended;
+            panel.getReasonLabel().setText("Fastest route with the fewest stops: "
+                    + formatDuration(r.durationMin) + ", " + r.stopCount + " stops.");
             panel.getRecRouteLabel().setText(r.origin + ARROW + r.destination);
             panel.getRecInfoLabel().setText(r.tripDate.format(DATE_OUT) + DOT + "Departs " + r.departure.format(TIME)
                     + DOT + formatDuration(r.durationMin) + DOT + r.stopCount + (r.stopCount == 1 ? " stop" : " stops")
@@ -208,7 +216,7 @@ public class SearchRoutesController {
             panel.getRecPriceLabel().setText(" ");
         }
 
-        panel.getMoreLabel().setText("More trips (" + more.size() + ")");
+        panel.getMoreLabel().setText("More routes (" + more.size() + ")");
         Object[][] rows = new Object[more.size()][];
         for (int i = 0; i < more.size(); i++) {
             TripResult t = more.get(i);

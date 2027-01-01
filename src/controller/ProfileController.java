@@ -6,6 +6,15 @@ import java.util.Locale;
 import java.util.function.Consumer;
 import javax.swing.JCheckBox;
 import javax.swing.JOptionPane;
+import javax.swing.JFileChooser;
+import javax.swing.ImageIcon;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.nio.file.Files;
 import javax.swing.JPasswordField;
 import model.UserData;
 import model.PasswordUtil;
@@ -36,6 +45,12 @@ public class ProfileController {
         panel.getNotificationButton().addActionListener(e -> notificationSettings());
         panel.getDeleteAccountButton().addActionListener(e -> deleteAccount());
         panel.getLogoutButton().addActionListener(e -> onLogout.run());
+        panel.getAvatarLabel().setToolTipText("Click to change profile picture");
+        panel.getAvatarLabel().addMouseListener(new MouseAdapter() {
+            @Override public void mouseClicked(MouseEvent e) {
+                changePicture();
+            }
+        });
     }
 
     /** Loads the logged-in user's data from the database into the page. */
@@ -55,6 +70,19 @@ public class ProfileController {
 
     private void display(UserData u) {
         panel.getAvatarLabel().setText(u.getInitials());
+        if (u.getProfilePicture() != null && u.getProfilePicture().length > 0) {
+            try {
+                BufferedImage image = ImageProcessing.read(u.getProfilePicture());
+                BufferedImage scaled = ImageProcessing.scale(image, 60, 60);
+                panel.getAvatarLabel().setIcon(new ImageIcon(scaled));
+                panel.getAvatarLabel().setText("");
+            } catch (IOException e) {
+                panel.getAvatarLabel().setIcon(null);
+                panel.getAvatarLabel().setText(u.getInitials());
+            }
+        } else {
+            panel.getAvatarLabel().setIcon(null);
+        }
         panel.getNameLabel().setText(u.getFullName());
         panel.getRoleLabel().setText(u.getRoleLabel());
         panel.getMemberSinceLabel().setText(u.getCreatedAt() == null ? ""
@@ -83,6 +111,7 @@ public class ProfileController {
             error("Full name cannot be empty.");
             return;
         }
+
         if (!phone.isEmpty() && !phone.matches("^[+0-9 \\-]{7,30}$")) {
             error("Enter a valid phone number (digits, spaces, + and - only).");
             return;
@@ -97,6 +126,28 @@ public class ProfileController {
             JOptionPane.showMessageDialog(panel, "Profile updated.", "Profile", JOptionPane.INFORMATION_MESSAGE);
         } else {
             error("Could not save your changes.");
+        }
+    }
+
+    private void changePicture() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Choose profile picture");
+        chooser.setFileFilter(new FileNameExtensionFilter("Images", "jpg", "jpeg", "png", "gif"));
+        if (chooser.showOpenDialog(panel) != JFileChooser.APPROVE_OPTION) return;
+        try {
+            byte[] picture = Files.readAllBytes(chooser.getSelectedFile().toPath());
+            UserData current = Session.getCurrentUser();
+            if (current == null || !userDao.updateProfilePicture(current.getId(), picture)) {
+                error("Could not save the profile picture.");
+                return;
+            }
+            current.setProfilePicture(picture);
+            display(current);
+            onProfileChanged.accept(current);
+            JOptionPane.showMessageDialog(panel, "Profile picture updated.", "Profile",
+                    JOptionPane.INFORMATION_MESSAGE);
+        } catch (Exception e) {
+            error("Could not read the selected image.");
         }
     }
 

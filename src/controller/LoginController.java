@@ -12,12 +12,6 @@ import javax.swing.JOptionPane;
 import model.UserData;
 import model.PasswordUtil;
 import model.Session;
-import view.AdminFrame;
-import view.DriverFrame;
-import view.StaffFrame;
-import view.MainFrame;
-import view.SignUpPanel;
-import view.login;
 
 /**
  * Handles the login form and also switches the login frame between the login
@@ -65,6 +59,12 @@ public class LoginController {
 
 
     public void open() {
+        UserData signedIn = model.Session.getCurrentUser();
+        if (signedIn != null) {
+            WindowRouter.open(signedIn);
+            view.dispose();
+            return;
+        }
         showLogin();
         view.setVisible(true);
     }
@@ -115,9 +115,13 @@ public class LoginController {
             error("Invalid email or password.");
             return;
         }
-        if (user.isLocked()) {
+        if (user.isLocked() && user.getLockUntil() != null
+                && user.getLockUntil().isAfter(java.time.LocalDateTime.now())) {
             error("This account is locked after too many failed attempts. Use \"Forgot password?\" to reset your password.");
             return;
+        }
+        if (user.isLocked() && user.getLockUntil() != null) {
+            userDao.resetFailedAttempts(user.getId());
         }
         if (!"ACTIVE".equals(user.getStatus())) {
             error("This account is " + user.getStatus().toLowerCase() + ".");

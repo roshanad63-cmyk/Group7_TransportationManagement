@@ -106,6 +106,22 @@ public class PersonFormController {
         if (ok != JOptionPane.YES_OPTION) return;
         String err = dao.delete(s.id);
         if (err != null) {
+            if (err.contains("cannot be deleted")) {
+                int inactive = JOptionPane.showConfirmDialog(form,
+                        "This account is linked to trips or bookings. Mark it Inactive instead?",
+                        "Cannot delete", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+                if (inactive == JOptionPane.YES_OPTION) {
+                    String setError = dao.setInactive(s.id);
+                    if (setError == null) {
+                        JOptionPane.showMessageDialog(form, s.fullName + " was marked Inactive.",
+                                "Account updated", JOptionPane.INFORMATION_MESSAGE);
+                        showList.run();
+                    } else {
+                        warn(setError);
+                    }
+                }
+                return;
+            }
             warn(err);
             return;
         }

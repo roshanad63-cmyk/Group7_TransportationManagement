@@ -13,16 +13,16 @@ import model.UserData;
 import view.AccessDeniedPanel;
 import view.AssignTripPanel;
 import view.BookingRequestsPanel;
-import view.DriverAvailabilityPanel;
 import view.ManageProfilePanel;
 import view.NotificationsPanel;
 import view.ReportsPanel;
 import view.SettingsPanel;
 import view.StaffDashboardPanel;
-import view.StaffFrame;
 import view.TripAssignmentPanel;
-import view.UsersViewPanel;
 import view.VehicleAvailabilityPanel;
+import view.RoutesAdminPanel;
+import view.RouteFormPanel;
+import view.VehicleFarePanel;
 
 /** Controls the staff window: sidebar navigation and which page is shown. */
 public class StaffController {
@@ -41,6 +41,8 @@ public class StaffController {
     private final NotificationsPanel notificationsPanel = new NotificationsPanel();
     private final ManageProfilePanel profilePanel = new ManageProfilePanel();
     private final SettingsPanel settingsPanel = new SettingsPanel();
+    private final RoutesAdminPanel routesPanel = new RoutesAdminPanel();
+    private final VehicleFarePanel vehicleFarePanel = new VehicleFarePanel();
 
     private final StaffDashboardController dashboardController;
     private final BookingRequestsController requestsController;
@@ -52,6 +54,8 @@ public class StaffController {
     private final NotificationsController notificationsController;
     private final ProfileController profileController;
     private final SettingsController settingsController;
+    private final RoutesAdminController routesController;
+    private final VehicleFareController vehicleFareController;
 
     public StaffController(StaffFrame view, Runnable onLogout) {
         this.view = view;
@@ -69,6 +73,10 @@ public class StaffController {
         notificationsController = new NotificationsController(notificationsPanel, this::showUnreadCount);
         profileController = new ProfileController(profilePanel, this::signOut, u -> refreshHeader());
         settingsController = new SettingsController(settingsPanel, u -> refreshHeader());
+        RouteFormPanel routeForm = new RouteFormPanel();
+        routesController = new RoutesAdminController(routesPanel, routeForm, this::showRoutes,
+                title -> setPage(routeForm, title));
+        vehicleFareController = new VehicleFareController(vehicleFarePanel);
 
         view.getDashboardButton().addActionListener(e -> showDashboard());
         view.getBookingsButton().addActionListener(e -> showRequests());
@@ -81,6 +89,8 @@ public class StaffController {
         view.getProfileButton().addActionListener(e -> showProfile());
         view.getSettingsButton().addActionListener(e -> showSettings());
         view.getLogoutButton().addActionListener(e -> logout());
+        view.getRoutesMenuItem().addActionListener(e -> showRoutes());
+        view.getVehicleFaresMenuItem().addActionListener(e -> showVehicleFares());
     }
 
     public void open() {
@@ -123,12 +133,12 @@ public class StaffController {
 
     private void showDrivers() {
         driversController.load();
-        setPage(driversPanel, "Driver Availability");
+        driversPanel.setVisible(true);
     }
 
     private void showUsers() {
         usersController.load();
-        setPage(usersPanel, "Users");
+        usersPanel.setVisible(true);
     }
 
     private void showReports() {
@@ -153,6 +163,16 @@ public class StaffController {
     private void showSettings() {
         settingsController.load();
         setPage(settingsPanel, "Settings");
+    }
+
+    private void showRoutes() {
+        routesController.load();
+        setPage(routesPanel, "Routes and Fares");
+    }
+
+    private void showVehicleFares() {
+        vehicleFareController.load();
+        setPage(vehicleFarePanel, "Vehicle fares");
     }
 
     /** Placeholder shown for pages that are built by a later feature branch. */

@@ -313,30 +313,27 @@ public class StaffOpsDao {
 
     private String checkBusyPerson(Connection c, int tripId, int userId, LocalDate d, LocalTime t, int minutes, String what)
             throws SQLException {
-        String sql = "SELECT t.departure, r.duration_min FROM trips t JOIN routes r ON r.id = t.route_id "
-                + "WHERE (t.driver_id = ? OR t.helper_id = ?) AND t.trip_date = ? AND t.status = 'SCHEDULED' AND t.id <> ?";
-        return overlap(c, sql, new Object[]{userId, userId, java.sql.Date.valueOf(d), tripId}, t, minutes, what);
+        String sql = "SELECT 1 FROM trips t JOIN routes r ON r.id = t.route_id "
+                + "WHERE (t.driver_id = ? OR t.helper_id = ?) AND t.status = 'SCHEDULED' AND t.id <> ? "
+                + "AND TIMESTAMP(t.trip_date,t.departure) < TIMESTAMP(?,?) + INTERVAL ? MINUTE "
+                + "AND TIMESTAMP(?,?) < TIMESTAMP(t.trip_date,t.departure) + INTERVAL r.duration_min MINUTE LIMIT 1";
+        return timestampOverlap(c, sql, new Object[]{userId, userId, tripId, d, t, minutes, d, t}, what);
     }
 
     private String checkBusy(Connection c, int tripId, String cond, int id, LocalDate d, LocalTime t, int minutes, String what)
             throws SQLException {
-        String sql = "SELECT t.departure, r.duration_min FROM trips t JOIN routes r ON r.id = t.route_id WHERE " + cond
-                + " AND t.trip_date = ? AND t.status = 'SCHEDULED' AND t.id <> ?";
-        return overlap(c, sql, new Object[]{id, java.sql.Date.valueOf(d), tripId}, t, minutes, what);
+        String sql = "SELECT 1 FROM trips t JOIN routes r ON r.id = t.route_id WHERE " + cond
+                + " AND t.status = 'SCHEDULED' AND t.id <> ? "
+                + "AND TIMESTAMP(t.trip_date,t.departure) < TIMESTAMP(?,?) + INTERVAL ? MINUTE "
+                + "AND TIMESTAMP(?,?) < TIMESTAMP(t.trip_date,t.departure) + INTERVAL r.duration_min MINUTE LIMIT 1";
+        return timestampOverlap(c, sql, new Object[]{id, tripId, d, t, minutes, d, t}, what);
     }
 
-    private String overlap(Connection c, String sql, Object[] params, LocalTime t, int minutes, String what) throws SQLException {
+    private String timestampOverlap(Connection c, String sql, Object[] params, String what) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             for (int i = 0; i < params.length; i++) ps.setObject(i + 1, params[i]);
             try (ResultSet rs = ps.executeQuery()) {
-                int start = t.getHour() * 60 + t.getMinute();
-                while (rs.next()) {
-                    LocalTime o = rs.getTime(1).toLocalTime();
-                    int os = o.getHour() * 60 + o.getMinute();
-                    if (os < start + minutes && start < os + rs.getInt(2)) {
-                        return "That " + what + " is already on another trip that overlaps this time.";
-                    }
-                }
+                if (rs.next()) return "That " + what + " is already on another trip that overlaps this time.";
             }
         }
         return null;

@@ -13,11 +13,13 @@ public class UserData {
     private String role = "USER";
     private String status = "ACTIVE";
     private boolean locked;
+    private LocalDate createdAt;
+    private java.time.LocalDateTime lockUntil;
+    private byte[] profilePicture;
     private boolean emailVerified;
     private int failedAttempts;
     private boolean notifyBooking = true;
     private boolean notifyTrips = true;
-    private LocalDate createdAt;
 
     public UserData() {
     }
@@ -57,6 +59,10 @@ public class UserData {
 
     public boolean isLocked() { return locked; }
     public void setLocked(boolean locked) { this.locked = locked; }
+    public java.time.LocalDateTime getLockUntil() { return lockUntil; }
+    public void setLockUntil(java.time.LocalDateTime lockUntil) { this.lockUntil = lockUntil; }
+    public byte[] getProfilePicture() { return profilePicture; }
+    public void setProfilePicture(byte[] profilePicture) { this.profilePicture = profilePicture; }
     public boolean isEmailVerified() { return emailVerified; }
     public void setEmailVerified(boolean emailVerified) { this.emailVerified = emailVerified; }
 

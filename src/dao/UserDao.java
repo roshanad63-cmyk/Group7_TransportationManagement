@@ -5,6 +5,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.time.LocalDateTime;
 import model.UserData;
 
 public class UserDao {
@@ -60,14 +62,14 @@ public class UserDao {
 
     /** Returns the user with this email, or null if none (or on DB error). */
     public UserData findByEmail(String email) {
-        return findOne("SELECT id, full_name, email, password_hash, dob, phone, role, status, locked, email_verified, "
-                + "failed_attempts, notify_booking, notify_trips, created_at FROM users WHERE email = ?", email);
+        return findOne("SELECT id, full_name, email, password_hash, dob, phone, role, status, locked, lock_until, email_verified, "
+                + "failed_attempts, notify_booking, notify_trips, created_at, profile_picture FROM users WHERE email = ?", email);
     }
 
     /** Returns the user with this id, or null. */
     public UserData findById(int id) {
-        return findOne("SELECT id, full_name, email, password_hash, dob, phone, role, status, locked, email_verified, "
-                + "failed_attempts, notify_booking, notify_trips, created_at FROM users WHERE id = ?", id);
+        return findOne("SELECT id, full_name, email, password_hash, dob, phone, role, status, locked, lock_until, email_verified, "
+                + "failed_attempts, notify_booking, notify_trips, created_at, profile_picture FROM users WHERE id = ?", id);
     }
 
     private UserData findOne(String sql, Object param) {
@@ -75,6 +77,7 @@ public class UserDao {
         if (conn == null) {
             return null;
         }
+        ensureColumns(conn);
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setObject(1, param);
             try (ResultSet rs = ps.executeQuery()) {
@@ -92,12 +95,16 @@ public class UserDao {
                 u.setRole(rs.getString("role"));
                 u.setStatus(rs.getString("status"));
                 u.setLocked(rs.getBoolean("locked"));
+                java.sql.Timestamp lockUntil = rs.getTimestamp("lock_until");
+                u.setLockUntil(lockUntil == null ? null : lockUntil.toLocalDateTime());
                 u.setEmailVerified(rs.getBoolean("email_verified"));
                 u.setFailedAttempts(rs.getInt("failed_attempts"));
                 u.setNotifyBooking(rs.getBoolean("notify_booking"));
                 u.setNotifyTrips(rs.getBoolean("notify_trips"));
                 java.sql.Timestamp created = rs.getTimestamp("created_at");
                 u.setCreatedAt(created == null ? null : created.toLocalDateTime().toLocalDate());
+                byte[] picture = rs.getBytes("profile_picture");
+                u.setProfilePicture(picture);
                 return u;
             }
         } catch (SQLException e) {
@@ -112,16 +119,22 @@ public class UserDao {
     public void recordFailedAttempt(int userId) {
         // MySQL evaluates SET assignments left to right, so 'locked' sees the incremented value.
         exec("UPDATE users SET failed_attempts = failed_attempts + 1, "
-                + "locked = IF(failed_attempts >= " + MAX_FAILED_ATTEMPTS + ", 1, 0) WHERE id = ?", userId);
+                + "locked = IF(failed_attempts >= " + MAX_FAILED_ATTEMPTS + ", 1, 0), "
+                + "lock_until = IF(failed_attempts >= " + MAX_FAILED_ATTEMPTS
+                + ", NOW() + INTERVAL 15 MINUTE, NULL) WHERE id = ?", userId);
     }
 
     public void resetFailedAttempts(int userId) {
-        exec("UPDATE users SET failed_attempts = 0 WHERE id = ?", userId);
+        exec("UPDATE users SET failed_attempts = 0, locked = 0, lock_until = NULL WHERE id = ?", userId);
     }
 
 
     public boolean updateProfile(int userId, String fullName, String phone) {
         return exec("UPDATE users SET full_name = ?, phone = ? WHERE id = ?", fullName, phone, userId);
+    }
+
+    public boolean updateProfilePicture(int userId, byte[] picture) {
+        return exec("UPDATE users SET profile_picture = ? WHERE id = ?", picture, userId);
     }
 
     public boolean updateEmail(int userId, String email) {
@@ -135,7 +148,7 @@ public class UserDao {
 
     /** Sets a new password and clears any lock from failed login attempts. */
     public boolean resetPassword(int userId, String newHash) {
-        return exec("UPDATE users SET password_hash = ?, failed_attempts = 0, locked = 0 WHERE id = ?", newHash, userId);
+        return exec("UPDATE users SET password_hash = ?, failed_attempts = 0, locked = 0, lock_until = NULL WHERE id = ?", newHash, userId);
     }
 
     public boolean updatePassword(int userId, String newHash) {
@@ -170,6 +183,20 @@ public class UserDao {
             return false;
         } finally {
             mysql.closeConnection(conn);
+        }
+
+    }
+
+    private void ensureColumns(Connection conn) {
+        try (Statement s = conn.createStatement()) {
+            s.execute("ALTER TABLE users ADD COLUMN lock_until DATETIME NULL");
+        } catch (SQLException e) {
+            if (e.getErrorCode() != 1060) System.out.println("lock_until migration error: " + e.getMessage());
+        }
+        try (Statement s = conn.createStatement()) {
+            s.execute("ALTER TABLE users ADD COLUMN profile_picture LONGBLOB NULL");
+        } catch (SQLException e) {
+            if (e.getErrorCode() != 1060) System.out.println("profile_picture migration error: " + e.getMessage());
         }
     }
 }

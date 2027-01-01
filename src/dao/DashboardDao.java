@@ -88,7 +88,7 @@ public final class DashboardDao implements DashboardData {
             try {
                 var users = query(c, """
                     SELECT id,full_name,email,role,phone,notify_booking,notify_trips FROM users
-                    WHERE id=? AND role=? AND status='ACTIVE' AND locked=0 FOR SHARE
+                    WHERE id=? AND role=? AND status='ACTIVE' AND locked=0 LOCK IN SHARE MODE
                     """, DashboardDao::profile, id, required);
                 if (users.isEmpty()) throw new SQLException("Account unavailable. Sign in again.");
                 T result = work.run(c, users.get(0));
@@ -337,7 +337,7 @@ public final class DashboardDao implements DashboardData {
             String condition = office ? "TRUE" : assigned();
             String visible = office ? "TRUE" : "t." + crewColumn() + "_response='ACCEPTED'";
             var rows = query(c, "SELECT v.capacity," + visible + " FROM trips t JOIN vehicles v ON v.id=t.vehicle_id "
-                    + "WHERE t.id=? AND " + FUTURE + " AND " + condition + " FOR SHARE",
+                    + "WHERE t.id=? AND " + FUTURE + " AND " + condition + " LOCK IN SHARE MODE",
                     r -> new int[]{r.getInt(1),r.getInt(2)}, office ? new Object[]{tripId} : new Object[]{tripId,id});
             if (rows.isEmpty()) throw new SQLException("Trip unavailable or access denied.");
             boolean phones = rows.get(0)[1] == 1;
